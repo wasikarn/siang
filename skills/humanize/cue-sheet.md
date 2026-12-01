@@ -1,10 +1,10 @@
-# Pattern cue-sheet (§1–§30 and §59–§61)
+# Pattern cue-sheet (§1–§30 and §59–§64)
 
-Scan for these 33 universal tells (all languages). Thai-only tells: §31–§42 and §53–§58 in `patterns-thai.md`, §43–§52 (sentence structure) in `patterns-thai-structure.md`. Worked before/after per pattern and the false-positive list: `patterns-universal.md`.
+Scan for these 36 universal tells (all languages). Thai-only tells: §31–§42 and §53–§58 in `patterns-thai.md`, §43–§52 (sentence structure) in `patterns-thai-structure.md`. Worked before/after per pattern and the false-positive list: `patterns-universal.md`.
 
 | # | Pattern | Cue (EN / TH) | Fix |
 |---|---------|---------------|-----|
-| 1 | Significance/legacy puffery | testament, pivotal moment, evolving landscape / ถือเป็นก้าวสำคัญ, สะท้อนถึงความสำคัญ | Cut the importance claim; state the fact |
+| 1 | Significance/legacy puffery | testament, pivotal moment, evolving landscape, has shaped the debate about / ถือเป็นก้าวสำคัญ, สะท้อนถึงความสำคัญ | Cut the importance claim; state the fact |
 | 2 | Notability / media name-drops | widely recognized, active social media presence | Keep only sourced, specific claims |
 | 3 | -ing pseudo-depth tails | highlighting, ensuring, reflecting, fostering / ซึ่งสะท้อนถึง, เพื่อส่งเสริม | Delete the trailing clause or make it a real fact |
 | 4 | Promo / ad language | vibrant, nestled, in the heart of, breathtaking, production-ready, battle-tested, supercharge your workflow / งดงามตระการตา, ตั้งอยู่ใจกลาง, พร้อมใช้งานระดับ production, ผ่านการพิสูจน์แล้ว | Neutral tone; concrete detail |
@@ -31,9 +31,12 @@ Scan for these 33 universal tells (all languages). Thai-only tells: §31–§42 
 | 25 | Generic positive conclusion | future looks bright, journey toward excellence / โดยสรุปแล้ว, กล่าวโดยสรุป | Concrete next fact, or cut |
 | 26 | Hyphenated-pair overuse | a stack of coined pairs: insight-rich, friction-free, developer-obsessed | Cut the coined pairs or state their facts; dictionary compounds (third-party, built-in) keep the hyphen |
 | 27 | Authority tropes | at its core, fundamentally, what really matters / คำถามที่แท้จริงคือ, ในแก่นสำคัญ, เป็นที่ทราบกันดีว่า, ปฏิเสธไม่ได้ว่า | Make the actual point |
-| 28 | Signposting / candor openers | let's dive in, here's what you need to know; stand-alone "Honestly?", "Here's the thing:", "Look," / พูดตรงๆ นะ | Just say it; an inline "honestly" is fine |
+| 28 | Signposting / candor openers | let's dive in, here's what you need to know, heads up:; stand-alone "Honestly?", "Here's the thing:", "Look," / พูดตรงๆ นะ | Just say it; an inline "honestly" is fine |
 | 29 | Fragmented headers / thematic breaks | heading + one-line restating it; `---` between every section | Delete the warm-up line and the rules |
 | 30 | Diff-anchored writing / method narration | "this was added to replace…"; "we ran each benchmark…"; "the table below is sorted…" | Describe the thing as it is; keep a needed method fact in one plain line |
 | 59 | Re-explaining what the reader already knows | as you know, for context, to recap (in a reply) / อย่างที่ทราบกันดี, ขอเล่าที่มาก่อน, echo-back `แจ้งว่า... ใช่ไหมคะ` | Lead with the decision and the one new fact; the diagnosis goes in the ticket |
-| 60 | Punchline closers and fragment runs | "That's the win.", "Faster. Simpler. Cheaper." / นี่แหละคือจุดเปลี่ยน, จบ. | Merge into one claim or cut |
+| 60 | Punchline closers and fragment runs | "That's the win.", "Faster. Simpler. Cheaper.", "That distinction matters.", every. single. time. / นี่แหละคือจุดเปลี่ยน, จบ. | Merge into one claim or cut |
 | 61 | Arguing with no one | some might argue, and no, this isn't…, was never on the table / บางคนอาจแย้งว่า | Cut; keep only an objection that is attributed and answered |
+| 62 | "The part" as a placeholder | the hard part is, the part that didn't, the part worth knowing / ส่วนที่ยากคือ, ส่วนที่น่าสนใจคือ | State the fact, or name the thing "the part" points at; a literal part (multipart upload) stays |
+| 63 | Closing verdict that restates the paragraph | a last sentence opening "Overall," or "Ultimately," that repeats the paragraph's judgment / โดยรวมแล้ว, ท้ายที่สุดแล้ว | Cut it; keep only a verdict the paragraph has not reached yet, minus the opener |
+| 64 | Repeated sentence openings | three or more sentences in a row starting with the same subject (The service… The service… The service…) / ระบบ… ระบบ… ระบบ… | Join sentences or lead with the action; keep a refrain or parallel runbook steps the writer chose |

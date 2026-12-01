@@ -1,7 +1,7 @@
 ---
 name: humanize
 description: "Humanize dev/tech writing (English/Thai) to sound natural, not AI-generated. Use when editing chat, standup/PR/commit, UI copy, or prose/ticket/spec/ADR. Don't use for translation or STE."
-model_limitation: "lexical-tell catalog currency: the enumerated tells shift across model generations. Re-validated 2026-09-07 against Wikipedia's Signs of AI writing. Re-check quarterly against the current Wikipedia page."
+model_limitation: "lexical-tell catalog currency: the enumerated tells shift across model generations. Re-validated 2026-12-01 against Wikipedia's Signs of AI writing (revision 1388199657) and blader/humanizer main (a32f244, 4.0.0 plus unreleased). Re-check quarterly against the current Wikipedia page."
 metadata:
   origin: wasikarn/method-harness tech-humanize; Thai rules extended from chakrit/kien-thai and Boom-Vitt/claude-thai-skills (MIT)
 model: inherit
@@ -41,9 +41,9 @@ In this order: the tells you named, the draft, the step-5 bullets, the final rew
 
 - `register.md`: §0 genre table, particles, terminology, typography, calques. **Load at step 1.**
 - `grit.md`: Grit Gate, fabrication boundary, Voice. **Load at step 2.**
-- `cue-sheet.md`: the 33 universal tells (§1–§30, §59–§61), one row each with cue and fix. **Load at step 3 and step 5.**
+- `cue-sheet.md`: the 36 universal tells (§1–§30, §59–§64), one row each with cue and fix. **Load at step 3 and step 5.**
 - `patterns-thai.md`: §31–§42 and §53–§58, Thai terminology, anti-fabrication tiers, register, grammar, dates, apologies, hidden characters. **Load when the text has Thai; for English, read §32 only.**
 - `patterns-thai-structure.md`: §43–§52 Thai sentence order and discourse frames. **Load for Thai longer than one sentence;** in A, C and short B apply only the order rules (§44).
-- `patterns-universal.md`: full §1–§30 and §59–§61 with before/after, and Detection Guidance (signs a person wrote it). **Load when a tell resists a fix, or before calling prose AI:** one tell proves nothing, a cluster does.
+- `patterns-universal.md`: full §1–§30 and §59–§64 with before/after, and Detection Guidance (signs a person wrote it). **Load when a tell resists a fix, or before calling prose AI:** one tell proves nothing, a cluster does.
 - `examples.md`: worked examples A–G and the Grit Gate pair. **Load when stuck.**
 - `references.md`: sources, Thai-tech glossary, transliteration. **Load to verify a transliteration or citation.**

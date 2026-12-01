@@ -73,7 +73,7 @@ python3 docs/document-review/doc_check.py runbook.md --sections "Purpose,Procedu
 
 ### humanize
 
-`skills/humanize/` holds the step order in `SKILL.md`, a cue sheet, universal patterns (§1-§30, §59-§61), Thai
+`skills/humanize/` holds the step order in `SKILL.md`, a cue sheet, universal patterns (§1-§30, §59-§64), Thai
 patterns (§31-§42, §53-§58), Thai sentence structure (§43-§52) and examples. `scripts/scan.py` finds the tells
 a pattern can catch (em dashes, AI-flavored words, chat-style closers, Thai spelling and date formats), with line
 numbers and § numbers:
@@ -153,7 +153,7 @@ siang started as the `tech-humanize` skill in [wasikarn/method-harness](https://
 The knowledge comes from these sources:
 
 - [blader/humanizer](https://github.com/blader/humanizer) (MIT, Copyright (c) 2025 Siqi Chen): the names, order
-  and structure of universal patterns §1-§30 (from v2.7.0), §59-§61 and the re-scan in step 6 (from v3.1.0).
+  and structure of universal patterns §1-§30 (from v2.7.0), §59-§61 and the re-scan in step 6 (from v3.1.0), §62-§64 (from main after v4.0.0).
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by
   WikiProject AI Cleanup: the original list of tells that both humanizer and siang started from (CC BY-SA 4.0;
   commits before `27feec4` still contain text quoted from this page, see the notices).

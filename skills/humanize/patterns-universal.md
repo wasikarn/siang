@@ -1,4 +1,4 @@
-# Universal AI-writing patterns (§1–§30, §59–§61): full catalog
+# Universal AI-writing patterns (§1–§30, §59–§64): full catalog
 
 ## Contents
 
@@ -8,6 +8,7 @@
 - Communication patterns
 - Filler and hedging
 - Reader and argument patterns (§59–§61)
+- Run-ups, verdicts and openings (§62–§64)
 - Detection guidance
 
 Universal patterns for **all languages** (EN, TH, mixed), each with the problem and a worked before/after. The compact table is
@@ -21,7 +22,7 @@ the gap visible (`<N>`, `[source?]`) instead of filling it.
 
 ### 1. Undue Emphasis on Significance, Legacy, and Broader Trends
 
-**Words to watch:** pivotal moment, a testament to, marks a shift, sets the stage for, plays a vital/key role, underscores the importance of, reflects a broader trend, an enduring legacy, the evolving landscape, a turning point, leaves a lasting mark
+**Words to watch:** pivotal moment, a testament to, marks a shift, sets the stage for, plays a vital/key role, underscores the importance of, reflects a broader trend, an enduring legacy, the evolving landscape, a turning point, leaves a lasting mark, forms part of the wider, has shaped the debate about, sparked discussions about (the subject placed inside a debate the text never shows)
 
 **Thai cue:** "ถือเป็นก้าวสำคัญ", "สะท้อนถึงความสำคัญ", "เป็นหลักฐาน", "สร้างคุณค่า", "ส่งเสริม" added at the close of a sentence and carrying no new information → suspect
 
@@ -36,7 +37,7 @@ the gap visible (`<N>`, `[source?]`) instead of filling it.
 
 ### 2. Undue Emphasis on Notability and Media Coverage
 
-**Words to watch:** widely recognized, covered by major outlets, featured across the community, an active social media presence, a growing following, written by a leading expert
+**Words to watch:** widely recognized, covered by major outlets, featured across the community, an active social media presence, maintains a strong digital presence, a growing following, written by a leading expert; a sentence whose news is that a record names the subject ("the project's homepage identifies it as", "the changelog records that") instead of the fact the record holds
 
 **Problem:** The text piles up signs of fame (outlets, follower counts, "widely recognized") instead of the one specific mention that can be checked.
 
@@ -113,7 +114,7 @@ the gap visible (`<N>`, `[source?]`) instead of filling it.
 
 ### 7. Overused "AI Vocabulary" Words
 
-**High-frequency AI words** (Wikipedia's "Signs of AI writing" list, checked 2026-09, plus siang additions): additionally, align with, bolster, comprehensive, crucial, deep dive, delve, enduring, enhance, foster, garner, highlight (verb), interplay, intricate, key (adjective), landscape (abstract), leverage (verb), meticulous, pivotal, robust (figurative), showcase, stakeholders, tapestry, testament, underscore (verb), vibrant, quietly ("quietly breaks", "quietly powers"), gate/gating (figurative: "gating our growth", "the gate to adoption")
+**High-frequency AI words** (Wikipedia's "Signs of AI writing" list, re-checked 2026-12-01 at revision 1388199657, plus humanizer 4.0 and siang additions): actually (as a sentence opener), additionally, align with, bolster, comprehensive, crucial, deep dive, delve, enduring, enhance, foster, garner, highlight (verb), interplay, intricate, key (adjective), landscape (abstract), leverage (verb), meticulous, pivotal, robust (figurative), showcase, stakeholders, tapestry, testament, underscore (verb), valuable, vibrant, quietly ("quietly breaks", "quietly powers"), gate/gating (figurative: "gating our growth", "the gate to adoption")
 
 **Thai cue:** "อันที่จริง", "นอกจากนี้", "สำคัญยิ่ง", "ส่งเสริม", "เน้นย้ำ", "ภูมิทัศน์", "จุดเปลี่ยน", "สัมผัสได้", "พยาน", "ขีดเส้นใต้", "อย่างมหาศาล", "อย่างน่าทึ่ง" → suspect when used out of context (a single `อย่างมาก` is fine; stacking is the tell)
 
@@ -130,7 +131,7 @@ the gap visible (`<N>`, `[source?]`) instead of filling it.
 
 ### 8. Avoidance of "is"/"are" (Copula Avoidance)
 
-**Words to watch:** serves as, stands as, functions as, operates as, acts as, serves to [verb], represents [a], boasts, features, offers [a]
+**Words to watch:** serves as, stands as, functions as, operates as, acts as, serves to [verb], represents [a], boasts, features, offers [a]; "X refers to" opening a page whose subject is X
 
 **Thai cue:** "ทำหน้าที่เป็น", "ถือเป็น", "ถือได้ว่าเป็น", "เป็นสัญลักษณ์ของ" instead of a plain "คือ" / "เป็น" → suspect
 
@@ -200,7 +201,7 @@ the gap visible (`<N>`, `[source?]`) instead of filling it.
 
 ### 12. False Ranges
 
-**Weak (Wikipedia, revision 2026-11-08):** the current "Signs of AI writing" page no longer lists false ranges. Treat one as weak evidence, never a tell on its own; that does not make it a sign of human writing either. The fix still applies as a writing rule.
+**Weak (Wikipedia, revisions of 2026-11-08 and 2026-11-27):** the current "Signs of AI writing" page no longer lists false ranges. Treat one as weak evidence, never a tell on its own; that does not make it a sign of human writing either. The fix still applies as a writing rule.
 
 **Problem:** "From X to Y" where X and Y are not two ends of one scale. It sounds broad and lists two unrelated things.
 
@@ -286,7 +287,7 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 
 ### 18. Emojis
 
-**Problem:** Emojis decorate headings and bullets in text that is not a chat message.
+**Problem:** Emojis, or arrows (→) used as bullets, decorate headings and list items in text that is not a chat message. An arrow inside a sentence that maps one thing to another (`old → new`) is doing a job; keep it.
 
 **Before:**
 > 🚀 **Deploy:** v2.3 ships Thursday
@@ -315,6 +316,8 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 **Words to watch:** I hope this helps, Of course!, Certainly!, Sure, here's..., Would you like me to..., let me know if..., feel free to
 
 **Problem:** Lines meant for the chat with the model get pasted into the document itself.
+
+**Guard:** a short "let me know" at the end of a real message between people is ordinary manners and was common long before chatbots. The tell is the assistant's offer wrapped around a document.
 
 **Before:**
 > Sure! Below is the revised install section for the README. I hope this helps, and feel free to ask if you want a troubleshooting part as well.
@@ -440,7 +443,7 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 
 ### 28. Signposting and Announcements
 
-**Phrases to watch:** Let's dive in, let's break this down, here's what you need to know, now let's look at, without further ado, in this section we will; stand-alone candor openers such as "Honestly?", "Here's the thing:", "Look,", "Real talk:", "Let's be honest:"
+**Phrases to watch:** Let's dive in, let's break this down, here's what you need to know, now let's look at, without further ado, in this section we will; casual run-ups such as "heads up:", "quick note:", "one thing that tripped me up, so read this"; stand-alone candor openers such as "Honestly?", "Here's the thing:", "Look,", "Real talk:", "Let's be honest:"
 
 **Problem:** The text announces what it is about to say, or stages a moment of frankness, before saying it. Cut the run-up and start with the point. "Honestly" or "look" inside an ordinary sentence ("I honestly don't know why it retried twice") is fine; the tell is the opener that stands on its own.
 
@@ -461,7 +464,7 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 
 ### 29. Fragmented Headers
 
-**Signs to watch:** a one-line paragraph under a heading that says the heading again before any content starts; a `---` rule between every pair of sections; skipped heading levels, or more than one level-1 heading in a document.
+**Signs to watch:** a one-line paragraph under a heading that says the heading again before any content starts; a heading written to sound clever ("The whole story, in one table") where a plain label would tell the reader what the section holds ("Latency by region"); a `---` rule between every pair of sections; skipped heading levels, or more than one level-1 heading in a document.
 
 **Problem:** A warm-up line under the heading repeats the heading and delays the content.
 
@@ -516,7 +519,7 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 
 ### 60. Punchline Closers and Fragment Runs
 
-**Phrases to watch:** a paragraph of one line that only repeats the point before it ("That's the win.", "That changes everything.", "Big difference."); a row of punchy fragments ("Faster. Simpler. Cheaper."); a matching closer at the end of each section
+**Phrases to watch:** a paragraph of one line that only repeats the point before it ("That's the win.", "That changes everything.", "Big difference."); a row of punchy fragments ("Faster. Simpler. Cheaper."); a matching closer at the end of each section; an order to pause ("Read that twice.", "Sit with that."); one word in capitals or split by periods for force ("it broke. every. time."); "That distinction matters." or a line that explains what the example just above it already showed
 
 **Thai cue:** "นี่แหละคือจุดเปลี่ยน", "จบ.", "ง่ายๆ แค่นั้น" as a paragraph of its own → suspect
 
@@ -552,6 +555,59 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 > We chose SQLite for the local cache.
 
 
+## RUN-UPS, VERDICTS AND OPENINGS
+
+### 62. "The Part" as a Placeholder
+
+**Phrases to watch:** the hard part is, the tricky part was, the part nobody mentions, the part worth knowing, what's new this time is the part where
+
+**Thai cue:** "ส่วนที่ยากคือ", "ส่วนที่น่าสนใจคือ", "ส่วนที่สำคัญคือ" leading into a fact that could be said plainly → suspect
+
+**Rule:** "The part" holds a slot open so the fact behind it lands as a reveal, the same move as a signposting opener (§28). Say the fact. When the phrase is all the reader gets ("this note covers the part that broke") and the thing itself never shows up, say what it is. A real part stays: a part of a multipart upload, a part number, one part of a three-part series.
+
+**Why AI does it:** the phrase builds suspense cheaply and fits any topic, so it suits a model that writes for every reader at once.
+
+**Before:**
+> Moving the queue to the new cluster mostly went fine. This note is about the part that didn't. The hard part was the consumer offsets.
+
+**After:**
+> Moving the queue to the new cluster went fine except for the consumer offsets. [What went wrong with them?]
+
+
+### 63. Closing Verdicts that Restate the Paragraph
+
+**Phrases to watch:** a last sentence that opens with "Overall," "Ultimately," "All in all," or "In the end," and repeats a judgment the paragraph has already reached
+
+**Thai cue:** "โดยรวมแล้ว", "ท้ายที่สุดแล้ว", "สรุปแล้ว" opening a last sentence that says the paragraph's point again → suspect
+
+**Rule:** Cut the verdict when the paragraph already gave it. Keep the sentence only when it adds a judgment the paragraph did not reach, such as weighing two findings against each other, and then drop the opener word. A section-level wrap-up is §25; a one-line punchline is §60.
+
+**Why AI does it:** a model closes every unit with a summary, since a summary is never wrong, even when the unit is five sentences long.
+
+**Before:**
+> The new runner cut CI time from 14 to 6 minutes and nobody has hit a flaky cache since the switch. Overall, the migration was a clear improvement.
+
+**After:**
+> The new runner cut CI time from 14 to 6 minutes and nobody has hit a flaky cache since the switch.
+
+
+### 64. Repeated Sentence Openings
+
+**Signs to watch:** three or more sentences in a row that begin with the same word or subject ("The service... The service... The service..." or "It... It... It..."), most often a pronoun or the name of the thing being described
+
+**Thai cue:** consecutive sentences opening with the same subject (`ระบบ...` `ระบบ...` `ระบบ...`) → suspect
+
+**Rule:** Join two of the sentences, let one start with the action or the condition, or swap in a different subject where one exists. Do not ban the word: one or two of the sentences may still start with it. Leave repetition that the writer clearly chose for rhythm or contrast, such as parallel steps in a runbook ("Stop the worker. Drain the queue. Start the worker.") or a deliberate refrain.
+
+**Why AI does it:** each sentence is built from the same safe starting point, the topic noun, so a paragraph about one thing opens every line with it.
+
+**Before:**
+> The exporter reads the audit table every hour. The exporter skips rows older than 30 days. The exporter writes a CSV to the shared bucket.
+
+**After:**
+> Every hour the exporter reads the audit table, skips rows older than 30 days and writes a CSV to the shared bucket.
+
+
 ## DETECTION GUIDANCE
 
 ### Not a tell: false positives to leave alone
@@ -562,7 +618,8 @@ Someone writing carefully without any AI can still trip several patterns above. 
 - **A mix of casual and formal register.** This is common in engineers, younger writers and people whose prose just runs that way. **For Thai: Thai writers code-switch Thai-English by habit; it is normal, not always an AI tell**
 - **Dry, plain prose.** AI text has particular tells. Dry writing without them is just dry.
 - **Formal or academic words.** §7 lists the particular words models overuse; it is not a ban on long words. Leave "ostensibly" or "constituent" alone. **For Thai: formal words in a formal context are not always an AI tell**
-- **A greeting or sign-off on a comment or email.** People wrote those long before chatbots.
+- **A greeting or sign-off on a comment or email.** People wrote those long before chatbots; a bare "let me know" closing a note to a colleague is the same habit.
+- **Informal writing.** A chat message, a rant or an angry review has its own register: lowercase, short forms like "tbh", fragments, blunt openers. One tell there is not enough to rewrite; two unrelated tells are. When you do edit, keep the writer's anger and bluntness at full strength and leave plain reports ("restarted it twice") as they are.
 - **One transition word.** "However" or "moreover" counts only when they pile up.
 - **Curly quotes by themselves.** Most editors and word processors curl quotes automatically. Count them only next to other tells.
 - **Em dashes by themselves.** Many good writers use them a lot. They count only alongside a formulaic, salesy rhythm. **For Thai: an em dash hints at the pattern but is not proof when it appears once in a document**

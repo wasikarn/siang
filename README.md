@@ -71,7 +71,7 @@ python3 docs/document-review/doc_check.py runbook.md --sections "Purpose,Procedu
 
 ### humanize
 
-`skills/humanize/` เก็บลำดับขั้นใน `SKILL.md`, cue sheet, pattern สากล (§1-§30, §59-§61), pattern ไทย
+`skills/humanize/` เก็บลำดับขั้นใน `SKILL.md`, cue sheet, pattern สากล (§1-§30, §59-§64), pattern ไทย
 (§31-§42, §53-§58), โครงสร้างประโยคไทย (§43-§52) และตัวอย่าง `scripts/scan.py` ไล่หา tell ที่ pattern
 จับได้ (em dash, คำสาย AI, ประโยคปิดแบบ chat, การสะกดและรูปแบบวันที่ไทย) พร้อมเลขบรรทัดและเลข §:
 
@@ -151,7 +151,7 @@ siang เริ่มจาก skill `tech-humanize` ใน [wasikarn/method-har
 ความรู้ที่ใช้มาจากแหล่งเหล่านี้
 
 - [blader/humanizer](https://github.com/blader/humanizer) (MIT, Copyright (c) 2025 Siqi Chen): ชื่อ ลำดับ และโครงของ
-  pattern สากล §1-§30 (จาก v2.7.0) กับ §59-§61 และการ scan ซ้ำในขั้นที่ 6 (จาก v3.1.0)
+  pattern สากล §1-§30 (จาก v2.7.0) กับ §59-§61 และการ scan ซ้ำในขั้นที่ 6 (จาก v3.1.0) และ §62-§64 (จาก main หลัง v4.0.0)
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) ดูแลโดย
   WikiProject AI Cleanup: รายการ tell ต้นทางที่ทั้ง humanizer และ siang ใช้ตั้งต้น (license CC BY-SA 4.0 และ commit
   ก่อน `27feec4` ยังมีข้อความที่ยกมาจากหน้านี้ ดูใน notices)

@@ -28,6 +28,8 @@ RULES = [
     ("§28", "signposting", r"(?i)\b(let['’]?s (dive|delve) in(to)?|here['’]?s the thing|here['’]?s what you need to know)\b"),
     ("§59", "re-explaining what the reader knows", r"(?i)\b(as you know|for context|to recap)\b|อย่างที่ทราบกันดี"),
     ("§61", "arguing with no one", r"(?i)\bsome (might|may|would) argue\b|บางคนอาจแย้งว่า"),
+    ("§62", "\"the part\" as a placeholder", r"(?i)\bthe (hard|hardest|tricky|new|interesting|fun|scary|slow|real|important|surprising) part (is|was)\b|\bthe part (that|worth)\b|ส่วนที่(ยาก|น่าสนใจ|สำคัญ)คือ"),
+    ("§63", "closing verdict? (check it says something new)", r"(?:^|(?<=[.!?])\s+)(Overall|Ultimately),|โดยรวมแล้ว|ท้ายที่สุดแล้ว"),  # capital O/U at a sentence start only, so "overall latency" passes
     ("§7", "Thai AI vocabulary", r"ภูมิทัศน์|เน้นย้ำ|อย่างมหาศาล|อย่างน่าทึ่ง"),
     ("§31", "non-standard spelling", r"อัพเดท|อัพเดต|แอพ|ลิงค์|อีเมล์|ดิจิตอล|เวอร์ชั่น|ฟีเชอร์|เซสชั่น|อัพโหลด|ฟังชั่น"),
     ("§33", "connector cluster", r"อย่างไรก็ตาม|นอกจากนี้|ในขณะเดียวกัน|ทั้งนี้"),

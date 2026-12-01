@@ -176,7 +176,7 @@ Given the draft `ผมได้ merge PR #64 เข้า develop แล้ว 
 
 ## Monolingual English Examples (v3.0)
 
-Same catalog (33 universal + 28 Thai-specific top-level), but applied to drafts that contain **no Thai**. Useful when the user writes internal EN-only docs, EN UI copy, or EN strategy/blog prose. Universal patterns (§1-§30 and §59-§61 in `patterns-universal.md`) all apply; Thai-specific patterns (§31-§58) are skipped.
+Same catalog (36 universal + 28 Thai-specific top-level), but applied to drafts that contain **no Thai**. Useful when the user writes internal EN-only docs, EN UI copy, or EN strategy/blog prose. Universal patterns (§1-§30 and §59-§64 in `patterns-universal.md`) all apply; Thai-specific patterns (§31-§58) are skipped.
 
 ### Example E — EN UI Error (Stripe-style)
 
