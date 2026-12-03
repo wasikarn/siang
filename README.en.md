@@ -43,6 +43,7 @@ a sentence. If the task matches a skill's description, Claude picks it on its ow
 | `siang:break-it-down` | you type `/break-it-down` to learn a concept step by step (typed-only) | teaches from the basics up, with examples, key insights, common misconceptions and a self-check |
 | `siang:summarize-as-text` | you type `/summarize-as-text` to summarize a webpage, document or pasted text (typed-only) | writes a 2-sentence overview and up to 5 key takeaways that stand on their own |
 | `siang:whats-in-this` | you type `/whats-in-this` to get an infographic of a product's ingredients or materials (typed-only) | groups each ingredient by what it does and renders the image (Codex imagegen, or HTML rendered with headless Chrome in Claude Code) |
+| `siang:deep-questions` | you type `/deep-questions` to get questions that make you think deeply about a topic or text (typed-only) | writes 5 open-ended questions: assumptions, implications, experience, alternatives, gaps |
 
 Example prompts:
 
@@ -113,6 +114,7 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 | `skills/break-it-down/` | `SKILL.md` |
 | `skills/summarize-as-text/` | `SKILL.md` |
 | `skills/whats-in-this/` | `SKILL.md` |
+| `skills/deep-questions/` | `SKILL.md` |
 | `evals/` | 78 cases in `claude plugin eval` format, described in [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | the document-review procedure (formerly a skill) and `doc_check.py` |
 | `docs/eval-runs/` | archived eval run results ([README](docs/eval-runs/README.md)) |

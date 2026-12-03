@@ -42,6 +42,7 @@ claude plugin install siang@siang
 | `siang:break-it-down` | พิมพ์ `/break-it-down` เพื่อให้สอนแนวคิดหนึ่งทีละขั้น (typed-only) | สอนจากพื้นฐานขึ้นไป มีตัวอย่าง key insight ความเข้าใจผิดที่พบบ่อย และคำถามทดสอบตัวเอง |
 | `siang:summarize-as-text` | พิมพ์ `/summarize-as-text` เพื่อสรุปหน้าเว็บ เอกสาร หรือข้อความที่วาง (typed-only) | เขียน overview 2 ประโยค และ key takeaway ไม่เกิน 5 ข้อที่อ่านเข้าใจได้โดยไม่ต้องเปิดต้นฉบับ |
 | `siang:whats-in-this` | พิมพ์ `/whats-in-this` เพื่อทำ infographic แยกส่วนผสมหรือวัสดุของสินค้า (typed-only) | จัดกลุ่มส่วนผสมตามหน้าที่ แล้วทำเป็นภาพ (imagegen ใน Codex หรือ HTML แล้ว render ด้วย headless Chrome ใน Claude Code) |
+| `siang:deep-questions` | พิมพ์ `/deep-questions` เพื่อให้ตั้งคำถามชวนคิดลึกเกี่ยวกับหัวข้อหรือข้อความ (typed-only) | เขียนคำถามปลายเปิด 5 ข้อ: assumption, ผลที่ตามมา, ประสบการณ์, ทางเลือกอื่น, ช่องว่าง |
 
 ตัวอย่าง prompt:
 
@@ -110,6 +111,7 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 | `skills/break-it-down/` | `SKILL.md` ไฟล์เดียว |
 | `skills/summarize-as-text/` | `SKILL.md` ไฟล์เดียว |
 | `skills/whats-in-this/` | `SKILL.md` ไฟล์เดียว |
+| `skills/deep-questions/` | `SKILL.md` ไฟล์เดียว |
 | `evals/` | 78 เคสรูปแบบ `claude plugin eval` อธิบายใน [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | ขั้นตอนตรวจเอกสาร (เดิมเป็น skill) และ `doc_check.py` |
 | `docs/persuasion/` | ขั้นตอนเขียนโน้มน้าวใจอย่างซื่อสัตย์ (plain doc ไม่ใช่ skill) |
