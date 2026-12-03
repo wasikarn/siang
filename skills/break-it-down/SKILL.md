@@ -1,0 +1,70 @@
+---
+name: break-it-down
+description: Teach a concept step by step, from basics up, with examples, key insights, common misconceptions and a self-check.
+---
+
+# Break it down
+
+Teach the given concept or content so the learner understands it, not just reads it. The leading word is **scaffolding**: each idea rests on one the learner already has, and the support comes away once the idea stands.
+
+The learner is an adult who keeps the real terms: name each technical term and define it in plain words where it first appears. (For a child-level version in under 200 words, `/explain-simply` is the tool.)
+
+## 1. Map the ground
+
+Pin these down:
+
+- **Core point:** the main idea or argument.
+- **Ask:** what the author wants the learner to believe or do.
+- **Why:** why it matters.
+- **Scope:** what it covers, and its limits.
+- **Prerequisites:** what the learner must already know.
+- **Stumbling blocks:** where learners usually get stuck or go wrong.
+
+Done when the prerequisites and stumbling blocks are each a concrete list.
+
+## 2. Plan the order
+
+- **Basics first:** what the learner needs before anything else, and the simplest true version of the concept.
+- **Building blocks:** the pieces in the order each one needs the last, one concept at a time.
+
+Done when every concept in the plan uses only prerequisites and earlier concepts.
+
+## 3. Write
+
+- **The basics:** the prerequisite the learner most likely lacks, then the simplest version of the concept.
+- **Building from there:** one concept at a time, in the planned order, each with an analogy to something familiar and a concrete example.
+- **Key insights:** the core "aha", opening with "The key insight is...".
+- **Common misconceptions:** the stumbling blocks from step 1, each opening with "A common misconception is..." and followed by what is actually true.
+- **Why this matters:** why it matters, how it connects to things the learner knows, and when they would use it.
+- **Check your understanding:** 2-3 things the learner can answer or do to test themselves, opening with "You'll know you understand when...".
+- **Same language:** write in the source's language.
+
+## 4. Check
+
+Score the lesson 1-10 privately against steps 1-3. Below 10: revise once more, or name the shortfall in a line at the end (the source is too thin, a page did not load, the topic needs hands-on practice text alone cannot give). The score stays private.
+
+## 5. Reply
+
+```
+**The basics**
+<foundational concept>
+
+**Building from there**
+<step-by-step explanation with examples>
+
+**Key insights**
+<the core aha>
+
+**Common misconceptions**
+<what people often get wrong, and what is true>
+
+**Why this matters**
+<real-world relevance>
+
+**Check your understanding**
+<self-check criteria>
+```
+
+- **Sentence case:** headings and labels capitalise only the first word and proper nouns.
+- **Plain words:** simple sentences and common words around the technical terms.
+- **Follow-up question:** end with one question (two sentences at most) that offers the next step, such as a practice exercise or the next concept up, worded so a reply like "yes please" starts it.
