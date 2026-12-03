@@ -125,3 +125,11 @@ https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing, licensed CC BY-SA 4
 commits are used, and are not covered by siang's MIT license. Commits before `6d5fb22` (siang 0.1.11,
 2026-11-09) also still carry text copied from humanizer v2.7.0 (runs of up to 49 words) and kien-thai;
 that text is covered by their MIT notices above.
+
+## ClaudeWorld guide G06: Creative Writing & Storytelling
+
+- Page: https://claude-world.com/guides/g06-creative-writing/ (read 2026-12-03; no license stated).
+- Used for: the techniques taught in `skills/creative-writing/SKILL.md` (a story bible first, character voice
+  interviews, scene emotional targets, options for structural problems, style lenses, the unexpected alternative,
+  an avoid list, reacting to drafts, delegating chores, an ideas file, a warm-up). The skill's wording and examples
+  are siang's own; no passage or example from the page was copied.

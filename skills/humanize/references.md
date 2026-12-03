@@ -19,6 +19,7 @@ Full license texts: `THIRD_PARTY_NOTICES.md` at the plugin root.
 ### Cited, not copied
 
 - thaiall.com IT dictionary (https://www.thaiall.com/itdictionary/): its large term list re-hosts the Royal Society's computer and IT terms (ภาษาไทย ภาษาสื่อ ฉบับราชบัณฑิตยสภา, 2016, pp. 421-460). No license is stated, so nothing was copied; it was used only to check the Thai spellings named in §31, and the Royal Society links below are the primary source.
+- ClaudeWorld guide G06, Creative Writing & Storytelling (https://claude-world.com/guides/g06-creative-writing/, read 2026-12-03): no license is stated, so nothing was copied; `creative-writing/SKILL.md` restates its techniques in siang's own words with fresh examples. Listed in `THIRD_PARTY_NOTICES.md`.
 - Wikipedia text is CC BY-SA 4.0. The universal catalog follows the page's structure; example passages quoted from it were replaced on 2026-11-09, so no CC BY-SA text remains here.
 
 ### Thai-specific references
