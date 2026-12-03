@@ -33,6 +33,7 @@ a sentence. If the task matches a skill's description, Claude picks it on its ow
 | `siang:personal-voice` | you want writing that sounds like you | builds a voice profile from your own samples, then drafts in it |
 | `siang:technical-writing` | you need a README, how-to, tutorial, reference page, runbook, ADR or release note | writes so the reader can finish the task; facts come from code and real command output |
 | `siang:thai-summary` | you ask for a meeting, document or work session summarised in Thai | writes the same five sections in the same order every time, then checks them with `summary_check.py` |
+| `siang:executive-summary` | you type `/executive-summary` to cut content down to a short, direct executive tone (typed-only) | rewrites it bottom line up front and reports how many words it saved |
 
 Example prompts:
 
@@ -93,6 +94,7 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 | `skills/personal-voice/` | `SKILL.md`, `scripts/voice_stats.py` |
 | `skills/technical-writing/` | `SKILL.md` |
 | `skills/thai-summary/` | `SKILL.md` (the five-section template), `scripts/summary_check.py` |
+| `skills/executive-summary/` | `SKILL.md` |
 | `evals/` | 78 cases in `claude plugin eval` format, described in [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | the document-review procedure (formerly a skill) and `doc_check.py` |
 | `docs/eval-runs/` | archived eval run results ([README](docs/eval-runs/README.md)) |
