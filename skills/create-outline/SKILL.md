@@ -47,7 +47,7 @@ Done when every section has 2-3 supporting points and each one supports the thes
 - Under 300 words in total. Thai has no spaces between words, so for Thai count with `wc -m` and stay under about 1,000 characters.
 - Same language as the source.
 
-Then score the outline 1-10 privately against steps 1-4. Below 10: revise once more, or name the shortfall in the note (the source is too thin to fill 3 sections, a page did not load, the content has no clear argument). The score stays private.
+Then score the outline 1-10 privately against steps 1-4. Below 10: revise once more, or name the shortfall in the note (the source is too thin to fill 3 sections, the source could not be read, the content has no clear argument). The score stays private.
 
 ## 6. Reply
 

@@ -44,7 +44,7 @@ Done when every task has an owner, a deadline and a status (each possibly "Not s
 
 ## 5. Check
 
-Score the result 1-10 privately against steps 1-4. Below 10: read the content once more for missed commitments, or name the shortfall in the note (the content holds no tasks, a page did not load, a transcript is partial). The score stays private.
+Score the result 1-10 privately against steps 1-4. Below 10: read the content once more for missed commitments, or name the shortfall in the note (the content holds no tasks, the source could not be read, a transcript is partial). The score stays private.
 
 ## 6. Reply
 

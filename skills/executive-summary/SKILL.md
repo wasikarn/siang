@@ -31,7 +31,7 @@ Done when every rule above holds and nothing the core point, ask or scope needs 
 
 ## 3. Check
 
-Score the draft 1-10 against step 2, privately. Below 10: rewrite once more, or name the shortfall in the reply's note (the source is too thin, a page did not load, the content cannot meet the request). The score stays private.
+Score the draft 1-10 against step 2, privately. Below 10: rewrite once more, or name the shortfall in the reply's note (the source is too thin, the source could not be read, the content cannot meet the request). The score stays private.
 
 ## 4. Reply
 

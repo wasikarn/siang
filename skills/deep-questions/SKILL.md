@@ -37,7 +37,7 @@ Done when all 5 types are covered, each question passes both tests above, and no
 
 - Same language as the source.
 
-Score the set 1-10 privately against steps 1-2. Below 10: revise once more, or name the shortfall in a line after the questions (the source is too thin, a page did not load, the topic is too narrow for one of the types). The score stays private.
+Score the set 1-10 privately against steps 1-2. Below 10: revise once more, or name the shortfall in a line after the questions (the source is too thin, the source could not be read, the topic is too narrow for one of the types). The score stays private.
 
 ## 4. Reply
 

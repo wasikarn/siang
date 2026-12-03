@@ -30,7 +30,7 @@ Done when every cold spot is warmer, every hard edge still reads as firm, and a 
 
 ## 3. Check
 
-Read the draft as its recipient. It should sound genuine: plain warmth, no gushing, no exclamation-mark pile-ups, every requirement still unmistakable. Score it 1-10 privately against steps 1-2. Below 10: revise once more, or name the shortfall in the reply (the source is too thin, a page did not load, the text cannot carry warmth without losing its point). The score stays private.
+Read the draft as its recipient. It should sound genuine: plain warmth, no gushing, no exclamation-mark pile-ups, every requirement still unmistakable. Score it 1-10 privately against steps 1-2. Below 10: revise once more, or name the shortfall in the reply (the source is too thin, the source could not be read, the text cannot carry warmth without losing its point). The score stays private.
 
 ## 4. Reply
 

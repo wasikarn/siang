@@ -9,7 +9,7 @@ Make an infographic image that breaks a product down into its ingredients or mat
 
 ## 1. Get the ingredient list
 
-- **Photo of a label, pasted list, or product page:** read the ingredients from it.
+- **Photo of a label, pasted list, file or product page:** read the ingredients from it; convert a pdf or docx with `markitdown <file>` first.
 - **Product name only:** find the official ingredient or material list on the brand's page or a retailer listing, and keep the link for the reply.
 - **No list found:** ask the user for a label photo or the list, and stop there.
 

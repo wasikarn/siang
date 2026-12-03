@@ -41,7 +41,7 @@ Done when every concept in the plan uses only prerequisites and earlier concepts
 
 ## 4. Check
 
-Score the lesson 1-10 privately against steps 1-3. Below 10: revise once more, or name the shortfall in a line at the end (the source is too thin, a page did not load, the topic needs hands-on practice text alone cannot give). The score stays private.
+Score the lesson 1-10 privately against steps 1-3. Below 10: revise once more, or name the shortfall in a line at the end (the source is too thin, the source could not be read, the topic needs hands-on practice text alone cannot give). The score stays private.
 
 ## 5. Reply
 

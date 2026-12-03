@@ -34,7 +34,7 @@ Done when you have both counts and every core-message item is confirmed present.
 
 ## 4. Check
 
-Score the result 1-10 privately against steps 2-3. Below 10: cut or restore once more, or name the shortfall in the reply (the source is already lean, too short to cut, a page did not load). The score stays private.
+Score the result 1-10 privately against steps 2-3. Below 10: cut or restore once more, or name the shortfall in the reply (the source is already lean, too short to cut, the source could not be read). The score stays private.
 
 ## 5. Reply
 

@@ -36,7 +36,7 @@ Done when each option answers the ask, the 3 differ in length and care as descri
 
 ## 3. Check
 
-Score the set 1-10 privately against steps 1-2. Below 10: revise once more, or name the shortfall in the reply (the message is unclear, a page did not load, the context is missing). The score stays private.
+Score the set 1-10 privately against steps 1-2. Below 10: revise once more, or name the shortfall in the reply (the message is unclear, the source could not be read, the context is missing). The score stays private.
 
 ## 4. Reply
 

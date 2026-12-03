@@ -42,7 +42,7 @@ Done when the job's output is complete and every draft honours the bible.
 - **Bible:** every draft keeps the tone, setting and avoid list.
 - **Specific:** each draft carries at least one concrete detail that belongs only to this story.
 
-Score the set 1-10 privately against steps 1-2. Below 10: revise once more, or name the shortfall in the reply (the source is too thin, a page did not load, the request fights the bible). The score stays private.
+Score the set 1-10 privately against steps 1-2. Below 10: revise once more, or name the shortfall in the reply (the source is too thin, the source could not be read, the request fights the bible). The score stays private.
 
 ## 4. Reply
 

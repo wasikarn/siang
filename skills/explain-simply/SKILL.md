@@ -53,7 +53,7 @@ Check the draft against these limits:
 - At least one concrete analogy.
 - Every word is one a 5-year-old knows, except a term the user asked about, named once.
 
-Then score it 1-10 privately against steps 1-4. Below 10: rewrite once more, or name the shortfall in a line after the explanation (the source is too thin, a page did not load, the idea cannot shrink to this size without losing its core). The score stays private.
+Then score it 1-10 privately against steps 1-4. Below 10: rewrite once more, or name the shortfall in a line after the explanation (the source is too thin, the source could not be read, the idea cannot shrink to this size without losing its core). The score stays private.
 
 ## 6. Reply
 

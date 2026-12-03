@@ -9,10 +9,10 @@ Summarize the given source as a short overview and up to 5 key takeaways. The le
 
 ## 1. Get the source
 
+- **Pasted text (a chat thread, notes, a transcript, code):** use it as given.
+- **Document (pdf, docx, pptx, xlsx):** convert it with `markitdown <file>`.
 - **URL:** fetch the page with the web fetch tool available to you.
 - **Page open in Orca's browser:** read it through the `orca-cli` skill.
-- **Document (pdf, docx, pptx, xlsx):** convert it with `markitdown <file>`.
-- **Pasted text:** use it as given.
 - **Nothing given:** ask for a link, a file or the text, and stop there.
 
 Done when you hold the source's text. When it looks cut off, elided or stuck behind a login screen, note that for the reply.
@@ -45,7 +45,7 @@ Done when every takeaway passes all three and nothing more important is left out
 - Thai has no spaces between words, so for Thai count with `wc -m`: about 175 characters for the overview and about 70 per takeaway.
 - Same language as the source.
 
-Then score the summary 1-10 privately against steps 2-3. Below 10: revise once more, or name the shortfall in the note (the page was partial or behind a login, the source has little content, the format does not fit it). The score stays private.
+Then score the summary 1-10 privately against steps 2-3. Below 10: revise once more, or name the shortfall in the note (the source was partial or behind a login, the source has little content, the format does not fit it). The score stays private.
 
 ## 5. Reply
 
