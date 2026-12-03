@@ -53,6 +53,7 @@ Reply in this shape, in the source's language:
 - <category of cuts>
 ```
 
+- **Not shorter:** when the shortened text has as many words as the source or more, the first line reads "**New word count:** Y (not shorter than the X-word original)" instead.
 - **What was cut:** one bullet per category from step 2 that you used (repeats, filler, qualifiers, examples, explanations). Add any shortfall from step 4 as a last bullet.
 - **Sentence case:** titles, labels and bullet text capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.

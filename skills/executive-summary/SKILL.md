@@ -53,6 +53,7 @@ I've shortened the content and focused on key concepts. Z% fewer words (X vs. Y)
 <follow-up question>
 ```
 
+- **Not shorter:** when the rewrite has as many words as the source or more, the first line reads "This is already short; the rewrite is not shorter (X vs. Y words)." instead.
 - **Note line:** include it when the source is long enough for the count to mean something. Add any shortfall from step 3 to it.
 - **Sentence case:** titles, labels and bullet labels capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.
