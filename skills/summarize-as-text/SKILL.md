@@ -10,7 +10,7 @@ Summarize the given source as a short overview and up to 5 key takeaways. The le
 ## 1. Get the source
 
 - **Pasted text (a chat thread, notes, a transcript, code):** use it as given.
-- **Document (pdf, docx, pptx, xlsx):** convert it with `markitdown <file>`; in a converted spreadsheet `NaN` marks an empty cell: read it as blank, not as a value; an `Unnamed: N` header is a blank header cell, and when the first row is not the real header, find the real header row in the data.
+- **Document (pdf, docx, pptx, xlsx):** convert it with `markitdown <file>`; in a converted spreadsheet `NaN` marks an empty cell: read it as blank, not as a value.
 - **URL:** fetch the page with the web fetch tool available to you.
 - **Page open in Orca's browser:** read it through the `orca-cli` skill.
 - **Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when a page open in Orca's browser in the current workspace fits, read it through the `orca-cli` skill (`orca tab list` without `--worktree all`) and say in one line which page you used; when there is no Orca, no open page there, or the page does not fit, skip this step without mentioning Orca, the browser or the skipped steps. Else the whole reply is one line that asks for a link, a file or the text, and nothing else.
