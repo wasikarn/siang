@@ -38,6 +38,7 @@ claude plugin install siang@siang
 | `siang:suggest-replies` | พิมพ์ `/suggest-replies` เพื่อให้ร่างคำตอบข้อความที่ได้รับ (typed-only) | ร่างคำตอบ 3 แบบ (สั้น ละเอียด นุ่มนวล) ตามภาษาและ register ของข้อความ ให้เลือกส่งได้ทันที |
 | `siang:explain-simply` | พิมพ์ `/explain-simply` เพื่อให้อธิบายเรื่องยากแบบที่เด็ก 5 ขวบเข้าใจ (typed-only) | อธิบายใหม่แบบ ELI5 ด้วยคำง่ายและการเปรียบเทียบใกล้ตัว ไม่เกิน 200 คำ |
 | `siang:create-outline` | พิมพ์ `/create-outline` เพื่อให้ทำโครงเรียงความจากเนื้อหาหรือหัวข้อ (typed-only) | สร้างโครงที่มี thesis หัวข้อหลักแบบมีเลข ประเด็นสนับสนุน และบทสรุป ไม่เกิน 300 คำ |
+| `siang:action-items` | พิมพ์ `/action-items` เพื่อดึงงานที่ต้องทำจากโน้ต thread หรือ transcript (typed-only) | ทำตารางงาน owner deadline และสถานะ พร้อมรายการการตัดสินใจ |
 
 ตัวอย่าง prompt:
 
@@ -102,6 +103,7 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 | `skills/suggest-replies/` | `SKILL.md` ไฟล์เดียว |
 | `skills/explain-simply/` | `SKILL.md` ไฟล์เดียว |
 | `skills/create-outline/` | `SKILL.md` ไฟล์เดียว |
+| `skills/action-items/` | `SKILL.md` ไฟล์เดียว |
 | `evals/` | 78 เคสรูปแบบ `claude plugin eval` อธิบายใน [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | ขั้นตอนตรวจเอกสาร (เดิมเป็น skill) และ `doc_check.py` |
 | `docs/persuasion/` | ขั้นตอนเขียนโน้มน้าวใจอย่างซื่อสัตย์ (plain doc ไม่ใช่ skill) |
