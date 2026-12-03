@@ -11,6 +11,8 @@ The learner is an adult who keeps the real terms: name each technical term and d
 
 **Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when the page open in Orca's browser fits, read it through the `orca-cli` skill and say in one line which page you used; skip this silently when there is no Orca, no open page, or the page does not fit. Else ask for the concept or content in one line, and stop there.
 
+**Document (pdf, docx, pptx, xlsx):** convert it with `markitdown <file>` first; in a converted spreadsheet `NaN` marks an empty cell: read it as blank, not as a value.
+
 ## 1. Map the ground
 
 Pin these down:
