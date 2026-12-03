@@ -7,6 +7,8 @@ description: Rewrite text with more warmth and empathy while keeping its message
 
 Rewrite the given text so it reads warmer and more empathetic. The leading word is **genuine**: the warmth a thoughtful colleague would actually write, with the professional substance and the message exactly as clear as before.
 
+**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else read the page open in Orca's browser through the `orca-cli` skill; skip this silently when there is no Orca or no open page. Else ask for the text in one line, and stop there.
+
 ## 1. Read the text
 
 Mark, in the source:

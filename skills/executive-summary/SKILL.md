@@ -7,6 +7,8 @@ description: Rewrite content in a short, direct executive tone (bottom line up f
 
 Rewrite the given content in a short, direct executive tone. The leading word is **BLUF** (bottom line up front): assume the reader stops after the first sentence, so that sentence carries the point.
 
+**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else read the page open in Orca's browser through the `orca-cli` skill; skip this silently when there is no Orca or no open page. Else ask for the content in one line, and stop there.
+
 ## 1. Find the point
 
 Pin these down from the source before writing:

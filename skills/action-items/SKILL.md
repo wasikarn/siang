@@ -7,6 +7,8 @@ description: Pull the action items (task, owner, deadline, status) and decisions
 
 Pull every task, owner and deadline out of the given content, plus the decisions it records. The leading word is **commitment**: every row traces to something in the text that someone committed to, was asked to do, or agreed on. A row with no commitment behind it does not go in.
 
+**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else read the page open in Orca's browser through the `orca-cli` skill; skip this silently when there is no Orca or no open page. Else ask for the notes, thread or transcript in one line, and stop there.
+
 ## 1. Find the commitments
 
 Read the whole content and mark each commitment:
