@@ -13,7 +13,7 @@ Cut the given text to about half its words. The leading word is **lean**: every 
 
 ## 1. Note the starting point
 
-- **Count:** count the source with `wc -w`. Thai has no spaces between words, so count Thai with `wc -m` and say "characters" instead of "words" everywhere below.
+- **Count:** count the source with `sed -e '/^ *|[-:| ]*$/d' -e 's/|/ /g' -e 's/NaN//g' <file> | wc -w`, which leaves out Markdown table pipes, separator rows and `NaN`. Thai has no spaces between words, so count Thai with `sed -e '/^ *|[-:| ]*$/d' -e 's/ *| *//g' -e 's/NaN//g' <file> | wc -m` and say "characters" instead of "words" everywhere below.
 - **Core message:** write down, for yourself, the points a reader must still get from the shortened text.
 
 Done when you have the count and the core message.
