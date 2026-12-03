@@ -12,7 +12,7 @@ bullets of exactly equal length, a Thai notice that ends every sentence in ค�
 then stop trusting the rest. The other problem is a Thai PDF that copies out as garbage characters, so search
 and RAG fail.
 
-siang bundles five skills for these problems. เสียง means "voice".
+siang bundles 17 skills: the first 5 in the table below handle these problems, and the other 12 are typed-only. เสียง means "voice".
 
 ## Install
 
