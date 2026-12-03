@@ -36,6 +36,7 @@ claude plugin install siang@siang
 | `siang:friendly-tone` | พิมพ์ `/friendly-tone` เพื่อปรับข้อความให้อบอุ่นและเห็นใจผู้อ่านมากขึ้น (typed-only) | เขียนใหม่ให้น้ำเสียงเป็นมิตร สาระและสิ่งที่ต้องทำยังชัดเท่าเดิม แล้วบอกว่าปรับตรงไหนบ้าง |
 | `siang:shorten-text` | พิมพ์ `/shorten-text` เพื่อตัดข้อความให้เหลือราวครึ่งเดียว (typed-only) | ตัดคำซ้ำ คำฟุ่มเฟือย และตัวอย่างที่เกิน โดยคงความหมาย ลำดับ และน้ำเสียงเดิม แล้วรายงานจำนวนคำกับสิ่งที่ตัด |
 | `siang:suggest-replies` | พิมพ์ `/suggest-replies` เพื่อให้ร่างคำตอบข้อความที่ได้รับ (typed-only) | ร่างคำตอบ 3 แบบ (สั้น ละเอียด นุ่มนวล) ตามภาษาและ register ของข้อความ ให้เลือกส่งได้ทันที |
+| `siang:explain-simply` | พิมพ์ `/explain-simply` เพื่อให้อธิบายเรื่องยากแบบที่เด็ก 5 ขวบเข้าใจ (typed-only) | อธิบายใหม่แบบ ELI5 ด้วยคำง่ายและการเปรียบเทียบใกล้ตัว ไม่เกิน 200 คำ |
 
 ตัวอย่าง prompt:
 
@@ -98,6 +99,7 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 | `skills/friendly-tone/` | `SKILL.md` ไฟล์เดียว |
 | `skills/shorten-text/` | `SKILL.md` ไฟล์เดียว |
 | `skills/suggest-replies/` | `SKILL.md` ไฟล์เดียว |
+| `skills/explain-simply/` | `SKILL.md` ไฟล์เดียว |
 | `evals/` | 78 เคสรูปแบบ `claude plugin eval` อธิบายใน [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | ขั้นตอนตรวจเอกสาร (เดิมเป็น skill) และ `doc_check.py` |
 | `docs/persuasion/` | ขั้นตอนเขียนโน้มน้าวใจอย่างซื่อสัตย์ (plain doc ไม่ใช่ skill) |
