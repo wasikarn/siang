@@ -15,8 +15,8 @@ You write docs a reader uses to finish a job. Facts come from the code, config a
    Done when: every command, flag, path, version and output in the draft was run or read this session. An unchecked item stays in as `TODO: verify <what>`. Link to the environment (a `package.json` script, a config file) instead of restating it.
 3. **Write.** Lead each section with its outcome. How-to steps are numbered, one action each, with the expected result after any step that can fail. Reference entries share one shape. One term per concept, defined at first use.
    Done when: every part holds content, or a `TODO` naming what is missing.
-4. **Cold walk.** Read the doc as the step-1 reader with nothing else open, hunting the _curse of knowledge_: a step you cannot perform from the page alone, an undefined term, a command that fails when pasted.
-   Done when: every step was walked in order and each defect is fixed or listed as a `TODO`.
+4. **Cold walk.** Read the doc as the step-1 reader with nothing else open, hunting the _curse of knowledge_: a step you cannot perform from the page alone, an undefined term, a command that fails when pasted. For a doc others will follow without you (runbook, how-to, README), also run a reader test: give a fresh subagent only the doc text, no conversation and no repo, plus 3-5 questions the step-1 reader would ask (taken from the step-1 job); a cheap model (haiku or sonnet) is enough. A wrong answer or "cannot tell" is a defect in the doc.
+   Done when: every step was walked in order, the reader test (when it applies) was run, and each defect is fixed or listed as a `TODO`.
 5. **Polish.** For prose paragraphs (README intro, explanation), apply `humanize` to the paragraphs only; tables, code and reference entries stay as written. Thai or mixed-language docs follow its terminology rule (§31).
 
 ## Deliver
