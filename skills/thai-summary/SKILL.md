@@ -4,6 +4,7 @@ description: "Summarize a meeting, document or work session in Thai (สรุ�
 ---
 # Thai summary
 A requested summary takes the same five sections in the same order every time, so a reader finds the same thing in the same place. A request for one sentence or another explicit length or format gets exactly that, outside this shape, and step 3 does not apply. A closing recap at the end of an ordinary reply is not a requested summary.
+**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else read the page open in Orca's browser through the `orca-cli` skill; skip this silently when there is no Orca or no open page. Else ask for the meeting, document or session to summarize in one line, and stop there.
 ## The loop
 1. **Read** the source end to end.
 2. **Write** the summary where the user asked: the file they named, else the reply. Create or overwrite no file the user did not name. A named file that already holds other content gets the summary added, and an earlier summary in it (the five headings) is replaced; leave the rest as it is. Use exactly this shape:
