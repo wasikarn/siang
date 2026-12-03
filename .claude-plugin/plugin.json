@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "siang",
   "displayName": "Siang",
-  "version": "0.1.62",
-  "description": "Thai text skills: repair Thai PDF text, remove AI writing tells in English and Thai, write in your own voice, draft technical docs, summarize in Thai in one fixed shape, rewrite content as a short executive summary, in a warmer tone, or about half as long, draft 3 replies to a message, explain complex content simply, turn content into an essay outline, pull action items and decisions into a table, teach a concept step by step, summarize a source as an overview and key takeaways.",
+  "version": "0.1.63",
+  "description": "Thai text skills: repair Thai PDF text, remove AI writing tells in English and Thai, write in your own voice, draft technical docs, summarize in Thai in one fixed shape, rewrite content as a short executive summary, in a warmer tone, or about half as long, draft 3 replies to a message, explain complex content simply, turn content into an essay outline, pull action items and decisions into a table, teach a concept step by step, summarize a source as an overview and key takeaways, make an ingredient-breakdown infographic.",
   "author": {
     "name": "wasikarn"
   },
