@@ -7,7 +7,7 @@ description: Write 5 open-ended questions (assumptions, implications, experience
 
 Write 5 questions that help the user think deeply about the given topic or content. The leading word is **Socratic**: each question opens a line of thought the user follows themselves, with no single right answer. (To be questioned live about your own plan or design, `/grilling` is the tool.)
 
-**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else read the page open in Orca's browser through the `orca-cli` skill; skip this silently when there is no Orca or no open page. Else ask for the topic or text in one line, and stop there.
+**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when the page open in Orca's browser fits, read it through the `orca-cli` skill and say in one line which page you used; skip this silently when there is no Orca, no open page, or the page does not fit. Else ask for the topic or text in one line, and stop there.
 
 ## 1. Find the point
 

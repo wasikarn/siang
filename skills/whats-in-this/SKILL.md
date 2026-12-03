@@ -11,7 +11,7 @@ Make an infographic image that breaks a product down into its ingredients or mat
 
 - **Photo of a label, pasted list, file or product page:** read the ingredients from it; convert a pdf or docx with `markitdown <file>` first.
 - **Product name only:** find the official ingredient or material list on the brand's page or a retailer listing, and keep the link for the reply.
-- **Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else read the page open in Orca's browser through the `orca-cli` skill; skip this silently when there is no Orca or no open page. Else ask for a label photo or the list in one line, and stop there.
+- **Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when the page open in Orca's browser fits, read it through the `orca-cli` skill and say in one line which page you used; skip this silently when there is no Orca, no open page, or the page does not fit. Else ask for a label photo or the list in one line, and stop there.
 - **No list found:** ask the user for a label photo or the list, and stop there.
 
 Done when you hold the product's name and every ingredient as written on the source, each one named.

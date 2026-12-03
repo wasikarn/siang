@@ -7,7 +7,7 @@ description: Cut a text's word count by about half while keeping its meaning, or
 
 Cut the given text to about half its words. The leading word is **lean**: every word that stays earns its place, and the text keeps its own order, voice and format. (To reorder around the main point in an executive tone, `/executive-summary` is the tool.)
 
-**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else read the page open in Orca's browser through the `orca-cli` skill; skip this silently when there is no Orca or no open page. Else ask for the text in one line, and stop there.
+**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when the page open in Orca's browser fits, read it through the `orca-cli` skill and say in one line which page you used; skip this silently when there is no Orca, no open page, or the page does not fit. Else ask for the text in one line, and stop there.
 
 ## 1. Note the starting point
 

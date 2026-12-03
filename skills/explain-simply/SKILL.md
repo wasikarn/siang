@@ -7,7 +7,7 @@ description: Explain complex content so a 5-year-old could follow it (ELI5), wit
 
 Turn complex content into an explanation a 5-year-old could follow. The leading word is **ELI5** (explain like I'm five): every word is one a young child knows, and every abstract idea becomes something they can see or touch.
 
-**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else read the page open in Orca's browser through the `orca-cli` skill; skip this silently when there is no Orca or no open page. Else ask for the content or topic in one line, and stop there.
+**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when the page open in Orca's browser fits, read it through the `orca-cli` skill and say in one line which page you used; skip this silently when there is no Orca, no open page, or the page does not fit. Else ask for the content or topic in one line, and stop there.
 
 ## 1. Find the point
 
