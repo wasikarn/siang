@@ -1,0 +1,55 @@
+---
+name: shorten-text
+description: Cut a text's word count by about half while keeping its meaning, order and voice, and report the count and what was cut.
+---
+
+# Shorten text
+
+Cut the given text to about half its words. The leading word is **lean**: every word that stays earns its place, and the text keeps its own order, voice and format. (To reorder around the main point in an executive tone, `/executive-summary` is the tool.)
+
+## 1. Note the starting point
+
+- **Count:** count the source with `wc -w`. Thai has no spaces between words, so count Thai with `wc -m` and say "characters" instead of "words" everywhere below.
+- **Core message:** write down, for yourself, the points a reader must still get from the shortened text.
+
+Done when you have the count and the core message.
+
+## 2. Cut
+
+Target 50% fewer words. Work through these in order:
+
+- **Repeats:** keep each point once, in its strongest wording.
+- **Filler:** cut filler phrases ("in order to" → "to", "the fact that", "it is important to note").
+- **Qualifiers:** cut qualifiers the claim stands without.
+- **Examples:** drop an example when the point is already clear; when several make the same point, keep the strongest one.
+- **Explanations:** compress a long explanation into a short summary of it.
+
+Done when every item of the core message is still there and the next cut would remove one of them.
+
+## 3. Measure
+
+Count the shortened text the same way as the source. Compare it with the core message from step 1, item by item.
+
+Done when you have both counts and every core-message item is confirmed present.
+
+## 4. Check
+
+Score the result 1-10 privately against steps 2-3. Below 10: cut or restore once more, or name the shortfall in the reply (the source is already lean, too short to cut, a page did not load). The score stays private.
+
+## 5. Reply
+
+Reply in this shape, in the source's language:
+
+```
+**New word count:** Y (Z% reduction)
+**Shortened:** <shortened text>
+**Original:** X words
+
+**What was cut**
+- <category of cuts>
+```
+
+- **What was cut:** one bullet per category from step 2 that you used (repeats, filler, qualifiers, examples, explanations). Add any shortfall from step 4 as a last bullet.
+- **Sentence case:** titles, labels and bullet text capitalise only the first word and proper nouns.
+- **Plain words:** simple sentences and common words.
+- **Follow-up question:** when the reader could act on the result, end with one question (two sentences at most) that offers the next step, worded so a reply like "yes please" starts it.

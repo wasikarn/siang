@@ -35,6 +35,7 @@ a sentence. If the task matches a skill's description, Claude picks it on its ow
 | `siang:thai-summary` | you ask for a meeting, document or work session summarised in Thai | writes the same five sections in the same order every time, then checks them with `summary_check.py` |
 | `siang:executive-summary` | you type `/executive-summary` to cut content down to a short, direct executive tone (typed-only) | rewrites it bottom line up front and reports how many words it saved |
 | `siang:friendly-tone` | you type `/friendly-tone` to make text warmer and more empathetic (typed-only) | rewrites it in a friendlier tone with the same message and actions, then lists what was softened |
+| `siang:shorten-text` | you type `/shorten-text` to cut a text to about half its words (typed-only) | cuts repeats, filler and extra examples while keeping meaning, order and voice, then reports the count and what was cut |
 
 Example prompts:
 
@@ -97,6 +98,7 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 | `skills/thai-summary/` | `SKILL.md` (the five-section template), `scripts/summary_check.py` |
 | `skills/executive-summary/` | `SKILL.md` |
 | `skills/friendly-tone/` | `SKILL.md` |
+| `skills/shorten-text/` | `SKILL.md` |
 | `evals/` | 78 cases in `claude plugin eval` format, described in [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | the document-review procedure (formerly a skill) and `doc_check.py` |
 | `docs/eval-runs/` | archived eval run results ([README](docs/eval-runs/README.md)) |
