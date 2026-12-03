@@ -1,0 +1,63 @@
+---
+name: summarize-as-text
+description: Summarize a webpage, document or pasted text as a 2-sentence overview plus up to 5 standalone key takeaways.
+---
+
+# Summarize as text
+
+Summarize the given source as a short overview and up to 5 key takeaways. The leading word is **standalone**: a reader who never opens the source gets each takeaway in full from that one bullet.
+
+## 1. Get the source
+
+- **URL:** fetch the page with the web fetch tool available to you.
+- **Page open in Orca's browser:** read it through the `orca-cli` skill.
+- **Document (pdf, docx, pptx, xlsx):** convert it with `markitdown <file>`.
+- **Pasted text:** use it as given.
+- **Nothing given:** ask for a link, a file or the text, and stop there.
+
+Done when you hold the source's text. When it looks cut off, elided or stuck behind a login screen, note that for the reply.
+
+## 2. Find the point
+
+Pin these down:
+
+- **Core point:** the main idea or argument.
+- **Ask:** what the author wants readers to believe or do.
+- **Why:** why it matters.
+- **Scope:** what it covers, and its limits.
+
+Done when you can answer "What is this?" and "Why does it matter?" in one sentence each.
+
+## 3. Pick the takeaways
+
+Choose up to 5 that are:
+
+- **Standalone:** clear without the source.
+- **Distinct:** each a different point, never a variation of another.
+- **Substantive:** facts, findings and actionable information ahead of background.
+
+Done when every takeaway passes all three and nothing more important is left out.
+
+## 4. Check
+
+- **Overview:** 2 sentences at most, about 50 words.
+- **Each takeaway:** about 20 words.
+- Thai has no spaces between words, so for Thai count with `wc -m`: about 175 characters for the overview and about 70 per takeaway.
+- Same language as the source.
+
+Then score the summary 1-10 privately against steps 2-3. Below 10: revise once more, or name the shortfall in the note (the page was partial or behind a login, the source has little content, the format does not fit it). The score stays private.
+
+## 5. Reply
+
+```
+**Overview**
+<what this is, and why it matters>
+
+**Key takeaways**
+- **<short label>:** <standalone point>
+```
+
+- **Note:** one line after the takeaways when the source was partial, behind a login, or a shortfall from step 4 applies.
+- **Sentence case:** headings and labels capitalise only the first word and proper nouns.
+- **Plain words:** simple sentences and common words.
+- **Follow-up question:** when the reader could act on the summary, end with one question (two sentences at most) that offers the next step, worded so a reply like "yes please" starts it.

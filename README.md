@@ -40,6 +40,7 @@ claude plugin install siang@siang
 | `siang:create-outline` | พิมพ์ `/create-outline` เพื่อให้ทำโครงเรียงความจากเนื้อหาหรือหัวข้อ (typed-only) | สร้างโครงที่มี thesis หัวข้อหลักแบบมีเลข ประเด็นสนับสนุน และบทสรุป ไม่เกิน 300 คำ |
 | `siang:action-items` | พิมพ์ `/action-items` เพื่อดึงงานที่ต้องทำจากโน้ต thread หรือ transcript (typed-only) | ทำตารางงาน owner deadline และสถานะ พร้อมรายการการตัดสินใจ |
 | `siang:break-it-down` | พิมพ์ `/break-it-down` เพื่อให้สอนแนวคิดหนึ่งทีละขั้น (typed-only) | สอนจากพื้นฐานขึ้นไป มีตัวอย่าง key insight ความเข้าใจผิดที่พบบ่อย และคำถามทดสอบตัวเอง |
+| `siang:summarize-as-text` | พิมพ์ `/summarize-as-text` เพื่อสรุปหน้าเว็บ เอกสาร หรือข้อความที่วาง (typed-only) | เขียน overview 2 ประโยค และ key takeaway ไม่เกิน 5 ข้อที่อ่านเข้าใจได้โดยไม่ต้องเปิดต้นฉบับ |
 
 ตัวอย่าง prompt:
 
@@ -106,6 +107,7 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 | `skills/create-outline/` | `SKILL.md` ไฟล์เดียว |
 | `skills/action-items/` | `SKILL.md` ไฟล์เดียว |
 | `skills/break-it-down/` | `SKILL.md` ไฟล์เดียว |
+| `skills/summarize-as-text/` | `SKILL.md` ไฟล์เดียว |
 | `evals/` | 78 เคสรูปแบบ `claude plugin eval` อธิบายใน [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | ขั้นตอนตรวจเอกสาร (เดิมเป็น skill) และ `doc_check.py` |
 | `docs/persuasion/` | ขั้นตอนเขียนโน้มน้าวใจอย่างซื่อสัตย์ (plain doc ไม่ใช่ skill) |

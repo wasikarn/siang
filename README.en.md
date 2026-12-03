@@ -41,6 +41,7 @@ a sentence. If the task matches a skill's description, Claude picks it on its ow
 | `siang:create-outline` | you type `/create-outline` to turn content or a topic into an essay outline (typed-only) | builds a thesis, numbered sections, supporting points and a conclusion, in under 300 words |
 | `siang:action-items` | you type `/action-items` to pull the tasks out of notes, a thread or a transcript (typed-only) | builds one table of task, owner, deadline and status, plus the decisions made |
 | `siang:break-it-down` | you type `/break-it-down` to learn a concept step by step (typed-only) | teaches from the basics up, with examples, key insights, common misconceptions and a self-check |
+| `siang:summarize-as-text` | you type `/summarize-as-text` to summarize a webpage, document or pasted text (typed-only) | writes a 2-sentence overview and up to 5 key takeaways that stand on their own |
 
 Example prompts:
 
@@ -109,6 +110,7 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 | `skills/create-outline/` | `SKILL.md` |
 | `skills/action-items/` | `SKILL.md` |
 | `skills/break-it-down/` | `SKILL.md` |
+| `skills/summarize-as-text/` | `SKILL.md` |
 | `evals/` | 78 cases in `claude plugin eval` format, described in [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | the document-review procedure (formerly a skill) and `doc_check.py` |
 | `docs/eval-runs/` | archived eval run results ([README](docs/eval-runs/README.md)) |
