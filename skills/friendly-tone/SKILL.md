@@ -1,0 +1,52 @@
+---
+name: friendly-tone
+description: Rewrite text with more warmth and empathy while keeping its message intact, and list what was softened.
+---
+
+# Rewrite with a friendly tone
+
+Rewrite the given text so it reads warmer and more empathetic. The leading word is **genuine**: the warmth a thoughtful colleague would actually write, with the professional substance and the message exactly as clear as before.
+
+## 1. Read the text
+
+Mark, in the source:
+
+- **Cold spots:** cold, formal or demanding wording.
+- **Reader moments:** places to acknowledge the reader's situation or effort.
+- **Hard edges:** points that must stay firm (deadlines, requirements, decisions, bad news). Softening the wording around them is fine; softening the point itself is not.
+
+Done when every sentence is either a cold spot, a reader moment, a hard edge, or fine as it is.
+
+## 2. Rewrite
+
+- **Acknowledge:** name the reader's situation or feelings where the text touches them.
+- **Flow:** add conversational transitions between ideas.
+- **Open and close:** add an opening and closing that suit the medium (a message gets a greeting; a doc section may need neither).
+- **Requests over commands:** turn commands into requests. For an optional action, suggest it ("you might consider"). For a required action, ask clearly and give the reason ("please send it by Friday so we can review it before the release").
+- **Reasons:** add the why behind each request so it feels collaborative.
+- **Same language:** write in the source's language. In Thai, use the softeners native to Thai (polite particles, "รบกวน", "ช่วย...หน่อย") rather than translated English phrases.
+
+Done when every cold spot is warmer, every hard edge still reads as firm, and a reader would take away the same message and actions as from the source.
+
+## 3. Check
+
+Read the draft as its recipient. It should sound genuine: plain warmth, no gushing, no exclamation-mark pile-ups, every requirement still unmistakable. Score it 1-10 privately against steps 1-2. Below 10: revise once more, or name the shortfall in the reply (the source is too thin, a page did not load, the text cannot carry warmth without losing its point). The score stays private.
+
+## 4. Reply
+
+Reply in this shape, in the source's language:
+
+```
+**Rewritten:** <rewritten text>
+
+**Changes**
+
+- <what was softened, and why>
+
+<follow-up question>
+```
+
+- **Changes:** one bullet per kind of change, each naming what changed and why. Add any shortfall from step 3 as a last bullet.
+- **Sentence case:** titles, labels and bullet text capitalise only the first word and proper nouns.
+- **Plain words:** simple sentences and common words.
+- **Follow-up question:** when the reader could act on the result, end with one question (two sentences at most) that offers the next step, worded so a reply like "yes please" starts it.

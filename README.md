@@ -33,6 +33,7 @@ claude plugin install siang@siang
 | `siang:technical-writing` | ร่างหรือปรับ README, how-to, tutorial, reference, runbook, ADR, release note | เขียนให้ผู้อ่านทำงานจนเสร็จได้ ข้อมูลมาจาก code และผลคำสั่งจริง |
 | `siang:thai-summary` | ให้สรุปประชุม เอกสาร หรือการทำงานเป็นภาษาไทย | เขียนสรุป 5 หัวข้อเรียงเหมือนเดิมทุกครั้ง แล้วตรวจด้วย `summary_check.py` |
 | `siang:executive-summary` | พิมพ์ `/executive-summary` เพื่อย่อเนื้อหาให้สั้นและตรงแบบผู้บริหาร (typed-only) | เขียนใหม่แบบ BLUF ประเด็นหลักขึ้นก่อน แล้วบอกว่าลดคำไปกี่ % |
+| `siang:friendly-tone` | พิมพ์ `/friendly-tone` เพื่อปรับข้อความให้อบอุ่นและเห็นใจผู้อ่านมากขึ้น (typed-only) | เขียนใหม่ให้น้ำเสียงเป็นมิตร สาระและสิ่งที่ต้องทำยังชัดเท่าเดิม แล้วบอกว่าปรับตรงไหนบ้าง |
 
 ตัวอย่าง prompt:
 
@@ -92,6 +93,7 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 | `skills/technical-writing/` | `SKILL.md` ไฟล์เดียว |
 | `skills/thai-summary/` | `SKILL.md` (template สรุป 5 หัวข้อ), `scripts/summary_check.py` |
 | `skills/executive-summary/` | `SKILL.md` ไฟล์เดียว |
+| `skills/friendly-tone/` | `SKILL.md` ไฟล์เดียว |
 | `evals/` | 78 เคสรูปแบบ `claude plugin eval` อธิบายใน [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | ขั้นตอนตรวจเอกสาร (เดิมเป็น skill) และ `doc_check.py` |
 | `docs/persuasion/` | ขั้นตอนเขียนโน้มน้าวใจอย่างซื่อสัตย์ (plain doc ไม่ใช่ skill) |
