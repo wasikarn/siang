@@ -18,7 +18,7 @@ Pin these down:
 - **Register:** formal, casual, urgent or sensitive.
 - **Expected reply:** an answer, a decision, an acknowledgement, a date, a document.
 
-**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when the page open in Orca's browser fits, read it through the `orca-cli` skill and say in one line which page you used; skip this silently when there is no Orca, no open page, or the page does not fit. Else ask for the message, pasted or as a link in one line, and stop there.
+**Nothing given:** use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when a page open in Orca's browser in the current workspace fits, read it through the `orca-cli` skill (`orca tab list` without `--worktree all`) and say in one line which page you used; skip this silently when there is no Orca, no open page there, or the page does not fit. Else ask for the message, pasted or as a link in one line, and stop there.
 
 Done when you can state the ask and the expected reply in one sentence each.
 
