@@ -133,3 +133,11 @@ that text is covered by their MIT notices above.
   interviews, scene emotional targets, options for structural problems, style lenses, the unexpected alternative,
   an avoid list, reacting to drafts, delegating chores, an ideas file, a warm-up). The skill's wording and examples
   are siang's own; no passage or example from the page was copied.
+
+## cursor/plugins pstack
+
+- Project: https://github.com/cursor/plugins/tree/main/pstack (plugin 0.15.51, read 2026-12-04). MIT License,
+  Copyright (c) 2026 Lauren Tan.
+- Used for: cue row #14 in `skills/humanize/cue-sheet.md` and the English fix list in §14 (an em dash becomes a period or a comma, no colon or
+  parentheses), following its `unslop` skill. `skills/technical-writing/SKILL.md` step 3 only points to the installed
+  plugin's file; no pstack text is copied into siang.
