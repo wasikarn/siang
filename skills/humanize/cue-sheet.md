@@ -17,7 +17,7 @@ Scan for these 36 universal tells (all languages). Thai-only tells: §31–§42 
 | 11 | Elegant variation (historical) | worker→worker process→job runner→queue consumer for one process; common in older models, much rarer in newer ones | Reuse the same noun; weak evidence on its own |
 | 12 | False ranges (weak) | "from X to Y" off-scale / ตั้งแต่…จนถึง, จาก…สู่; no longer on Wikipedia's list | List the items plainly; weak evidence on its own |
 | 13 | Passive / subjectless | "logs are rotated, no setup required" | Name the actor; active voice |
-| 14 | Em dashes | `—` used for asides | Period / comma / colon / parens (en-dash ranges `40–60%` are fine) |
+| 14 | Em dashes | `—` used for asides | Period / comma (en-dash ranges `40–60%` are fine) |
 | 15 | Boldface overuse | mechanical `**bold**` | Drop decorative bold |
 | 16 | Inline-header lists | `- **X:**` that restates X | Prose or plain bullets |
 | 17 | Title case headings | `## How To Configure Rate Limiting` | Sentence case |
