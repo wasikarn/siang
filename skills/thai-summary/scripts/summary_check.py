@@ -4,7 +4,8 @@ Usage: summary_check.py SUMMARY.md   (- for stdin)
 Prints JSON {"file", "findings": [{"check", "detail"}]}. Exit 0 when clean, 1 when there are findings, 2 on bad input (unreadable or not UTF-8).
 Checks: missing / extra (any heading level) / out-of-order headings, an empty section, text before the first
 heading, a fenced code block, conclusion over 3 lines, key points not 2-4 top-level bullets or numbered items (a sub-bullet indented to its parent item's text is not counted; four spaces make code), an action item not shaped
-"who — what — when" (the separator is the three-part split on " — ", so a spaced em dash inside a part fails), "ไม่มี" beside another entry in the decision, action or open-question section, length over MAX_CHARS.
+"who — what — when" (the separator is the three-part split on " — ", so a spaced em dash inside a part fails), "ไม่มี" beside another entry in the decision, action or open-question section, length over MAX_CHARS,
+a Thai transliteration of a technical term from TRANSLIT (write the English word instead).
 Limits (shortcut: line-based, no real Markdown parse; upgrade if fenced code in a summary matters):
 length counts non-space characters, since Thai has no spaces between words.
 """
@@ -17,6 +18,10 @@ NONE = "ไม่มี"
 WRAP = "\"“”'`*_ .。"  # quotes, backticks, bold, full stop around an entry
 MAX_CHARS = 1500  # about 500 English words
 MARKER = r"(?:[-*+]|\d+[.)])\s+"  # a Markdown list marker: -, *, + or 1. / 1)
+# Thai transliteration -> the English term to write. Thai has no word spaces, so each is a substring match;
+# the lookbehind keeps ไฟล์ inside โปรไฟล์ (profile) from matching. Add a word as one more entry.
+TRANSLIT = {"(?<!โปร)ไฟล์": "file", "โฟลเดอร์": "folder", "รีโป": "repo", "คอมมิต": "commit", "บรานช์": "branch",
+            "แบรนช์": "branch", "ดีพลอย": "deploy", "เทสต์": "test", "ทิกเก็ต": "ticket"}
 
 
 def is_none(line):
@@ -101,6 +106,9 @@ def check(text):
         items = body.get(h, [])
         if any(is_none(x) for x in items) and len(items) > 1:
             add("none-with-content", h)
+    for word, en in TRANSLIT.items():
+        if re.search(word, text):
+            add("transliteration", f"{word.split(')')[-1]}: write \"{en}\" in English")
     n = len(re.sub(r"\s", "", text))
     if n > MAX_CHARS:
         add("too-long", f"{n} chars, max {MAX_CHARS}")
