@@ -14,7 +14,7 @@ A requested summary takes the same five sections in the same order every time, s
 ## Steps
 
 1. **Read** the source end to end.
-2. **Write** the summary in exactly this shape:
+2. **Write** the summary where § Reply says (the file the user named, else the reply), in exactly this shape:
 ```markdown
 ## ข้อสรุป
 <1-3 บรรทัด: ผลลัพธ์ที่ผู้อ่านต้องรู้มากที่สุด>
