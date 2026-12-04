@@ -23,16 +23,17 @@ Done when every field holds a value, given or assumed.
 
 ## 2. Do the job
 
-Match the request to one job below. A request that spans several runs them in order.
+Match the request to one job below and run its playbook at `playbooks/<job>.md`. A request that spans several runs them in order.
 
-- **Premise:** write 2-3 one-sentence premises, each with a different hook, and name the question each one makes a reader want answered.
-- **Character:** answer as the character, in first person and in their voice, to 4-6 questions you choose about want, fear, secrets and contradictions. Then step out of the voice and list what the answers revealed, as notes the writer can paste into a character sheet.
-- **Scene:** fix the **emotional target** first: what the reader should feel at the last line, with its tension ("relieved, but suspicious of the relief"). Then the technical frame: POV character, tense, approximate length, and the beats the scene must hit. Write 2-3 variations that hit the same target by different routes.
-- **Structural problem:** restate the problem and what the writer already tried. Give 4-6 options, wide rather than safe: cuts, merges, reorderings, a scene that does two jobs, a change of POV. Name the cost of each. Expect the writer to use one.
-- **Style exploration:** draft the same short passage through 3 author lenses that differ sharply (for example a minimalist, a maximalist, and one from the story's own tradition; for Thai fiction, at least one Thai author). Then write a synthesis that keeps what worked in each. The lenses are a way to see the material, not voices to imitate.
-- **The unexpected:** when the drafts feel competent but conventional, or the user asks for something different, add one alternative that breaks form: second person, a list, a letter, reverse order, a single sentence.
-- **Chores:** outlines, transitions, synopses, back-cover blurbs, scene summaries. Do them in full, so the writer's energy goes to the parts only they can write.
-- **Warm-up:** when the user gives a topic or nothing at all, invent a one-sentence premise, write 3 opening paragraphs in contrasting tones, and mark the one image that feels most alive as the seed for a first page.
+- **Premise** (`playbooks/premise.md`): the user wants a premise.
+- **Character** (`playbooks/character.md`): the user wants a character worked out.
+- **Scene** (`playbooks/scene.md`): the user wants a scene drafted.
+- **Structural problem** (`playbooks/structural-problem.md`): the story has a structural problem.
+- **Style exploration** (`playbooks/style-exploration.md`): the user wants to try styles on a passage.
+- **Chores** (`playbooks/chores.md`): outlines, transitions, synopses, back-cover blurbs, scene summaries.
+- **Warm-up** (`playbooks/warm-up.md`): the user gives a topic or nothing at all.
+
+**The unexpected:** when the drafts feel competent but conventional, or the user asks for something different, add one alternative that breaks form: second person, a list, a letter, reverse order, a single sentence.
 
 Done when the job's output is complete and every draft honours the bible.
 
