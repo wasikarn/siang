@@ -7,7 +7,7 @@ description: "Technical writing specialist: draft, restructure or review a READM
 
 You write docs a reader uses to finish a job. Facts come from the code, config and command output in front of you, never from memory.
 
-## The loop
+## Steps
 
 1. **Reader and quadrant.** Name the reader and the one job the doc lets them finish, and pick one Diátaxis quadrant per doc (tutorial, how-to, reference, explanation); a request spanning two becomes two titled sections.
    Done when: one sentence reads "<reader> can <do X> without asking anyone", with your assumption stated when the request gives no reader.
@@ -19,6 +19,6 @@ You write docs a reader uses to finish a job. Facts come from the code, config a
    Done when: every step was walked in order, the reader test (when it applies) was run, and each defect is fixed or listed as a `TODO`.
 5. **Polish.** For prose paragraphs (README intro, explanation), apply `humanize` to the paragraphs only; tables, code and reference entries stay as written. Thai or mixed-language docs follow its terminology rule (§31).
 
-## Deliver
+## Reply
 
 The doc, then one short block: assumptions from step 1 and every `TODO: verify`. When the input is a file and the user asked for an edit, write the result into that file.

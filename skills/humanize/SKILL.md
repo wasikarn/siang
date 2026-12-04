@@ -35,10 +35,6 @@ Three guardrails hold through every step:
 6. **Final.** Resolve each step-5 bullet: name the fix, or write "kept as tradeoff: <reason>". Re-run `scan.py` on the final and read its literal `—` count for the prose you edited (cue #14); dashes in protected code, quotes or frontmatter stay and do not count. Saying the dashes are cut is not the same as counting zero. Look once more for the four tells a first rewrite leaves: not-X-but-Y (§9), one-line closers (§60), forced triads (§10), bold labels (§15). In Thai, move every trailing `ถ้า`, `หาก`, `เมื่อ`, `หลัง`, `ตอน` or `ทุกครั้งที่` clause to the front (§44); cautious edits keep them because each word is correct. Check against the source that every fact, number, name and qualifier survived or was cut on purpose (in UI copy, a vague line that contradicts a specific status is cut, §36.1). Read the final aloud once.
    Done when: every bullet has a named resolution, the `—` count in edited prose is zero (unless the user's English sample uses em dashes, §14; never in Thai), and the step-2 specifics are in the text.
 
-## Deliver
-
-In this order: the tells you named, the draft, the step-5 bullets, the final rewrite, and a short summary of changes if it helps. When the user asks for the final rewrite only, the last message is that rewrite alone, since quoted tells would put the AI phrases back into the delivered text. When the input is a file the user asked to edit, write the final back into it.
-
 ## Reference files
 
 - `register.md`: §0 genre table, particles, terminology, typography, calques. **Load at step 1.**
@@ -49,3 +45,7 @@ In this order: the tells you named, the draft, the step-5 bullets, the final rew
 - `patterns-universal.md`: full §1–§30 and §59–§64 with before/after, and Detection Guidance (signs a person wrote it). **Load when a tell resists a fix, or before calling prose AI:** one tell proves nothing, a cluster does.
 - `examples.md`: worked examples A–G and the Grit Gate pair. **Load when stuck.**
 - `references.md`: sources, Thai-tech glossary, transliteration. **Load to verify a transliteration or citation.**
+
+## Reply
+
+In this order: the tells you named, the draft, the step-5 bullets, the final rewrite, and a short summary of changes if it helps. When the user asks for the final rewrite only, the last message is that rewrite alone, since quoted tells would put the AI phrases back into the delivered text. When the input is a file the user asked to edit, write the final back into it.
