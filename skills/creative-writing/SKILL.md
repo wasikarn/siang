@@ -23,7 +23,7 @@ Done when every field holds a value, given or assumed.
 
 ## 2. Do the job
 
-Match the request to one job below and run its playbook at `playbooks/<job>.md`. A request that spans several runs them in order.
+Match the request to one job below, open its playbook at `playbooks/<job>.md`, copy its steps into the task list, then run them. A request that spans several runs them in order.
 
 - **Premise** (`playbooks/premise.md`): the user wants a premise.
 - **Character** (`playbooks/character.md`): the user wants a character worked out.
