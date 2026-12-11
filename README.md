@@ -121,7 +121,7 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 | `docs/document-review/` | ขั้นตอนตรวจเอกสาร (เดิมเป็น skill) และ `doc_check.py` |
 | `docs/persuasion/` | ขั้นตอนเขียนโน้มน้าวใจอย่างซื่อสัตย์ (plain doc ไม่ใช่ skill) |
 | `docs/eval-runs/` | ผลรัน eval ที่เก็บไว้ ([README](docs/eval-runs/README.md)) |
-| `tests/` | เช็กฟรีที่ CI รันทุก push |
+| `tests/` | เช็กฟรีที่ต้องรันเองก่อน commit หรือเปิด PR (ไม่มี CI) |
 | `GLOSSARY.md` | ศัพท์ของโปรเจกต์ |
 
 ## Eval

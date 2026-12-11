@@ -122,7 +122,7 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 | `evals/` | 78 cases in `claude plugin eval` format, described in [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | the document-review procedure (formerly a skill) and `doc_check.py` |
 | `docs/eval-runs/` | archived eval run results ([README](docs/eval-runs/README.md)) |
-| `tests/` | free checks that CI runs on every push |
+| `tests/` | free checks to run yourself before a commit or PR (no CI) |
 | `GLOSSARY.md` | project terms |
 
 ## Evals
