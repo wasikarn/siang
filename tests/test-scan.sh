@@ -205,6 +205,24 @@ skill จะอยู่ใน plugin ได้ต้องผ่านเกณ
 ระบบสามารถห้ามเก้าอี้ได้ `สามข้อ`
 ทั้งสามารถอ่านได้ และทั้งห้ามเขียน
 MD
+expect "§56 ทั้งสาม then a space"         "§56 quantity in Thai number words: ทั้งสาม" <<< "ทั้งสาม คนช่วยกัน"
+expect "§56 ทั้ง + Thai word, not a count" "0 candidate(s)" <<'MD'
+ทั้งสามีและภรรยามาด้วย
+ทั้งห้างและตลาดปิด
+ทั้งสามัญชนและขุนนาง
+ทั้งสามัคคีและอดทน
+ทั้งสามเณรและพระ
+ทั้งสี่แยกปิด
+ทั้งสามารถอ่านได้ ทั้งห้ามเขียน ทั้งสี่เหลี่ยม ทั้งหกล้ม ทั้งเก้าอี้ ทั้งสองฝั่ง
+MD
+expect "repeated-word compounds" "0 candidate(s)" <<'MD'
+นอกจาก A จาก B
+ตั้งแต่ v2 แต่ v1
+ตั้งค่า env ค่า default
+ตรวจสอบสถานะ job สถานะ failed
+ใช้ได้ถ้า config ถ้า
+ไม่ได้เปิด flag เปิด
+MD
 # The new cues stay quiet on the repo's own writing: whole files, and each de-quoted example block.
 corpus=("$root"/skills/humanize/examples.md "$root"/skills/humanize/playbooks/*.md "$root"/skills/*/SKILL.md "$root"/README.md "$root"/README.en.md)
 out=$(python3 - "$scan" "${corpus[@]}" <<'PY'
