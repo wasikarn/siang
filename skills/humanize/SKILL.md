@@ -21,6 +21,14 @@ Four guardrails hold through every step:
 
 **Nothing given** (the request came with no text, file or URL; when it came with one, skip this paragraph and add no line about what you used): use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when a page open in Orca's browser in the current workspace fits, read it through the `orca-cli` skill (`orca tab list` without `--worktree all`) and say in one line which page you used; when there is no Orca, no open page there, or the page does not fit, skip this step without mentioning Orca, the browser or the skipped steps. Else the whole reply is one line that asks for the text to edit, and nothing else.
 
+## Jobs
+
+Match the request to one job before step 1. A job with a playbook: open it, copy its steps into the task list, and run them with steps 1-6. Any other request runs steps 1-6 as written.
+
+- **Chat message or thread reply:** `playbooks/chat-reply.md`.
+- **A file to edit:** `playbooks/whole-file.md`.
+- **A rewrite reported wrong, or one to check against its source:** `playbooks/rewrite-check.md`.
+
 ## Steps
 
 1. **Register.** Read `register.md` and pick genre (A chat, B standup/PR/commit, C UI, D prose) and language. Skipping this is the first cause of AI-sounding output.
