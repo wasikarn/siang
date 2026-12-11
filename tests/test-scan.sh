@@ -182,6 +182,14 @@ expect "§56 duration สี่สัปดาห์"         "§56 quantity in 
 expect "§56 duration สองวัน"            "§56 quantity in Thai number words: สองวัน" <<< "canary รันมาสองวัน"
 expect "§56 สองอัน"                     "§56 quantity in Thai number words: สองอัน" <<< "มีสองอันที่เป็น bug จริง"
 expect "§56 durations and อัน as numerals ok" "0 candidate(s)" <<< "เปิดไป 4 สัปดาห์ canary รันมา 2 วัน มี 2 อันที่เป็น bug จริง"
+expect "§56 สี่ชื่อ"                     "§56 quantity in Thai number words: สี่ชื่อ" <<< "ใน list มีสี่ชื่อ"
+expect "§56 สามไฟล์"                    "§56 quantity in Thai number words: สามไฟล์" <<< "PR นี้แก้สามไฟล์"
+expect "§56 สองบรรทัด"                  "§56 quantity in Thai number words: สองบรรทัด" <<< "แก้สองบรรทัดพอ"
+expect "§56 สองชั่วโมง"                  "§56 quantity in Thai number words: สองชั่วโมง" <<< "รอสองชั่วโมง"
+expect "§56 dev nouns"                  "4 candidate(s)" <<< "เปิดสามหน้า แบ่งสองทีม ทำห้างาน ส่งสี่รูป"
+expect "number before an English noun"  "§53 Thai numeral before an English noun" <<< "วันนี้เปิดห้า PR"
+expect "§56 dev nouns as numerals ok"   "0 candidate(s)" <<< "ทั้ง 4 ชื่อ แก้ 3 ไฟล์ เปิด 3 หน้า แบ่ง 2 ทีม ทำ 5 งาน ส่ง 4 รูป"
+expect "§56 compounds and idioms"       "0 candidate(s)" <<< "สามีนั่งเก้าอี้ หนึ่งในทีม รอบที่สองผ่าน ครั้งแรกพัง ห้ามงาน \`สี่ชื่อ\`"
 expect "§56 README original lines"    "3 candidate(s)" <<'MD'
 คำอธิบาย PR ที่มีสามข้อยาวเท่ากันเป๊ะ
 เทียบกับทั้งสี่แหล่งนี้แล้ว ไม่เจอช่วงที่ซ้ำกันตั้งแต่หกคำขึ้นไป
