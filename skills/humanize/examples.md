@@ -35,7 +35,7 @@
 > โดยรวมแล้ว อนาคตของการ review โค้ดในทีมเราสดใสมาก และนี่เป็นเพียงจุดเริ่มต้นเท่านั้น ถ้าอยากให้เจาะลึกส่วนไหนเพิ่ม บอกได้เลยนะครับ!
 
 **Draft rewrite:**
-> ทดลองเปิด AI review bot บน repo `api` สี่สัปดาห์ bot comment ไป 140 ครั้ง ทีม accept 31 มีสองอันที่เจอ bug จริง: null check ที่หายไป กับ off-by-one ตรง pagination
+> ทดลองเปิด AI review bot บน repo `api` 4 สัปดาห์ bot comment ไป 140 ครั้ง ทีม accept 31 มี 2 อันที่เจอ bug จริง: null check ที่หายไป กับ off-by-one ตรง pagination
 >
 > หลาย comment ซ้ำกับที่ lint จับได้อยู่แล้ว ส่วน review time เราไม่ได้วัด
 >
@@ -47,7 +47,7 @@
 - "สรุปคือ" opens the decision like a template.
 
 **Final rewrite:**
-> เปิด AI review bot บน `api` ไปสี่สัปดาห์ bot comment 140 ครั้ง เรา accept 31 ในนั้นมีสองอันที่เป็น bug จริง คือ null check ที่หายไป กับ off-by-one ตรง pagination
+> เปิด AI review bot บน `api` ไป 4 สัปดาห์ bot comment 140 ครั้ง เรา accept 31 ในนั้นมี 2 อันที่เป็น bug จริง คือ null check ที่หายไป กับ off-by-one ตรง pagination
 >
 > หลาย comment ซ้ำกับที่ lint จับอยู่แล้ว review time ไม่ได้วัด เลยบอกไม่ได้ว่าเร็วขึ้นไหม
 >
@@ -63,7 +63,7 @@ Same facts, neutral report → real voice. Illustrates `grit.md`'s Grit Gate (su
 commit to a point of view):
 
 > ❌ การทดสอบ canary สองวันให้ผลลัพธ์ที่น่าสนใจ error rate ไม่เปลี่ยน latency p50 เพิ่มขึ้น 4 ms ทีมบางส่วนพร้อม rollout ขณะที่บางส่วนต้องการรออีกหนึ่งสัปดาห์
-> ✅ canary รันมาสองวัน error rate นิ่ง แต่ p50 ขึ้น 4 ms ผมยังไม่แน่ใจว่า 4 ms นี้ยอมได้ไหม ในทีมบางคนอยากปล่อยเลย บางคนขอรออีกสัปดาห์
+> ✅ canary รันมา 2 วัน error rate นิ่ง แต่ p50 ขึ้น 4 ms ผมยังไม่แน่ใจว่า 4 ms นี้ยอมได้ไหม ในทีมบางคนอยากปล่อยเลย บางคนขอรออีกสัปดาห์
 
 The point of view ("ผมยังไม่แน่ใจ") came from the author when asked. Don't invent one: ask, or offer it as a suggestion next to the rewrite.
 

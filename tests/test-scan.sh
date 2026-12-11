@@ -178,6 +178,10 @@ expect "§56 สามข้อ"                    "§56 quantity in Thai numbe
 expect "§56 ทั้งสี่แหล่ง"               "§56 quantity in Thai number words: ทั้งสี่" <<< "เทียบกับทั้งสี่แหล่งนี้แล้ว"
 expect "§56 หกคำ"                      "§56 quantity in Thai number words: หกคำ" <<< "ซ้ำกันตั้งแต่หกคำขึ้นไป"
 expect "§56 ทั้งสาม"                    "§56 quantity in Thai number words: ทั้งสาม" <<< "ขอบคุณผู้เขียนทั้งสามที่ช่วย"
+expect "§56 duration สี่สัปดาห์"         "§56 quantity in Thai number words: สี่สัปดาห์" <<< "เปิด bot ไปสี่สัปดาห์"
+expect "§56 duration สองวัน"            "§56 quantity in Thai number words: สองวัน" <<< "canary รันมาสองวัน"
+expect "§56 สองอัน"                     "§56 quantity in Thai number words: สองอัน" <<< "มีสองอันที่เป็น bug จริง"
+expect "§56 durations and อัน as numerals ok" "0 candidate(s)" <<< "เปิดไป 4 สัปดาห์ canary รันมา 2 วัน มี 2 อันที่เป็น bug จริง"
 expect "§56 README original lines"    "3 candidate(s)" <<'MD'
 คำอธิบาย PR ที่มีสามข้อยาวเท่ากันเป๊ะ
 เทียบกับทั้งสี่แหล่งนี้แล้ว ไม่เจอช่วงที่ซ้ำกันตั้งแต่หกคำขึ้นไป
@@ -190,7 +194,6 @@ skill จะอยู่ใน plugin ได้ต้องผ่านเกณ
 ครั้งแรกผ่าน รอบที่ห้าพัง ข้อที่สองยังค้าง
 หนึ่งในนั้นคือ cache และตัวหนึ่งยังช้า
 ใช้เวลาสองสามวัน แก้ทั้งสองฝั่ง
-เปิดไปสี่สัปดาห์ มีสองอันที่เป็น bug จริง
 ระบบสามารถห้ามเก้าอี้ได้ `สามข้อ`
 ทั้งสามารถอ่านได้ และทั้งห้ามเขียน
 MD
@@ -204,7 +207,8 @@ for f in files:
     text = open(f, encoding="utf-8").read()
     blocks, cur = [text], []
     for line in text.splitlines() + [""]:
-        if line.startswith(">"): cur.append(re.sub(r"^> ?", "", line))
+        if line.startswith(">"):
+            if "❌" not in line: cur.append(re.sub(r"^> ?", "", line))  # a ❌ line shows the tell on purpose
         elif cur: blocks.append("\n".join(cur)); cur = []
     for b in blocks:
         res = subprocess.run([sys.executable, scan, "-"], input=b.encode(), capture_output=True).stdout.decode()
