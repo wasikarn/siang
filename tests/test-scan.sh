@@ -223,6 +223,15 @@ expect "repeated-word compounds" "0 candidate(s)" <<'MD'
 ใช้ได้ถ้า config ถ้า
 ไม่ได้เปิด flag เปิด
 MD
+# A "---" first line with no closing "---" is not frontmatter: the text below it is scanned.
+expect "unclosed frontmatter scanned"   "L3: §7 AI vocabulary: delve" <<'MD'
+---
+title: x
+We delve in.
+MD
+# scan.py imports as a module (no output on import) and scan() returns (line, section, label, match) tuples.
+if out=$(python3 -B -c 'import sys; sys.path.insert(0, sys.argv[1]); import scan; assert scan.scan("We delve.") == [(1, "§7", "AI vocabulary", "delve")]' "$root/skills/humanize/scripts") && [[ -z "$out" ]]; then
+  echo "PASS import as a module"; else echo "FAIL import as a module: $out"; fail=1; fi
 # The new cues stay quiet on the repo's own writing: whole files, and each de-quoted example block.
 corpus=("$root"/skills/humanize/examples.md "$root"/skills/humanize/playbooks/*.md "$root"/skills/*/SKILL.md "$root"/README.md "$root"/README.en.md)
 out=$(python3 - "$scan" "${corpus[@]}" <<'PY'
