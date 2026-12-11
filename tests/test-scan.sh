@@ -154,6 +154,11 @@ It is fast. Fast enough.
 ผ่าน 35/35 35/35 รอบ
 ค่อยๆ ทำ ช้า ๆ ไม่ต้องเร็วๆ
 ทั้งช้าทั้งเปลือง
+| ไม่รองรับ | รองรับ |
+ไม่ผ่าน → ผ่าน
+ไม่สำเร็จ หรือ สำเร็จ
+รันเสร็จเลย deploy เลย
+แก้ตัวนี้ branch นี้
 MD
 expect "§29 three short headings"     "§29 many headings for a short text" <<'MD'
 ## One
@@ -187,6 +192,7 @@ skill จะอยู่ใน plugin ได้ต้องผ่านเกณ
 ใช้เวลาสองสามวัน แก้ทั้งสองฝั่ง
 เปิดไปสี่สัปดาห์ มีสองอันที่เป็น bug จริง
 ระบบสามารถห้ามเก้าอี้ได้ `สามข้อ`
+ทั้งสามารถอ่านได้ และทั้งห้ามเขียน
 MD
 # The new cues stay quiet on the repo's own writing: whole files, and each de-quoted example block.
 corpus=("$root"/skills/humanize/examples.md "$root"/skills/humanize/playbooks/*.md "$root"/skills/*/SKILL.md "$root"/README.md "$root"/README.en.md)

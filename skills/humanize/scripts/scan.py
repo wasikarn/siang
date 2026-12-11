@@ -48,12 +48,13 @@ RULES = [
     ("§40", "particle slip (ค่ะ for คะ)", r"((?<!ช)นะ|(?<!ผ้า)ไหม|มั้ย|หรือเปล่า)ค่ะ"),
     # ทั้ง + number, or a number before a counted-item classifier. Pass: ทั้งสอง (both), ที่ห้า (ordinal), หนึ่งใน,
     # ตัวหนึ่ง, สองสามวัน (a few), and durations and อัน (examples.md finals keep สี่สัปดาห์, สองวัน, สองอัน).
-    ("§56", "quantity in Thai number words", r"ทั้ง(สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ)|(?<!ที่)(?<!ทั้ง)(?<!สอง)(?<!สาม)(?<!สี่)(?<!ห้า)(สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ)(ข้อ|คำ|ตัว|คน|ครั้ง|รอบ|แหล่ง|ชิ้น|เรื่อง|บรรทัด|ส่วน|ขั้น|แบบ|เท่า|ประโยค|ย่อหน้า|รายการ|หัวข้อ|เคส|จุด|ชุด|กลุ่ม|ระดับ|เครื่อง)"),
+    ("§56", "quantity in Thai number words", r"ทั้ง(สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ)(?!ารถ|ม|เหลี่ยม|ล้ม|อี้)|(?<!ที่)(?<!ทั้ง)(?<!สอง)(?<!สาม)(?<!สี่)(?<!ห้า)(สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ)(ข้อ|คำ|ตัว|คน|ครั้ง|รอบ|แหล่ง|ชิ้น|เรื่อง|บรรทัด|ส่วน|ขั้น|แบบ|เท่า|ประโยค|ย่อหน้า|รายการ|หัวข้อ|เคส|จุด|ชุด|กลุ่ม|ระดับ|เครื่อง)"),
 ]
 COMPILED = [(s, label, re.compile(p)) for s, label, p in RULES]
 CODE = "\x00"  # stands in for removed inline code: a token boundary for the repeated-word cue only
 # Thai words that repeat in normal sentences (ทั้ง X ทั้ง Y, เสร็จแล้ว merge แล้ว); the repeated-word cue skips them.
-THAI_REPEATABLE = set("แล้ว ได้ อยู่ ไว้ ด้วย และ หรือ ที่ ก็ ทั้ง ยิ่ง ทีละ ไม่ จะ ให้ ของ ใน กับ เป็น คือ ว่า ไป มา".split())
+THAI_REPEATABLE = set("แล้ว ได้ อยู่ ไว้ ด้วย และ หรือ ที่ ก็ ทั้ง ยิ่ง ทีละ ไม่ จะ ให้ ของ ใน กับ เป็น คือ ว่า ไป มา "
+                      "เลย นี้ นั้น ก่อน ต่อ เอง อีก ครับ ค่ะ คะ นะ".split())
 # Lowest prose chars per heading in the repo's own docs is 448 (create-outline/SKILL.md); the 5-heading PR draft
 # in tests/fixtures/humanize has 137. Inline code is not counted.
 HEADING_MIN, CHARS_PER_HEADING = 3, 250
@@ -95,15 +96,20 @@ def prose_lines(text):
 def repeated_words(line):
     """Yield the span of a word typed twice: "the the", or a Thai word that ends a chunk and comes again
     within two chunks ("จะทิ้ง row ทิ้ง"). Sentence punctuation and inline code break the run."""
-    for seg in re.split(r"[\x00.!?;:,()]", line):
+    for seg in re.split(r"[\x00.!?;:,()|]", line):
         toks = seg.split()
         for i, a in enumerate(toks):
             for j in (i + 1, i + 2):
-                b = toks[j] if j < len(toks) else ""
-                if re.fullmatch(r"[A-Za-z]+", b) and j == i + 1:
+                if j >= len(toks):
+                    break
+                b = toks[j]
+                if j == i + 2 and not re.search(r"[A-Za-zก-ฮ]", toks[i + 1]):  # an arrow or symbol is not a word between
+                    hit = False
+                elif re.fullmatch(r"[A-Za-z]+", b) and j == i + 1:
                     hit = a.lower() == b.lower() and b.lower() not in ("that", "had")
                 elif re.fullmatch(r"[ก-ฮเ-ไ][ก-ๅ็-๎]+", b) and b not in THAI_REPEATABLE:  # ๆ (U+0E46) never matches
-                    hit = (a == b and j == i + 1) or (a.endswith(b) and len(a) > len(b) and re.fullmatch(r"[ก-๎]+", a))
+                    hit = (a == b and j == i + 1) or (a.endswith(b) and len(a) > len(b) and re.fullmatch(r"[ก-๎]+", a)
+                                                       and a[:-len(b)] not in ("ไม่", "ยังไม่"))  # ไม่ผ่าน หรือ ผ่าน contrasts
                 else:
                     hit = False
                 if hit:
