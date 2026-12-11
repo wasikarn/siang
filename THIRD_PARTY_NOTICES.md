@@ -78,7 +78,9 @@ SOFTWARE.
 - Used in: universal patterns §1-§30 (`skills/humanize/patterns-universal.md`, `cue-sheet.md`):
   pattern titles, order and structure, from v2.7.0. §59-§61 and the step-6 re-scan and dropped-fact
   check in `skills/humanize/SKILL.md` follow v3.1.0. §62-§64 and a few watch-list additions follow
-  4.0.0 plus unreleased changes, paraphrased with siang's own examples. Its rule text, before/after examples and the worked example
+  4.0.0 plus unreleased changes, paraphrased with siang's own examples. The job playbooks in
+  `skills/humanize/playbooks/` (2026-12-12) follow the same commit's file mode, reply and informal-text
+  notes and rewrite-problem issue form, in siang's own words. Its rule text, before/after examples and the worked example
   in `examples.md` were copied until 2026-11-09, when they were rewritten in siang's own words. A
   scratch script run on 2026-11-09 against the four upstream sources (humanizer, kien-thai,
   claude-thai-skills and the Wikipedia page) found no shared run of six or more words outside the
