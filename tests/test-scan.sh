@@ -132,6 +132,81 @@ expect "§19"  "§19 curly quote" <<< "He said “ship it”."
 expect "§53 numeral before English"  "§53 Thai numeral before an English noun" <<< "ระบบมีสอง skill ให้ใช้"
 expect "§53 numeral after another word" "§53 Thai numeral before an English noun" <<< "เคสของอีกสี่ skill รันซ้ำ"
 expect "§53 Arabic numeral is fine" "0 candidate(s)" <<< "ระบบมี 2 skill ให้ใช้ และ skill อีก 4 ตัว"
+# Three cues beyond single-line regexes: a word repeated next to itself (§53), many headings in a short text (§29),
+# and a quantity in Thai number words (§56).
+expect "PR draft: repeated word"      "§53 repeated word: จะทิ้ง row ทิ้ง" <<< "$(fixture humanize-th-pr-draft-planted)"
+expect "PR draft: heading density"    "§29 many headings for a short text" <<< "$(fixture humanize-th-pr-draft-planted)"
+expect "PR final: no hits"            "0 candidate(s)" <<< "$(fixture humanize-th-pr-final)"
+expect "§53 English the the"          "§53 repeated word: the the" <<< "Run the the migration first."
+expect "§53 Thai adjacent repeat"     "§53 repeated word: ระบบจะลบ ลบ" <<< "ระบบจะลบ ลบ file เก่า"
+expect "repeated-word controls" "0 candidate(s)" <<'MD'
+Use the `x` the same way.
+deploy แล้ว `make` แล้วค่อย merge
+ใช้ได้ทั้ง built-in ทั้ง plugin
+ยิ่ง cache ยิ่งเร็ว
+อ่านทีละ row ทีละ row
+deploy เสร็จแล้ว merge แล้ว
+อ่านได้ เขียนได้
+เลือก A และ B และ C
+Walk through it step by step, end to end.
+I know that that works, and it had had a fix.
+It is fast. Fast enough.
+ผ่าน 35/35 35/35 รอบ
+ค่อยๆ ทำ ช้า ๆ ไม่ต้องเร็วๆ
+ทั้งช้าทั้งเปลือง
+MD
+expect "§29 three short headings"     "§29 many headings for a short text" <<'MD'
+## One
+Short.
+## Two
+Short.
+## Three
+Short.
+MD
+expect "§29 two short headings ok"    "0 candidate(s)" <<'MD'
+## One
+Short.
+## Two
+Short.
+MD
+expect "§56 สามข้อ"                    "§56 quantity in Thai number words: สามข้อ" <<< "PR มีสามข้อยาวเท่ากัน"
+expect "§56 ทั้งสี่แหล่ง"               "§56 quantity in Thai number words: ทั้งสี่" <<< "เทียบกับทั้งสี่แหล่งนี้แล้ว"
+expect "§56 หกคำ"                      "§56 quantity in Thai number words: หกคำ" <<< "ซ้ำกันตั้งแต่หกคำขึ้นไป"
+expect "§56 ทั้งสาม"                    "§56 quantity in Thai number words: ทั้งสาม" <<< "ขอบคุณผู้เขียนทั้งสามที่ช่วย"
+expect "§56 README original lines"    "3 candidate(s)" <<'MD'
+คำอธิบาย PR ที่มีสามข้อยาวเท่ากันเป๊ะ
+เทียบกับทั้งสี่แหล่งนี้แล้ว ไม่เจอช่วงที่ซ้ำกันตั้งแต่หกคำขึ้นไป
+MD
+expect "§56 controls" "0 candidate(s)" <<'MD'
+คำอธิบาย PR ที่มี 3 ข้อยาวเท่ากันเป๊ะ
+เทียบกับทั้ง 4 แหล่งนี้แล้ว ไม่เจอช่วงที่ซ้ำกันตั้งแต่ 6 คำขึ้นไป
+ขอบคุณผู้เขียนทั้ง 3 คนที่เผยแพร่งานภายใต้ MIT
+skill จะอยู่ใน plugin ได้ต้องผ่านเกณฑ์
+ครั้งแรกผ่าน รอบที่ห้าพัง ข้อที่สองยังค้าง
+หนึ่งในนั้นคือ cache และตัวหนึ่งยังช้า
+ใช้เวลาสองสามวัน แก้ทั้งสองฝั่ง
+เปิดไปสี่สัปดาห์ มีสองอันที่เป็น bug จริง
+ระบบสามารถห้ามเก้าอี้ได้ `สามข้อ`
+MD
+# The new cues stay quiet on the repo's own writing: whole files, and each de-quoted example block.
+corpus=("$root"/skills/humanize/examples.md "$root"/skills/humanize/playbooks/*.md "$root"/skills/*/SKILL.md "$root"/README.md "$root"/README.en.md)
+out=$(python3 - "$scan" "${corpus[@]}" <<'PY'
+import re, subprocess, sys
+scan, files = sys.argv[1], sys.argv[2:]
+labels = ("repeated word", "many headings", "Thai number words")
+for f in files:
+    text = open(f, encoding="utf-8").read()
+    blocks, cur = [text], []
+    for line in text.splitlines() + [""]:
+        if line.startswith(">"): cur.append(re.sub(r"^> ?", "", line))
+        elif cur: blocks.append("\n".join(cur)); cur = []
+    for b in blocks:
+        res = subprocess.run([sys.executable, scan, "-"], input=b.encode(), capture_output=True).stdout.decode()
+        for hit in res.splitlines():
+            if any(l in hit for l in labels): print(f"{f}: {hit}")
+PY
+)
+if [[ -z "$out" ]]; then echo "PASS new cues quiet on examples, playbooks, SKILL and README files"; else echo "FAIL new cues fired:"; echo "$out"; fail=1; fi
 # The repo's own READMEs must scan clean: they are Thai prose this tool is meant to check.
 for f in README.md README.en.md; do
   out=$(python3 "$scan" "$root/$f")

@@ -12,7 +12,9 @@ bullets of exactly equal length, a Thai notice that ends every sentence in ค�
 then stop trusting the rest. The other problem is a Thai PDF that copies out as garbage characters, so search
 and RAG fail.
 
-siang bundles 17 skills: the first 5 in the table below handle these problems, and the other 12 are typed-only. เสียง means "voice".
+siang bundles 17 skills: the first 2 in the table below handle these problems, and the other 12 are typed-only.
+
+เสียง means "voice".
 
 ## Install
 
@@ -87,8 +89,8 @@ python3 docs/document-review/doc_check.py runbook.md --sections "Purpose,Procedu
 
 `skills/humanize/` holds the step order in `SKILL.md`, a cue sheet, universal patterns (§1-§30, §59-§64), Thai
 patterns (§31-§42, §53-§58), Thai sentence structure (§43-§52) and examples. `scripts/scan.py` finds the tells
-a pattern can catch (em dashes, AI-flavored words, chat-style closers, Thai spelling and date formats), with line
-numbers and § numbers:
+a pattern can catch (em dashes, AI-flavored words, chat-style closers, Thai spelling and date formats, a word typed
+twice, many headings in a short text, quantities in Thai number words), with line numbers and § numbers:
 
 ```bash
 python3 skills/humanize/scripts/scan.py draft.md   # or pipe into stdin
@@ -157,6 +159,8 @@ bash tests/test-section-refs.sh   # every §N and cue #N must resolve
 bash tests/test-scan.sh
 bash tests/test-voice.sh
 bash tests/test-doc-check.sh
+bash tests/test-summary-check.sh
+bash tests/test-leakage.sh
 bash tests/test-pua.sh
 bash tests/test-pua-pdf.sh        # skips without pikepdf and pdftotext
 bash tests/test-version-hook.sh

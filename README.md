@@ -7,11 +7,13 @@ plugin ของ Claude Code สำหรับงานเขียนภาษ
 
 ## ทำไมต้องมี
 
-ข้อความจาก AI มีกลิ่น standup ที่เปิดว่า "ยินดีที่จะแจ้งให้ทราบ" คำอธิบาย PR ที่มีสามข้อยาวเท่ากันเป๊ะ
+ข้อความจาก AI มีกลิ่น standup ที่เปิดว่า "ยินดีที่จะแจ้งให้ทราบ" คำอธิบาย PR ที่มี 3 ข้อยาวเท่ากันเป๊ะ
 ประกาศภาษาไทยที่ลงท้ายครับทุกประโยค คนอ่านรู้ตั้งแต่บรรทัดแรก แล้วก็เลิกเชื่อส่วนที่เหลือ
 อีกปัญหาคือ PDF ไทยที่ copy ออกมาแล้วได้อักขระประหลาด ค้นหาไม่ได้ ใช้กับ RAG ไม่ได้
 
-siang รวม skill 17 ตัว 5 ตัวแรกในตารางด้านล่างสำหรับงานเหล่านี้ อีก 12 ตัวเป็น typed-only ชื่อ "เสียง" แปลว่า voice
+siang มี skill 17 ตัว 2 ตัวแรกในตารางด้านล่างใช้กับปัญหาเหล่านี้ อีก 12 ตัวเป็น typed-only
+
+ชื่อ "เสียง" แปลว่า voice
 
 ## ติดตั้ง
 
@@ -84,8 +86,9 @@ python3 docs/document-review/doc_check.py runbook.md --sections "Purpose,Procedu
 ### humanize
 
 `skills/humanize/` เก็บลำดับขั้นใน `SKILL.md`, cue sheet, pattern สากล (§1-§30, §59-§64), pattern ไทย
-(§31-§42, §53-§58), โครงสร้างประโยคไทย (§43-§52) และตัวอย่าง `scripts/scan.py` ไล่หา tell ที่ pattern
-จับได้ (em dash, คำสาย AI, ประโยคปิดแบบ chat, การสะกดและรูปแบบวันที่ไทย) พร้อมเลขบรรทัดและเลข §:
+(§31-§42, §53-§58), โครงสร้างประโยคไทย (§43-§52) และตัวอย่าง ส่วน `scripts/scan.py` ไล่หา tell ที่ pattern
+จับได้ (em dash, คำสาย AI, ประโยคปิดแบบ chat, การสะกดและรูปแบบวันที่ไทย, คำซ้ำติดกัน, heading เยอะในข้อความสั้น,
+จำนวนที่เขียนเป็นคำไทย) พร้อมเลขบรรทัดและเลข §:
 
 ```bash
 python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้า stdin
@@ -123,7 +126,7 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 
 ## Eval
 
-skill ตัวหนึ่งอยู่ใน plugin ได้เมื่อผ่านเกณฑ์: with-skill mean เกิน 0.80 (5 รอบต่อฝั่ง) และไม่มีเคสไหนแพ้ Claude
+skill จะอยู่ใน plugin ได้ต้องผ่านเกณฑ์: with-skill mean เกิน 0.80 (5 รอบต่อฝั่ง) และไม่มีเคสไหนแพ้ Claude
 เปล่า ๆ เกิน 0.05 บนเคส held-out ที่เขียนโดย agent ที่ไม่เคยเห็น skill และ grader ถูกแช่แข็งก่อนรัน
 ตัวเลขที่ควรดูคือส่วนต่างต่อเคส ไม่ใช่คะแนนรวม เพราะ Claude เปล่า ๆ ได้คะแนนสูงในหลายเคส
 
@@ -155,6 +158,8 @@ bash tests/test-section-refs.sh   # ทุก §N และ cue #N ต้อง�
 bash tests/test-scan.sh
 bash tests/test-voice.sh
 bash tests/test-doc-check.sh
+bash tests/test-summary-check.sh
+bash tests/test-leakage.sh
 bash tests/test-pua.sh
 bash tests/test-pua-pdf.sh        # ข้ามถ้าไม่มี pikepdf และ pdftotext
 bash tests/test-version-hook.sh
@@ -186,10 +191,10 @@ siang เริ่มจาก skill `tech-humanize` ใน [wasikarn/method-har
   สำหรับตอบลูกค้า
 
 ถ้อยคำของกฎและตัวอย่างเป็นของ siang เองตั้งแต่ 2026-11-09 ก่อนหน้านั้นคัดลอกข้อความจาก humanizer มาหลายส่วน
-วันที่ 2026-11-09 ตรวจด้วย script ชั่วคราวเทียบกับทั้งสี่แหล่งนี้แล้ว ไม่เจอช่วงที่ซ้ำกันตั้งแต่หกคำขึ้นไป ยกเว้นชื่อ pattern
+วันที่ 2026-11-09 ตรวจด้วย script ชั่วคราวเทียบกับทั้ง 4 แหล่งนี้แล้ว ไม่เจอช่วงที่ซ้ำกันตั้งแต่ 6 คำขึ้นไป ยกเว้นชื่อ pattern
 ชื่อหัวข้อ วลี tell และรายการคำที่กฎยกมา และชื่อแหล่ง ส่วน script ตัวนั้นไม่ได้อยู่ใน repo
 ไฟล์ไหนดัดแปลงอะไรมา และ license ฉบับเต็ม ดูได้ที่ [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
-ขอบคุณผู้เขียนทั้งสามที่เผยแพร่งานภายใต้ MIT
+ขอบคุณผู้เขียนทั้ง 3 คนที่เผยแพร่งานภายใต้ MIT
 
 license ของ repo นี้คือ MIT ดู [LICENSE](LICENSE)

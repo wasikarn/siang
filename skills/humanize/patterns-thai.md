@@ -623,6 +623,8 @@ Adapted from chakrit/kien-thai (MIT), `references/grammar.md` and `references/ai
 - **Classifier.** Counting a noun needs its own classifier; AI defaults to `ใบ` or drops it. Tech nouns: `เครื่อง` (server, device), `ตัว` (function, variable, instance, param), `อัน` (token, record, generic), `บรรทัด` (line), `รายการ` (entry, transaction), `หน้า` (page). Unsure of the classifier → repeat the noun (`3 VM`, `3 instances`) or use the generic `ตัว`; never drop the count.
   ❌ `สร้าง VM ใหม่ 3 ใบ` ✅ `สร้าง VM ใหม่ 3 เครื่อง`
 - **Thai numeral before an English noun.** `สอง skill` or `อีกสี่ skill` reads as translated word for word. Use the Arabic numeral with the classifier, or put the noun first: `2 ตัว`, `skill 2 ตัว`, `skill อีก 4 ตัว`. `scan.py` flags the pattern; an ordinal (`ที่สอง`) is fine, so judge each hit.
+- **A word typed twice.** An edit that leaves the old verb behind repeats it: `hook จะทิ้ง row ทิ้ง`, `the the`. `scan.py` flags a word repeated within two chunks; `ๆ`, `ทั้ง…ทั้ง` and particles such as `แล้ว` pass.
+  ❌ `ถ้า resolver ไม่รู้จัก hook จะทิ้ง row ทิ้ง` ✅ `ถ้า resolver ไม่รู้จัก hook จะทิ้ง row นั้น`
 - **Missing จะ.** English present covers future and modal; Thai marks it with `จะ`.
   ❌ `ใช้ batch size เท่าไหร่ขึ้นกับ RAM ของ node` ✅ `จะใช้ batch size เท่าไหร่ขึ้นอยู่กับ RAM ของ node`
 - **Look-alike function words.** `จะ` (will) vs `จน` (until); `เหมาะ` needs `กับ`.
@@ -672,6 +674,8 @@ Internal dev writing (B, internal D) uses ISO dates on the CE calendar (`2027-02
 - 24-hour time with a dot, both parts zero-padded, one space, then `น.` (`09.30 น.`), never a colon and never AM/PM; clock words (`บ่ายสอง`, `สองทุ่ม`) are fine in chat, wrong in UI and official text;
 - one era and one script per date: `3 February 2570`, or `๓` beside an Arabic year, reads machine-made;
 - a deadline needs a start point in specs, SLAs and notices: `ภายใน 7 วันนับจากวันที่ได้รับอีเมล`, not a bare `ภายใน 7 วัน` (Adapted from chakrit/kien-thai (MIT)).
+
+Quantities in Thai dev and tech text take Arabic numerals (`3 ข้อ`, `ทั้ง 4 แหล่ง`, not `สามข้อ`, `ทั้งสี่แหล่ง`; `register.md` Typography). `scan.py` flags a number word before a classifier or after `ทั้ง`; ordinals (`ที่ห้า`), `ทั้งสอง` (both) and `สองสามวัน` (a few) pass.
 
 Numbers in user-facing copy: phone numbers grouped (`08X-XXX-XXXX`, or `+66 8X XXX XXXX`); money with a thousands separator and `บาท` (`1,250 บาท`), saying whether VAT is included when a price is quoted; no `!` in formal Thai.
 
