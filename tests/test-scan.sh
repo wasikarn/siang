@@ -215,6 +215,19 @@ expect "§56 ทั้ง + Thai word, not a count" "0 candidate(s)" <<'MD'
 ทั้งสี่แยกปิด
 ทั้งสามารถอ่านได้ ทั้งห้ามเขียน ทั้งสี่เหลี่ยม ทั้งหกล้ม ทั้งเก้าอี้ ทั้งสองฝั่ง
 MD
+# ทั้ง + number fires before any Thai word except the few that make another word (the list just above).
+for s in ทั้งสามอย่าง ทั้งสามแห่ง ทั้งสามฝ่ายตกลง ทั้งห้าหมวดหมู่ ทั้งสี่เป็น ทั้งห้าได้รับ "ทั้งสามจะ merge" ทั้งสามก็ผ่าน \
+         ทั้งสามต้องแก้ ทั้งสามของเรา ทั้งสามงาน ทั้งห้ามีปัญหา ทั้งสามนี้ผ่าน ขอบคุณทั้งสาม "ทั้งสาม (A, B, C)"; do
+  expect "§56 $s" "§56 quantity in Thai number words: ทั้ง" <<< "$s"
+done
+for s in สองอย่าง สามแห่ง สี่ด้าน สองฝ่าย ห้าหมวด สามสาขา สองประเทศ สามกรณี; do
+  expect "§56 $s" "§56 quantity in Thai number words: $s" <<< "มี${s}ที่ต้องดู"
+done
+# An adjacent repeat is a typo even when the first word is a compound ending in the second.
+expect "§53 นอกจาก จาก"   "§53 repeated word: นอกจาก จาก"   <<< "นอกจาก จาก B แล้ว"
+expect "§53 ตั้งค่า ค่า"    "§53 repeated word: ตั้งค่า ค่า"    <<< "ตั้งค่า ค่า default"
+expect "§53 ส่งงาน งาน"    "§53 repeated word: ส่งงาน งาน"    <<< "ส่งงาน งาน ให้ทีม"
+expect "§53 ระบบลบ ลบ"    "§53 repeated word: ระบบลบ ลบ"    <<< "ระบบลบ ลบ file เก่า"
 expect "repeated-word compounds" "0 candidate(s)" <<'MD'
 นอกจาก A จาก B
 ตั้งแต่ v2 แต่ v1

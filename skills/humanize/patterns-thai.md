@@ -623,7 +623,7 @@ Adapted from chakrit/kien-thai (MIT), `references/grammar.md` and `references/ai
 - **Classifier.** Counting a noun needs its own classifier; AI defaults to `ใบ` or drops it. Tech nouns: `เครื่อง` (server, device), `ตัว` (function, variable, instance, param), `อัน` (token, record, generic), `บรรทัด` (line), `รายการ` (entry, transaction), `หน้า` (page). Unsure of the classifier → repeat the noun (`3 VM`, `3 instances`) or use the generic `ตัว`; never drop the count.
   ❌ `สร้าง VM ใหม่ 3 ใบ` ✅ `สร้าง VM ใหม่ 3 เครื่อง`
 - **Thai numeral before an English noun.** `สอง skill` or `อีกสี่ skill` reads as translated word for word. Use the Arabic numeral with the classifier, or put the noun first: `2 ตัว`, `skill 2 ตัว`, `skill อีก 4 ตัว`. `scan.py` flags the pattern; an ordinal (`ที่สอง`) is fine, so judge each hit.
-- **A word typed twice.** An edit that leaves the old verb behind repeats it: `hook จะทิ้ง row ทิ้ง`, `the the`. `scan.py` flags a word repeated within two chunks; `ๆ`, `ทั้ง…ทั้ง` and particles such as `แล้ว` pass.
+- **A word typed twice.** An edit that leaves the old verb behind repeats it: `hook จะทิ้ง row ทิ้ง`, `the the`. `scan.py` flags a word repeated in the next chunk (`ระบบลบ ลบ`), and one chunk later only when the first word is a verb after an auxiliary such as `จะ`, `ก็`, `ต้อง` (so `นอกจาก A จาก B` passes, and `ผมทิ้ง row ทิ้ง` is missed); `ๆ`, `ทั้ง…ทั้ง` and particles such as `แล้ว` pass.
   ❌ `ถ้า resolver ไม่รู้จัก hook จะทิ้ง row ทิ้ง` ✅ `ถ้า resolver ไม่รู้จัก hook จะทิ้ง row นั้น`
 - **Missing จะ.** English present covers future and modal; Thai marks it with `จะ`.
   ❌ `ใช้ batch size เท่าไหร่ขึ้นกับ RAM ของ node` ✅ `จะใช้ batch size เท่าไหร่ขึ้นอยู่กับ RAM ของ node`

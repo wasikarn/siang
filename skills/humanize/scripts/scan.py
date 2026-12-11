@@ -46,18 +46,20 @@ RULES = [
     ("§53", "Thai numeral before an English noun", r"(สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|หนึ่ง)[ ]+[A-Za-z]"),  # write 2 skill ตัว as "2 ตัว" or "skill 2 ตัว"
     ("§58", "zero-width character", r"[\u200b\u200c\u200d\ufeff]"),
     ("§40", "particle slip (ค่ะ for คะ)", r"((?<!ช)นะ|(?<!ผ้า)ไหม|มั้ย|หรือเปล่า)ค่ะ"),
-    # ทั้ง + number before a classifier, ที่/นี้, a space, line end or a non-Thai character (so ทั้งสามี, ทั้งห้าง,
-    # ทั้งสามารถ pass), or a number before a classifier or time unit. Pass: ทั้งสอง (both), ที่ห้า (ordinal), หนึ่งใน,
-    # ตัวหนึ่ง, สองสามวัน (a few). A number before an English noun (ห้า PR) is the §53 cue.
-    ("§56", "quantity in Thai number words", r"ทั้ง(สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ)(?=ข้อ|คำ|ตัว|คน|ครั้ง|รอบ|อัน|แหล่ง|ชิ้น|เรื่อง|บรรทัด|ส่วน|ขั้น|แบบ|วัน|ชั่วโมง|นาที|วินาที|สัปดาห์|เดือน|ปี|เท่า|ประโยค|ย่อหน้า|รายการ|หัวข้อ|เคส|จุด|ชุด|กลุ่ม|ระดับ|เครื่อง|ชื่อ|ไฟล์|หน้า|งาน|ภาพ|รูป|เล่ม|ทีม|ทาง|ชั้น|ปัจจัย|ท่าน|ที่|นี้|\s|$|[^ก-๛])|(?<!ที่)(?<!ทั้ง)(?<!สอง)(?<!สาม)(?<!สี่)(?<!ห้า)(สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ)(ข้อ|คำ|ตัว|คน|ครั้ง|รอบ|อัน|แหล่ง|ชิ้น|เรื่อง|บรรทัด|ส่วน|ขั้น|แบบ|วัน|ชั่วโมง|นาที|วินาที|สัปดาห์|เดือน|ปี|เท่า|ประโยค|ย่อหน้า|รายการ|หัวข้อ|เคส|จุด|ชุด|กลุ่ม|ระดับ|เครื่อง|ชื่อ|ไฟล์|หน้า|งาน|ภาพ|รูป|เล่ม|ทีม|ทาง|ชั้น|ปัจจัย|ท่าน)"),
+    # ทั้ง + number, unless the letters after it make another word: สามารถ, ห้าม (ม not followed by a vowel or tone
+    # mark, so ทั้งห้ามี fires), สี่เหลี่ยม, หกล้ม, เก้าอี้, สามี (ี), สามัญ/สามัคคี (ั), ห้าง (ง, same mark rule, so
+    # ทั้งสามงาน fires), สี่แยก, สามเณร. Or a number before a classifier or time unit. Pass: ทั้งสอง (both), ที่ห้า
+    # (ordinal), หนึ่งใน, ตัวหนึ่ง, สองสามวัน (a few). A number before an English noun (ห้า PR) is the §53 cue.
+    ("§56", "quantity in Thai number words", r"ทั้ง(สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ)(?!ารถ|[มง](?![ะ-ฺ็-๎])|เหลี่ยม|ล้ม|อี้|ี|ั|แยก|เณร)|(?<!ที่)(?<!ทั้ง)(?<!สอง)(?<!สาม)(?<!สี่)(?<!ห้า)(สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ)(ข้อ|คำ|ตัว|คน|ครั้ง|รอบ|อัน|แหล่ง|ชิ้น|เรื่อง|บรรทัด|ส่วน|ขั้น|แบบ|วัน|ชั่วโมง|นาที|วินาที|สัปดาห์|เดือน|ปี|เท่า|ประโยค|ย่อหน้า|รายการ|หัวข้อ|เคส|จุด|ชุด|กลุ่ม|ระดับ|เครื่อง|ชื่อ|ไฟล์|หน้า|งาน|ภาพ|รูป|เล่ม|ทีม|ทาง|ชั้น|ปัจจัย|ท่าน|อย่าง|แห่ง|ด้าน|ฝ่าย|หมวด|สาขา|ประเทศ|กรณี)"),
 ]
 COMPILED = [(s, label, re.compile(p)) for s, label, p in RULES]
 CODE = "\x00"  # stands in for removed inline code: a token boundary for the repeated-word cue only
 # Thai words that repeat in normal sentences (ทั้ง X ทั้ง Y, เสร็จแล้ว merge แล้ว); the repeated-word cue skips them.
 THAI_REPEATABLE = set("แล้ว ได้ อยู่ ไว้ ด้วย และ หรือ ที่ ก็ ทั้ง ยิ่ง ทีละ ไม่ จะ ให้ ของ ใน กับ เป็น คือ ว่า ไป มา "
                       "เลย นี้ นั้น ก่อน ต่อ เอง อีก ครับ ค่ะ คะ นะ".split())
-# The Thai repeat "จะทิ้ง row ทิ้ง" counts only when the first word is a verb after one of these words; otherwise
-# a compound ending in the second word (นอกจาก A จาก B, ตั้งค่า env ค่า, ไม่ได้เปิด flag เปิด) is normal Thai.
+# The next-but-one Thai repeat "จะทิ้ง row ทิ้ง" counts only when the first word is a verb after one of these words;
+# otherwise a compound ending in the later word (นอกจาก A จาก B, ตั้งค่า env ค่า, ไม่ได้เปิด flag เปิด) is normal Thai.
+# An adjacent repeat (นอกจาก จาก, ตั้งค่า ค่า) is a typo either way and needs no auxiliary.
 AUX_PREFIXES = tuple("จะ ก็ ยัง ให้ ต้อง ควร กำลัง เคย".split())
 # Lowest prose chars per heading in the repo's own docs is 331 (GLOSSARY.md: 995 over 3); the 5-heading PR draft
 # in tests/fixtures/humanize has 137. Inline code is not counted.
@@ -98,8 +100,10 @@ def prose_lines(text):
 
 
 def repeated_words(line):
-    """Yield the span of a word typed twice: "the the", or a Thai word that ends a chunk and comes again
-    within two chunks ("จะทิ้ง row ทิ้ง"). Sentence punctuation and inline code break the run."""
+    """Yield the span of a word typed twice: "the the"; a Thai word that ends the chunk right before it
+    ("ระบบลบ ลบ"); or, one chunk later, a verb that ends a chunk after an AUX_PREFIXES word ("จะทิ้ง row ทิ้ง").
+    Accepted miss: the same slip without an auxiliary ("ผมทิ้ง row ทิ้ง"). Sentence punctuation and inline code
+    break the run."""
     for seg in re.split(r"[\x00.!?;:,()|]", line):
         toks = seg.split()
         for i, a in enumerate(toks):
@@ -112,8 +116,8 @@ def repeated_words(line):
                 elif re.fullmatch(r"[A-Za-z]+", b) and j == i + 1:
                     hit = a.lower() == b.lower() and b.lower() not in ("that", "had")
                 elif re.fullmatch(r"[ก-ฮเ-ไ][ก-ๅ็-๎]+", b) and b not in THAI_REPEATABLE:  # ๆ (U+0E46) never matches
-                    hit = (a == b and j == i + 1) or (a.endswith(b) and len(a) > len(b) and re.fullmatch(r"[ก-๎]+", a)
-                                                       and a[:-len(b)].endswith(AUX_PREFIXES))
+                    suffix = a.endswith(b) and len(a) > len(b) and re.fullmatch(r"[ก-๎]+", a)
+                    hit = (a == b or suffix) if j == i + 1 else suffix and a[:-len(b)].endswith(AUX_PREFIXES)
                 else:
                     hit = False
                 if hit:
