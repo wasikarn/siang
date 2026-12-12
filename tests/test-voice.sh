@@ -4,7 +4,7 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 vs="$root/skills/personal-voice/scripts/voice_stats.py"
-work=$(mktemp -d)
+work=$(mktemp -d "${TMPDIR:-/tmp}/voice.XXXXXX")
 trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT
 fail=0
 check() {  # check <label> <python expression over j (parsed JSON)>

@@ -4,7 +4,7 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 sc="$root/skills/thai-summary/scripts/summary_check.py"
-work=$(mktemp -d)
+work=$(mktemp -d "${TMPDIR:-/tmp}/summary-check.XXXXXX")
 trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT
 fail=0
 python3 - "$root/skills/thai-summary/SKILL.md" "$work/ok.md" <<'PY'

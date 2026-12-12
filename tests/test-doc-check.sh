@@ -4,7 +4,7 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 dc="$root/docs/document-review/doc_check.py"
-work=$(mktemp -d)
+work=$(mktemp -d "${TMPDIR:-/tmp}/doc-check.XXXXXX")
 trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT
 fail=0
 check() {  # check <label> <python expression over j (parsed JSON)>

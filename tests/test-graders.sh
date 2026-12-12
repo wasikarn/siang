@@ -7,7 +7,7 @@
 # sample outputs it must judge right. Run from anywhere: bash tests/test-graders.sh
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
-work=$(mktemp -d)
+work=$(mktemp -d "${TMPDIR:-/tmp}/graders.XXXXXX")
 trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT
 
 fail=0
