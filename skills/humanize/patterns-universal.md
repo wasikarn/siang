@@ -670,7 +670,7 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 > The new index makes search significantly faster and greatly reduces load on the primary.
 
 **After:**
-> The new index cuts search p95 from <N> ms to <N> ms and reduces load on the primary by <N>%.
+> The new index cuts search time from <N> ms to <N> ms and reduces load on the primary by <N>%.
 
 
 ## DETECTION GUIDANCE
