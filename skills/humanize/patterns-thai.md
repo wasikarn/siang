@@ -1,4 +1,4 @@
-# Thai-Specific Patterns (extends `patterns-universal.md` §1-§30)
+# Thai-Specific Patterns (extends `patterns-universal.md` §1-§30 and §59-§68)
 
 ## Contents
 
@@ -79,7 +79,7 @@ Customer/non-dev reads it? ─ yes ─> is there a clear Thai word? ─ yes ─>
 | cache | cache | แคช (ถ้าต้องเขียนเป็นไทย) |
 | bug | bug | ข้อผิดพลาด (user-facing), บั๊ก (dev chat) |
 | client (software) | client | ไม่ใช่ "ลูกค้า"; ใช้ชื่อแอปหรือ "แอป" |
-| ticket / issue (Jira, GitHub) | ticket (เก็บอังกฤษ) | "รายการแจ้งงาน" หรือคง ticket — ห้ามใช้ "ตั๋ว" (แปลว่าตั๋วเดินทาง/ตั๋วหนัง คนละความหมายกับ issue-tracker record เลย — drift-in-meaning (a), ไม่ใช่แค่ทับศัพท์ผิด) |
+| ticket / issue (Jira, GitHub) | ticket (เก็บอังกฤษ) | "รายการแจ้งงาน" หรือคง ticket: ห้ามใช้ "ตั๋ว" (แปลว่าตั๋วเดินทาง/ตั๋วหนัง คนละความหมายกับ issue-tracker record เลย — drift-in-meaning (a), ไม่ใช่แค่ทับศัพท์ผิด) |
 
 > Product-specific terms (ANPR, dwell, front-facing, PDPA, traffic-campaign) → keep them in a separate project glossary, not in this global skill.
 
@@ -135,7 +135,7 @@ Same (a) drift-in-meaning failure as the `front-facing`/`API` cases above, in th
 > ✅ `rollback จะใช้เวลาเท่าไหร่ขึ้นอยู่กับ image size/network/registry, verify หลัง deploy ครั้งแรก`
 
 **TBD is a positive pattern, not an admission of failure:**
-> ✅ `ไฟล์ที่แตะ รอ confirm จาก PR diff`
+> ✅ `file ที่แตะ รอ confirm จาก PR diff`
 > ✅ `ร่าง integration test ไว้ [N] เคสแล้ว รอ run จริง`
 > ✅ `Threshold/window size TBD จะใส่หลัง calibrate กับ traffic จริง`
 
@@ -162,7 +162,7 @@ Same (a) drift-in-meaning failure as the `front-facing`/`API` cases above, in th
 **Hedge budget (hard rule):** real people write ≤1 hedge per clause. More than 1 hedge in one clause → keep one, sized to the evidence (§24).
 
 ❌ `"ผมคิดว่าน่าจะประมาณว่า 55% ครับ ถ้าจะให้แน่ใจก็ต้อง verify"` — 3 hedges ใน 1 clause
-✅ `"ประมาณ 55% ครับ แต่ยังไม่ได้ verify"` — 1 frame (T2) ถ้ามี source ค่อย cite (T3)
+✅ `"ประมาณ 55% ครับ แต่ยังไม่ได้ verify"`: 1 frame (T2) ถ้ามี source ค่อย cite (T3)
 
 **Honest-broker preamble (cut to claim):** never open with `ผมไม่โทษเครื่องมือ แต่...` / `ต้องบอกว่า...` / `จริงๆ แล้ว...` before the claim. Go straight to the claim.
 
