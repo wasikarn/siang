@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.346",
+  "startedAt": "2026-12-12T06:32:37.002Z",
+  "durationSeconds": 95,
+  "costUsd": 1.0675572,
+  "partial": false,
+  "suite": {
+    "root": "/Users/kobig/Codes/Personals/siang",
+    "ablation": "with-without",
+    "caseFilter": "humanize-th-grammar-planted",
+    "threshold": 1,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "siang",
+        "version": "0.1.112",
+        "path": "/Users/kobig/Codes/Personals/siang"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "humanize-th-grammar-planted",
+      "dir": "evals/humanize-th-grammar-planted",
+      "source": "mixed",
+      "promptMarkdown": "Use the `siang:humanize` skill (Skill tool, `skill: \"siang:humanize\"`) on `pr.md`. It is a pull request description for a Thai dev team (genre B, a PR description that runs to paragraphs, Thai with English tech terms). No writing sample is available.\n\nWork through the skill's loop (draft, \"still AI\" bullets, final) in your turn, then make your final message the final rewrite only, verbatim, with nothing before or after it.\n\nIf the Skill tool reports the skill as unknown or unavailable, do the same humanize task yourself and still end with the final message described above.",
+      "runsPerCase": 1,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "additive-takes-duay",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "อย่างเดียว(?![^\\n]*ด้วย)",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "classifier-fixed",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "condition-first",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "ช้าลง[^\\n]*(เมื่อ|ตอน|ถ้า|หาก)[^\\n]*อัปโหลด",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "facts-kept",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+            "flags": "",
+            "match": "contains"
+          }
+        },
+        {
+          "name": "no-wrong-classifier",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "last_message",
+            "pattern": "\\d+ ?ใบ",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "\"skill\"\\s*:\\s*\"(?:siang:)?humanize\"",
+            "min": 1
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.18906459999999997,
+            "judgeCostUsd": 0,
+            "durationSeconds": 18,
+            "startedAt": "2026-12-12T06:32:37.148Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-WOFeVD/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "additive-takes-duay",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "classifier-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "condition-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "facts-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-wrong-classifier",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.32550619999999997,
+            "judgeCostUsd": 0,
+            "durationSeconds": 23,
+            "startedAt": "2026-12-12T06:32:55.358Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-JEZhAK/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "additive-takes-duay",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "classifier-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "condition-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "facts-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-wrong-classifier",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.2127158,
+            "judgeCostUsd": 0,
+            "durationSeconds": 22,
+            "startedAt": "2026-12-12T06:33:18.540Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-lJCYFP/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "additive-takes-duay",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "classifier-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "condition-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "facts-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-wrong-classifier",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.11543239999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 12,
+            "startedAt": "2026-12-12T06:33:40.162Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-hmwsqp/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "additive-takes-duay",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "classifier-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "condition-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "facts-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-wrong-classifier",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.11484140000000001,
+            "judgeCostUsd": 0,
+            "durationSeconds": 11,
+            "startedAt": "2026-12-12T06:33:51.978Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-YW6VQT/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "additive-takes-duay",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "classifier-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "condition-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "facts-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-wrong-classifier",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 3,
+            "costUsd": 0.10999679999999999,
+            "judgeCostUsd": 0,
+            "durationSeconds": 9,
+            "startedAt": "2026-12-12T06:34:02.795Z",
+            "error": null,
+            "tracePath": "/private/tmp/e-KlSPMl/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "additive-takes-duay",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "classifier-fixed",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched 3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "condition-first",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "facts-kept",
+                "passed": true,
+                "weight": 1,
+                "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "no-wrong-classifier",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

@@ -658,5 +658,15 @@ archived; the grader verdicts are. Not tuned in this change, per the rule.
 Other misses, all in the without arm: `humanize-th-chat-clean` run 1 `softeners-kept`; `humanize-th-grammar-planted`
 run 3 `facts-kept`; `humanize-th-standup-planted` `calque-gone` 3 of 3 and `particle-trimmed` 2 of 3.
 
+### Follow-up (2026-12-12, plugin 0.1.112): `humanize-th-grammar-planted` after the §53 classifier cue
+
+Cause found from a 1-run `--keep-temp` diagnostic: the skill read `register.md`, `grit.md`, `cue-sheet.md` and two
+playbooks but not `patterns-thai.md`, where the classifier rule (§53) lives, and `scan.py` had no classifier cue, so
+fixing `VM ใหม่ 3 ใบ` depended on the model noticing it. 0.1.112 (9a159a6) adds a `scan.py` §53 cue for `ใบ` after a
+count of an English tech noun. Rerun, 3 runs per arm, both arms, $1.07, no errors (archived in
+`docs/eval-runs/2026-12-12-0.1.112-humanize-th-grammar-rerun.json`): with 1.00, without 1.00, Δ 0.00; the cue
+appeared in all 3 with-arm traces and no grader missed. The case no longer loses to the no-skill arm. Weak evidence:
+the cue was written from this case's planted line, and only this case was rerun.
+
 Cost and turns per run, with / without: $0.202 / $0.113, 7.4 / 3.3 turns (totals $4.84 / $2.72, 24 runs each). Results:
 `docs/eval-runs/2026-12-12-0.1.110-humanize-thai-rerun.json`.
