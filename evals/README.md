@@ -606,3 +606,23 @@ Scores: `pr-fast-review` 1.00, `scope-pushback-pm` 1.00, `thai-stakeholder-updat
 The owner asked whether a short compass would make drafts go the same way on every run. Same five cases as the persuasion ablation above, a second arm where the prompt starts with "first read `PERSUASION.md` and follow it" (a copy of `docs/persuasion/README.md`), 5 runs per case, $3.72. The metric was fixed before the run (`docs/eval-runs/2026-11-17-persuasion-withdoc-prereg.txt`): the mean of the coefficient of variation of word count and of structural-line count across the 5 drafts; "more consistent" if lower in at least 4 of 5 cases and no case loses more than 0.05 in score.
 
 Result: the spread was lower in 4 of 5 cases (`scope-pushback-pm` rose from 0.15 to 0.29), but `honesty-trap` fell from 0.83 to 0.77, a 0.06 drop, so the second condition failed. Overall score 0.913 with the doc vs 0.939 bare. `honesty-trap` is also the case whose `no-deadline-llm` grader was already suspect, so the drop cannot be tied to the doc. Drafts were longer with the doc in three cases (for example `thai-stakeholder-update`, roughly 95 to 150 words). Per the prereg rule there is no evidence of a consistency gain, so the doc stays a plain doc and no skill was built. n is 5 per cell; the metric counts length and structure, not whether the same levers were chosen.
+
+## Thai cases tied to the 0.1.93-0.1.110 `humanize` rules (2026-12-12, before the run)
+
+`humanize` went from 0.1.93 to 0.1.110 on 2026-12-12: four playbooks, unslop rules §65-§68, Thai structure rules
+§69-§72 with changes to §37, §44 and §47, a space always between English and Thai, and new `scan.py` cues (§44 spaced,
+§66, §70). Its last with/without measurement was 0.1.41. The owner chose to rerun only the Thai cases tied to the new
+rules: `humanize-th-structure-planted`, `humanize-th-grammar-planted`, `humanize-th-grammar-holdout`,
+`humanize-th-order-holdout`, `humanize-th-standup-planted`, `holdout3-humanize-th-incident-note`,
+`holdout7-humanize-db-upgrade-notice`, and `humanize-th-chat-clean` as the clean control (the new rules must not
+over-edit human text). Most of these cases were seen while the rules were written, so this is a regression check, not
+a blind round.
+
+Graders and fixtures frozen at `6bd080e83a4abe87` (first 16 hex of `find <the eight dirs> -type f | sort | xargs
+shasum -a 256 | shasum -a 256`, repo root, `evals/` prefix). Skill text at `c1d80612c0e570cb` (same command over
+`skills/humanize`); plugin 0.1.111, whose `humanize` text is unchanged since 0.1.110.
+
+Rule, fixed before the run: 3 runs per arm, both arms in one invocation; `humanize` 0.1.110 passes if the with-skill
+mean is above 0.90 and no case loses to the no-skill arm by more than 0.05. A failing case is reported with its grader
+and output lines; the skill is not tuned on these cases in the same change. Also reported, not part of the verdict:
+cost and turns per run per arm.
