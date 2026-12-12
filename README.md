@@ -85,7 +85,7 @@ python3 docs/document-review/doc_check.py runbook.md --sections "Purpose,Procedu
 
 ### humanize
 
-`skills/humanize/` เก็บลำดับขั้นใน `SKILL.md`, cue sheet, pattern สากล (§1-§30, §59-§64), pattern ไทย
+`skills/humanize/` เก็บลำดับขั้นใน `SKILL.md`, cue sheet, pattern สากล (§1-§30, §59-§68), pattern ไทย
 (§31-§42, §53-§58), โครงสร้างประโยคไทย (§43-§52) และตัวอย่าง ส่วน `scripts/scan.py` ไล่หา tell ที่ pattern
 จับได้ (em dash, คำสาย AI, ประโยคปิดแบบ chat, การสะกดและรูปแบบวันที่ไทย, คำซ้ำติดกัน, heading เยอะในข้อความสั้น,
 จำนวนที่เขียนเป็นคำไทย) พร้อมเลขบรรทัดและเลข §:

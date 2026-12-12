@@ -48,10 +48,10 @@ Match the request to one job before step 1. A job with a playbook: open it, copy
 
 - `register.md`: §0 genre table, particles, terminology, typography, calques. **Load at step 1.**
 - `grit.md`: Grit Gate, fabrication boundary, Voice. **Load at step 2.**
-- `cue-sheet.md`: the 36 universal tells (§1–§30, §59–§64), one row each with cue and fix. **Load at step 3 and step 5.**
+- `cue-sheet.md`: the 40 universal tells (§1–§30, §59–§68), one row each with cue and fix. **Load at step 3 and step 5.**
 - `patterns-thai.md`: §31–§42 and §53–§58, Thai terminology, anti-fabrication tiers, register, grammar, dates, apologies, hidden characters. **Load when the text has Thai; for English, read §32 only.**
 - `patterns-thai-structure.md`: §43–§52 Thai sentence order and discourse frames. **Load for Thai longer than one sentence;** in A, C and short B apply only the order rules (§44).
-- `patterns-universal.md`: full §1–§30 and §59–§64 with before/after, and Detection Guidance (signs a person wrote it). **Load when a tell resists a fix, or before calling prose AI:** one tell proves nothing, a cluster does.
+- `patterns-universal.md`: full §1–§30 and §59–§68 with before/after, and Detection Guidance (signs a person wrote it). **Load when a tell resists a fix, or before calling prose AI:** one tell proves nothing, a cluster does.
 - `examples.md`: worked examples A–G and the Grit Gate pair. **Load when stuck.**
 - `references.md`: sources, Thai-tech glossary, transliteration. **Load to verify a transliteration or citation.**
 

@@ -87,7 +87,7 @@ python3 docs/document-review/doc_check.py runbook.md --sections "Purpose,Procedu
 
 ### humanize
 
-`skills/humanize/` holds the step order in `SKILL.md`, a cue sheet, universal patterns (§1-§30, §59-§64), Thai
+`skills/humanize/` holds the step order in `SKILL.md`, a cue sheet, universal patterns (§1-§30, §59-§68), Thai
 patterns (§31-§42, §53-§58), Thai sentence structure (§43-§52) and examples. `scripts/scan.py` finds the tells
 a pattern can catch (em dashes, AI-flavored words, chat-style closers, Thai spelling and date formats, a word typed
 twice, many headings in a short text, quantities in Thai number words), with line numbers and § numbers:

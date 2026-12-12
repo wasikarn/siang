@@ -19,8 +19,9 @@ import sys
 RULES = [
     ("§14", "em dash", r"—"),
     ("§19", "curly quote", r"[“”‘’]"),
-    ("§7", "AI vocabulary", r"(?i)\b(delv(e|es|ing)|tapestry|testament|underscor(e|es|ed|ing)|pivotal|intricate|interplay|meticulous(ly)?|showcas(e|es|ing)|bolster(s|ed|ing)?|garner(s|ed)?|foster(s|ed|ing)?|vibrant|crucial|seamless(ly)?|deep dive|leverag(e|es|ed|ing)|comprehensive|stakeholders)\b"),
+    ("§7", "AI vocabulary", r"(?i)\b(delv(e|es|ing)|tapestry|testament|underscor(e|es|ed|ing)|pivotal|intricate|interplay|meticulous(ly)?|showcas(e|es|ing)|bolster(s|ed|ing)?|garner(s|ed)?|foster(s|ed|ing)?|vibrant|crucial|seamless(ly)?|deep dive|leverag(e|es|ed|ing)|utiliz(e|es|ed|ing)|comprehensive|stakeholders)\b"),
     ("§7", "AI vocabulary (abstract sense?)", r"(?i)\b(landscape|robust)\b"),
+    ("§66", "metaphor noun (literal sense is fine)", r"(?i)\b(substrates?|nexus|north stars?|flywheels?|paradigms?|wedges?)\b"),  # harness, surface, vector, primitive, scaffolding: too often literal in dev text
     ("§8", "copula avoidance", r"(?i)\b(serves|stands|functions) as\b"),
     ("§9", "negative parallelism", r"(?i)\bnot (just|only)\b|\bit['’]?s not [^.\n]{1,40}[.,;] it['’]?s\b"),
     ("§20", "chat artifact", r"(?i)\b(i hope this helps|let me know if|feel free to|certainly!|happy to help)"),

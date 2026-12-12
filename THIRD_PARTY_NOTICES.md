@@ -138,8 +138,11 @@ that text is covered by their MIT notices above.
 
 ## cursor/plugins pstack
 
-- Project: https://github.com/cursor/plugins/tree/main/pstack (plugin 0.15.51, read 2026-12-04). MIT License,
+- Project: https://github.com/cursor/plugins/tree/main/pstack (plugin 0.15.51, read 2026-12-04 and 2026-12-12). MIT License,
   Copyright (c) 2026 Lauren Tan.
 - Used for: cue row #14 in `skills/humanize/cue-sheet.md` and the English fix list in §14 (an em dash becomes a period or a comma, no colon or
-  parentheses), following its `unslop` skill. `skills/technical-writing/SKILL.md` step 3 only points to the installed
+  parentheses), following its `unslop` skill. From the same skill (read 2026-12-12): §65-§68 in
+  `skills/humanize/patterns-universal.md` (colon connectors, metaphor nouns, one idea per sentence, adverbs in place of a
+  number), the single spaced hyphen in §14, the bold lead-in exemption in §16, `utilize` in §7 and the
+  another-project test in `grit.md`; the rule-by-rule mapping is in `skills/humanize/references.md`. `skills/technical-writing/SKILL.md` step 3 only points to the installed
   plugin's file; no pstack text is copied into siang.

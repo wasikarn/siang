@@ -1,6 +1,6 @@
 # References (extends SKILL.md)
 
-> Sources + glossary for the Thai-specific patterns (§31-§42 and §53-§58 in `patterns-thai.md`, §43-§52 in `patterns-thai-structure.md`) and the universal patterns (§1-§30, §59-§64). No need to load this file to apply a pattern; load it when you must verify a transliteration or cite a source.
+> Sources + glossary for the Thai-specific patterns (§31-§42 and §53-§58 in `patterns-thai.md`, §43-§52 in `patterns-thai-structure.md`) and the universal patterns (§1-§30, §59-§68). No need to load this file to apply a pattern; load it when you must verify a transliteration or cite a source.
 
 ---
 
@@ -13,9 +13,46 @@ This kit extends [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/W
 - **[blader/humanizer](https://github.com/blader/humanizer)**, MIT, Copyright (c) 2025 Siqi Chen. The universal catalog (`patterns-universal.md` §1–§30 and `cue-sheet.md`): pattern titles and order come from its v2.7.0, which reached method-harness in June 2026 and was not credited until 2026-11-09; much of the rule text was copied from it until then. §59–§61 (re-explaining what the reader already knows, punchline closers and fragment runs, arguing with no one) and the step-6 re-scan and dropped-fact check in `SKILL.md` follow its v3.1.0. §62 ("the part" as a placeholder), §63 (closing verdicts) and §64 (repeated sentence openings), the watch-list additions to §7, §8, §18, §20, §28, §29 and §60, and the informal-writing guard in Detection Guidance follow its main branch as read on 2026-12-01 (commit a32f24407364c74c812b43c15926d638bee1e072: 4.0.0 plus the unreleased #318 and #338; §64 dates from its 2.9.2). The three job playbooks (`playbooks/`, 2026-12-12) follow the same commit: the whole-file reading and section report follow its file mode, the reply check and informal-text guard follow its section F and Voice notes, and the rewrite check sorts problems into the kinds its rewrite-problem issue form names; a 2026-12-12 check of the playbook text against its skill file and readme at a32f244 found no shared run of six or more words. Its 4.0.0 change that lets a rewrite add a detail the model believes true was not taken: siang's anti-fabrication rule (§32.1, Tier 1) still drops any fact the source does not hold. The rule wording and examples are now siang's own, paraphrased from the sources: a scratch script run on 2026-11-09 (not in the repo) found no run of six or more words shared with humanizer, kien-thai, claude-thai-skills or the Wikipedia page, apart from the §1–§30 titles, section labels, the tell phrases and word lists a rule quotes, and source names. A second check on 2026-12-01 compared the text added that day with humanizer at a32f244 and Wikipedia revision 1388199657 and found the same: no shared run of six or more words beyond quoted tell phrases.
 - **[chakrit/kien-thai](https://github.com/chakrit/kien-thai)**, MIT, Copyright (c) 2026 Chakrit Wichian. The seven discourse frames and supporting structure rules (`patterns-thai-structure.md` §43–§52), surface grammar slips (§53), headings (§54), and the additions marked "Adapted from chakrit/kien-thai" in §31, §32.4, §33, §37, §38, §39.2, §39.4, §40, §46, §47, §53, §54, §55, §56 and §58; the Thai cues in cue rows #7, #25 and #27 come from it too but carry no marker in the table. Rules are paraphrased. A 2026-11-09 re-read found several examples that were the source's own example with one noun swapped; those were rewritten with a different sentence shape. kien-thai's exemplar passages from third-party writers were never copied. The 2026-11-09 corrections to §32.8 (`ท่าน` is formal, not royal) and §38 (`ถูก` vs `โดน`) also follow it.
 - **[Boom-Vitt/claude-thai-skills](https://github.com/Boom-Vitt/claude-thai-skills)**, MIT, Copyright (c) 2026 Vittawat (Boom-Vitt). Pronouns (§55), dates and times (§56), apology and promises (§57), hidden characters (§58), and the additions marked "Adapted from Boom-Vitt/claude-thai-skills" in §31, §38, §39.1, §40 and cue row #4. Drawn from its `thai-translate`, `thai-customer-service`, `thai-social-caption`, `thai-text-processing`, `thai-date-format`, `thai-resume` and `thai-id-validate` skills. Rules are paraphrased; the dates and one pronoun pair that matched its examples were replaced on 2026-11-09. Its customer-service guidance also set the particle density for human customer replies (`register.md` §0, §40 table).
-- **[cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack)**, MIT, Copyright (c) 2026 Lauren Tan. Cue row #14 (`cue-sheet.md`) and the English fix list in §14: the English fix for an em dash is a period or a comma, no colon or parentheses, following its `unslop` skill (0.15.51, read 2026-12-04). The Thai rule in §14 is unchanged. Paraphrased; no text copied.
+- **[cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack)**, MIT, Copyright (c) 2026 Lauren Tan. Cue row #14 (`cue-sheet.md`) and the English fix list in §14: the English fix for an em dash is a period or a comma, no colon or parentheses, following its `unslop` skill (0.15.51, read 2026-12-04). The Thai rule in §14 is unchanged. On 2026-12-12 (same version) the rest of `unslop` was mapped rule by rule (table below); its missing rules became §65-§68, the single spaced hyphen in §14, the bold lead-in exemption in §16, `utilize` in §7 and the another-project test in `grit.md`. Paraphrased with fresh examples; only the tell words it lists are quoted.
 
 Full license texts: `THIRD_PARTY_NOTICES.md` at the plugin root.
+
+### pstack `unslop` mapping (0.15.51, read 2026-12-12)
+
+Each `unslop` rule by its stable id, with the humanize rule that covers it. "Added" means the rule went in on 2026-12-12; "conflict" means it was not added.
+
+| unslop | Rule | humanize | Status |
+|---|---|---|---|
+| 3 | No trailing -ing phrases | §3 | covered |
+| 5 | No vague attributions | §5 | covered |
+| 7 | AI vocabulary list | §7 (all 11 words in its list) | covered |
+| 8 | "is"/"has", not "serves as" | §8 | covered |
+| 9 | No "not just X, but Y" | §9 | covered |
+| 10 | No forced threes | §10 | covered |
+| 11 | One name per thing | §11 | covered |
+| 12 | No false "from X to Y" | §12 | covered |
+| 13 | No em/en dashes or dash-hyphens; no parentheses in their place | §14 | covered in English (single spaced hyphen added to §14); conflict in Thai, where §14 and §45 make a space or parentheses the fix, and with a writing sample that uses dashes (`grit.md`, Voice) |
+| 14 | Colon only before a list or example | §65 | added |
+| 15 | Don't bold every proper noun | §15 | covered |
+| 16 | No bold label restating its line | §16 | covered; its exemption for a bold lead-in ending in a period added to §16 |
+| 17 | Sentence case headings | §17 | covered |
+| 18 | No decorative emojis | §18 | covered |
+| 19 | Straight quotes | §19 | covered |
+| 20 | No chatbot phrases | §20 | covered |
+| 22 | No praise or agreement openers | §22 | covered |
+| 23 | Cut filler | §23 | covered |
+| 24 | One hedge at most | §24 | covered (humanize sizes the one hedge to the evidence instead of fixing it as "may") |
+| 25 | No generic conclusions | §25, §63 | covered |
+| 26 | No abstract metaphor nouns | §66 | added; `scan.py` flags substrate, nexus, north star, flywheel, paradigm and wedge only |
+| 27 | Say what it does; cut a sentence any project could hold | `grit.md` Grit Gate, §1, §4 | covered; the another-project test added to `grit.md` |
+| 28 | One idea per sentence | §67 | added |
+| 29 | Active voice | §13 | covered |
+| 30 | Cut adverbs; give the number | §68 | added |
+| 31 | Plain word, not "utilize" or "leverage" | §7, §23 | covered; `utilize` added to §7 and `scan.py` |
+| 32 | No metaphor, aphorism, personified code or figurative verb | §66 (with §7 gate/quietly and §60 aphorism closers) | added |
+| 33 | Whole sentences with articles and verbs; spell out arrows and abbreviations | §13 for missing actors | conflict: §18 keeps a mapping arrow (`old → new`), §47 drops a known Thai subject, Thai has no articles, Thai abbreviations keep their dots (§58), and genres A and B plus the informal-writing guard keep a writer's fragments and short forms; not added |
+
+`scan.py` checks were prototyped on 2026-12-12 over the pstack skills and claude-config Markdown: the six nouns it flags hit 13 times, mostly in rule text that lists them; vector, primitive, harness, surface and scaffolding hit 640 times, nearly all literal (method-harness, "surface the conflict"), so they stay doc-only. No adverb, colon or sentence-length check was added: `unslop` names no word list for them.
 
 ### Cited, not copied
 

@@ -1,4 +1,4 @@
-# Universal AI-writing patterns (§1–§30, §59–§64): full catalog
+# Universal AI-writing patterns (§1–§30, §59–§68): full catalog
 
 ## Contents
 
@@ -9,6 +9,7 @@
 - Filler and hedging
 - Reader and argument patterns (§59–§61)
 - Run-ups, verdicts and openings (§62–§64)
+- Sentence and word choice (§65–§68)
 - Detection guidance
 
 Universal patterns for **all languages** (EN, TH, mixed), each with the problem and a worked before/after. The compact table is
@@ -114,7 +115,7 @@ the gap visible (`<N>`, `[source?]`) instead of filling it.
 
 ### 7. Overused "AI Vocabulary" Words
 
-**High-frequency AI words** (Wikipedia's "Signs of AI writing" list, re-checked 2026-12-01 at revision 1388199657, plus humanizer 4.0 and siang additions): actually (as a sentence opener), additionally, align with, bolster, comprehensive, crucial, deep dive, delve, enduring, enhance, foster, garner, highlight (verb), interplay, intricate, key (adjective), landscape (abstract), leverage (verb), meticulous, pivotal, robust (figurative), showcase, stakeholders, tapestry, testament, underscore (verb), valuable, vibrant, quietly ("quietly breaks", "quietly powers"), gate/gating (figurative: "gating our growth", "the gate to adoption")
+**High-frequency AI words** (Wikipedia's "Signs of AI writing" list, re-checked 2026-12-01 at revision 1388199657, plus humanizer 4.0 and siang additions): actually (as a sentence opener), additionally, align with, bolster, comprehensive, crucial, deep dive, delve, enduring, enhance, foster, garner, highlight (verb), interplay, intricate, key (adjective), landscape (abstract), leverage (verb), meticulous, pivotal, robust (figurative), showcase, stakeholders, tapestry, testament, underscore (verb), utilize, valuable, vibrant, quietly ("quietly breaks", "quietly powers"), gate/gating (figurative: "gating our growth", "the gate to adoption")
 
 **Thai cue:** "อันที่จริง", "นอกจากนี้", "สำคัญยิ่ง", "ส่งเสริม", "เน้นย้ำ", "ภูมิทัศน์", "จุดเปลี่ยน", "สัมผัสได้", "พยาน", "ขีดเส้นใต้", "อย่างมหาศาล", "อย่างน่าทึ่ง" → suspect when used out of context (a single `อย่างมาก` is fine; stacking is the tell)
 
@@ -229,7 +230,7 @@ the gap visible (`<N>`, `[source?]`) instead of filling it.
 
 ### 14. Em Dashes (and En Dashes): Cut Them
 
-**Rule:** In Thai prose, em dash has no native typography convention: strip unconditionally, no exceptions (see `references.md` typography rules). In English/mixed text the zero-dash rule is house style, not detection: Wikipedia now files em-dash overuse under historical indicators (2022 to September 2026), and siang cuts dashes because periods and commas read cleaner and Thai prose does not use them. Check first whether the user gave a writing sample that uses em dashes on purpose, and if so keep them there per the Voice section. A real author's habit outranks this rule. Otherwise the final rewrite holds none: this is a hard limit, not a hint to go easy on them. Fix each one with the first option that fits: end the sentence and start another, a comma for a short aside, or rebuild the sentence. A colon or parentheses in the dash's place is the same tell moved over. The same goes for a spaced em dash (` — `) and a double hyphen (` -- `) doing that job.
+**Rule:** In Thai prose, em dash has no native typography convention: strip unconditionally, no exceptions (see `references.md` typography rules). In English/mixed text the zero-dash rule is house style, not detection: Wikipedia now files em-dash overuse under historical indicators (2022 to September 2026), and siang cuts dashes because periods and commas read cleaner and Thai prose does not use them. Check first whether the user gave a writing sample that uses em dashes on purpose, and if so keep them there per the Voice section. A real author's habit outranks this rule. Otherwise the final rewrite holds none: this is a hard limit, not a hint to go easy on them. Fix each one with the first option that fits: end the sentence and start another, a comma for a short aside, or rebuild the sentence. A colon or parentheses in the dash's place is the same tell moved over. The same goes for a spaced em dash (` — `), a double hyphen (` -- `) and a spaced single hyphen (` - `) doing that job.
 
 **En-dash exemption:** number ranges (`40–60%`, `§31–32`, `2–5 minutes`) are fine. That's an en dash (`–`) doing its actual job, not an AI tell. The rule is about *em dashes used for asides* and *en dashes used as em dashes*. The em dash (`—`) is what AI overuses.
 
@@ -272,6 +273,8 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 
 **After:**
 > Logs are now structured JSON, error messages are clearer, and fewer config keys are required.
+
+**Not the tell:** a bold lead-in that ends with a period and then adds something new (`**Breaking change.** The v2 client drops Node 18.`).
 
 
 ### 17. Title Case in Headings
@@ -606,6 +609,68 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 
 **After:**
 > Every hour the exporter reads the audit table, skips rows older than 30 days and writes a CSV to the shared bucket.
+
+
+## SENTENCE AND WORD CHOICE
+
+### 65. Colons as Mid-Sentence Connectors
+
+**Signs to watch:** a colon that joins two clauses to stage a reveal: "The fix was small: the client now refreshes the token." "The result: deploys finish in 4 minutes."
+
+**Problem:** The colon holds back the payoff, the same move as "the part" (§62) and a signposting opener (§28). A colon belongs before a list, an example or a quoted line. Between two clauses a period does the job, or "so" or "because" when the link matters.
+
+**Not the tell:** a colon before a list or an example, a label in UI copy or a key-value line (`Status: failed`), clock times and ratios, and a lead-in that ends a line before a block. In Thai, clock times take a dot (§56).
+
+**Before:**
+> The cause turned out to be simple: the token expired after 15 minutes and no job refreshed it.
+
+**After:**
+> The token expired after 15 minutes and no job refreshed it.
+
+
+### 66. Metaphor Nouns and Figurative Language
+
+**Words to watch:** abstract metaphor nouns: substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel. Also figurative verbs, code given a will of its own ("the cache remembers", "the parser wants a string", "the queue swallows errors"), and aphorisms ("Boring tech wins.").
+
+**Problem:** A metaphor stands where a literal word exists, so the reader has to translate it back before acting on it. Name the concrete thing or the plain action.
+
+**Guard:** a term of art keeps its sense: attack surface, test harness, vector index, primitive type, a scaffold generator, a coverage ratchet in CI. A metaphor from the user's own writing sample stays (`grit.md`, Voice). §7 already covers figurative gate/gating and "quietly"; §60 covers aphorisms used as closers.
+
+**Before:**
+> The auth service is the substrate every client builds on, and the session cache remembers which tokens went stale.
+
+**After:**
+> Every client calls the auth service. The session cache keeps a list of expired tokens.
+
+
+### 67. Several Ideas in One Sentence
+
+**Problem:** One sentence carries two or three claims chained with "and", "which" and "while", so the reader has to go back to find what the last clause is about. Give each idea its own sentence; split wherever a reader would have to read twice.
+
+**Not the tell:** a long sentence that makes one point, such as a condition, its action and its result, stays. Uneven sentence length is a sign of a person (Detection Guidance). In Thai a space ends the sentence (§45); rhythm and seams are §50.
+
+**Before:**
+> The migration moves sessions to Redis, which cuts login latency, while the old table stays readable for a week so a rollback still works, and the cleanup cron job goes away.
+
+**After:**
+> The migration moves sessions to Redis and cuts login latency. The old table stays readable for a week, so a rollback still works. The migration also removes the cleanup cron job.
+
+
+### 68. Adverbs in Place of a Number
+
+**Signs to watch:** an adverb that grades instead of measuring: significantly faster, greatly improved, highly efficient, extremely slow, very large
+
+**Thai cue:** `เร็วขึ้นอย่างมาก`, `ดีขึ้นอย่างเห็นได้ชัด` with no number nearby → suspect
+
+**Problem:** The adverb asks the reader to trust a size the text never gives. Give the number, or use a verb that carries the size ("rose a lot" becomes "doubled").
+
+**Guard:** an adverb that changes the meaning stays (only, never, already, still, not yet). The number must come from the source (§32.1); without one, cut the adverb or leave the gap visible (`<N>`).
+
+**Before:**
+> The new index makes search significantly faster and greatly reduces load on the primary.
+
+**After:**
+> The new index cuts search p95 from <N> ms to <N> ms and reduces load on the primary by <N>%.
 
 
 ## DETECTION GUIDANCE
