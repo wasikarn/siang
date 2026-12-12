@@ -8,7 +8,7 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 py=${PYTHON:-python3}
 if ! "$py" -c 'import pikepdf' 2>/dev/null; then echo "SKIP pikepdf not installed"; exit 0; fi
 command -v pdftotext >/dev/null || { echo "SKIP pdftotext not installed"; exit 0; }
-work=$(mktemp -d)
+work=$(mktemp -d "${TMPDIR:-/tmp}/pua-pdf.XXXXXX")
 trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT
 
 "$py" - "$work/in.pdf" <<'PY'
