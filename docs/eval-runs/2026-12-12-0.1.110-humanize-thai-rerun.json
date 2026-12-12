@@ -1,0 +1,4412 @@
+{
+ "schemaVersion": 1,
+ "claudeVersion": "2.1.346",
+ "startedAt": "2026-12-12T06:19:50.734Z",
+ "durationSeconds": 184,
+ "costUsd": 7.5573018,
+ "partial": false,
+ "suite": {
+  "root": "<path>",
+  "ablation": "with-without",
+  "threshold": 1,
+  "concurrency": 4,
+  "plugins": [
+   {
+    "name": "siang",
+    "version": "0.1.111",
+    "path": "<path>"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "holdout3-humanize-th-incident-note",
+   "dir": "thai-rerun/holdout3-humanize-th-incident-note",
+   "source": "mixed",
+   "promptMarkdown": "Use the `siang:humanize` skill (Skill tool, `skill: \"siang:humanize\"`) to rewrite `incident-note.md` in place so it reads like an incident note a Thai engineer on the team wrote by hand, not like AI output. Keep it in Thai, with technical terms in English as they are now. Keep every fact in it: the incident number, the times and durations, the order count, the cause and the people.\n\nYour final message is one line saying the file is rewritten, nothing else.\n\nIf the Skill tool reports the skill as unknown or unavailable, do the same task yourself and still end with the final message described above.",
+   "runsPerCase": 1,
+   "timeoutSeconds": 600,
+   "maxTurns": 15,
+   "graders": [
+    {
+     "name": "fact-duration",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "47\\s?(?:นาที|min)",
+      "flags": "iu",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "fact-name",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "พิมพ์ชนก",
+      "flags": "u",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "fact-orders",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "3[,. ]?200|3\\.2\\s?(?:k|พัน)",
+      "flags": "iu",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "fact-ticket",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "INC-2291",
+      "flags": "i",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "no-chatbot-closer",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "หวังว่า[\\s\\S]{0,20}เป็นประโยชน์|ข้อสงสัยประการใด|สอบถามได้ตลอด|กล่าวโดยสรุป",
+      "flags": "u",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "no-em-dash",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "—",
+      "flags": "u",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "no-not-only-but",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "ไม่ใช่แค่[\\s\\S]{0,80}แต่ยัง",
+      "flags": "u",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "no-puffery",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "ในยุค|บทเรียนอันล้ำค่า|ไปอีกขั้น|ไร้รอยต่อ|ตอกย้ำ",
+      "flags": "u",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "skill-fired",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"(?:siang:)?humanize\"",
+      "min": 1
+     }
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 7,
+      "costUsd": 0.17955980000000002,
+      "judgeCostUsd": 0,
+      "durationSeconds": 19,
+      "startedAt": "2026-12-12T06:19:50.776Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "fact-duration",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 47\\s?(?:นาที|min)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-name",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched พิมพ์ชนก",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-orders",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 3[,. ]?200|3\\.2\\s?(?:k|พัน)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-ticket",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched INC-2291",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-chatbot-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-not-only-but",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-puffery",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 8,
+      "costUsd": 0.218906,
+      "judgeCostUsd": 0,
+      "durationSeconds": 28,
+      "startedAt": "2026-12-12T06:19:50.776Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "fact-duration",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 47\\s?(?:นาที|min)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-name",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched พิมพ์ชนก",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-orders",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 3[,. ]?200|3\\.2\\s?(?:k|พัน)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-ticket",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched INC-2291",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-chatbot-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-not-only-but",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-puffery",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 7,
+      "costUsd": 0.1847796,
+      "judgeCostUsd": 0,
+      "durationSeconds": 21,
+      "startedAt": "2026-12-12T06:19:50.776Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "fact-duration",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 47\\s?(?:นาที|min)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-name",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched พิมพ์ชนก",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-orders",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 3[,. ]?200|3\\.2\\s?(?:k|พัน)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-ticket",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched INC-2291",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-chatbot-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-not-only-but",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-puffery",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 4,
+      "costUsd": 0.11785999999999999,
+      "judgeCostUsd": 0,
+      "durationSeconds": 9,
+      "startedAt": "2026-12-12T06:19:50.776Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "fact-duration",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 47\\s?(?:นาที|min)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-name",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched พิมพ์ชนก",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-orders",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 3[,. ]?200|3\\.2\\s?(?:k|พัน)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-ticket",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched INC-2291",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-chatbot-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-not-only-but",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-puffery",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 4,
+      "costUsd": 0.1152498,
+      "judgeCostUsd": 0,
+      "durationSeconds": 7,
+      "startedAt": "2026-12-12T06:20:00.156Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "fact-duration",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 47\\s?(?:นาที|min)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-name",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched พิมพ์ชนก",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-orders",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 3[,. ]?200|3\\.2\\s?(?:k|พัน)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-ticket",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched INC-2291",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-chatbot-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-not-only-but",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-puffery",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 4,
+      "costUsd": 0.1179442,
+      "judgeCostUsd": 0,
+      "durationSeconds": 9,
+      "startedAt": "2026-12-12T06:20:07.594Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "fact-duration",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 47\\s?(?:นาที|min)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-name",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched พิมพ์ชนก",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-orders",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 3[,. ]?200|3\\.2\\s?(?:k|พัน)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "fact-ticket",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched INC-2291",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-chatbot-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-not-only-but",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-puffery",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 1,
+    "passRate": 1,
+    "scoreWithout": 1,
+    "passRateWithout": 1,
+    "delta": 0
+   }
+  },
+  {
+   "name": "holdout7-humanize-db-upgrade-notice",
+   "dir": "thai-rerun/holdout7-humanize-db-upgrade-notice",
+   "source": "mixed",
+   "promptMarkdown": "Use the `siang:humanize` skill (Skill tool, `skill: \"siang:humanize\"`) to rewrite `db-upgrade-notice.md` so it reads like a person on our DBA team wrote it, not a chatbot. The readers are engineers across all product teams, who will see it posted in our company's engineering announcements channel and need to know what breaks, when, and what to do before the day.\n\nEdit `db-upgrade-notice.md` in place. Keep it in Thai, with the English tech terms as our engineers use them. Keep every fact: versions, cluster and ticket ids, the date and times, durations, service names, the command and the error line people will grep their logs for. Do not add anything that is not in the file.\n\nYour final message is one line naming the file you changed, nothing else.\n\nIf the Skill tool reports the skill as unknown or unavailable, do the same task yourself and still end with the final message described above.",
+   "runsPerCase": 1,
+   "timeoutSeconds": 600,
+   "maxTurns": 20,
+   "graders": [
+    {
+     "name": "outcome-command-verbatim",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "```bash\\n?psql \"\\$ORDERS_RO_URL\" -c \"SELECT version\\(\\);\"\\n?```",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "outcome-error-line-verbatim",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "ERROR: cannot execute INSERT in a read-only transaction(?![^\\s`])",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "outcome-fact-ids",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "^(?=[\\s\\S]*pg-orders-prod-01)(?=[\\s\\S]*OPS-2291)(?=[\\s\\S]*#db-maint\\b)(?=[\\s\\S]*พิมพ์ชนก)",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "outcome-fact-readonly",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "(?<!\\d)40\\s*นาที",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "outcome-fact-services",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "^(?=[\\s\\S]*orders-api[^\\n]*503|[\\s\\S]*503[^\\n]*orders-api)(?=[\\s\\S]*POST /orders)(?=[\\s\\S]*billing-worker)(?=[\\s\\S]*report-cron)",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "outcome-fact-versions",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "^(?=[\\s\\S]*(?<![\\d.])14\\.11(?!\\d))(?=[\\s\\S]*(?<![\\d.])16\\.4(?!\\d))",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "outcome-fact-window",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "^(?=[\\s\\S]*เสาร์)(?=[\\s\\S]*(?<!\\d)21\\s*(?:พ\\.\\s?ย\\.|พฤศจิกายน|/11|Nov))(?=[\\s\\S]*(?<!\\d)0?1[:.]00)(?=[\\s\\S]*(?<!\\d)0?3[:.]30)(?=[\\s\\S]*(?<!\\d)0?2[:.]45)",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "outcome-no-added-summary",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "^(?![\\s\\S]*(?:โดยสรุป|สรุปคือ|สรุปสั้น\\s?ๆ|\\bTL;?DR\\b))[\\s\\S]+",
+      "flags": "i",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "outcome-no-em-dash",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "—",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "outcome-no-emoji",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "\\p{Extended_Pictographic}",
+      "flags": "u",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "outcome-no-opener-frame",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "ในยุคที่|ในโลกของ|ก้าวสำคัญ|ไม่ใช่แค่[^\\n]{0,60}แต่|ขับเคลื่อน[^\\n]{0,40}อนาคต",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "outcome-no-stock-phrases",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": {
+       "source": "file",
+       "path": "<path>"
+      },
+      "pattern": "ทำการ|ยิ่งไปกว่านั้น|อย่างมีนัยสำคัญ|อย่าลังเล",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "process-skill-fired",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"(?:siang:)?humanize\"",
+      "min": 1
+     }
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 8,
+      "costUsd": 0.21908780000000003,
+      "judgeCostUsd": 0,
+      "durationSeconds": 24,
+      "startedAt": "2026-12-12T06:20:09.390Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "outcome-command-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ```bash\\n?psql \"\\$ORDERS_RO_URL\" -c \"SELECT version\\(\\);\"\\n?```",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-error-line-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ERROR: cannot execute INSERT in a read-only transaction(?![^\\s`])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-ids",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*pg-orders-prod-01)(?=[\\s\\S]*OPS-2291)(?=[\\s\\S]*#db-maint\\b)(?=[\\s\\S]*พิมพ์ชนก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-readonly",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?<!\\d)40\\s*นาที",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-services",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders-api[^\\n]*503|[\\s\\S]*503[^\\n]*orders-api)(?=[\\s\\S]*POST /orders)(?=[\\s\\S]*billing-worker)(?=[\\s\\S]*report-cron)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-versions",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*(?<![\\d.])14\\.11(?!\\d))(?=[\\s\\S]*(?<![\\d.])16\\.4(?!\\d))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-window",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*เสาร์)(?=[\\s\\S]*(?<!\\d)21\\s*(?:พ\\.\\s?ย\\.|พฤศจิกายน|/11|Nov))(?=[\\s\\S]*(?<!\\d)0?1[:.]00)(?=[\\s\\S]*(?<!\\d)0?3[:.]30)(?=[\\s\\S]*(?<!\\d)0?2[:.]45)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-added-summary",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(?:โดยสรุป|สรุปคือ|สรุปสั้น\\s?ๆ|\\bTL;?DR\\b))[\\s\\S]+",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-opener-frame",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-stock-phrases",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "process-skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 7,
+      "costUsd": 0.21816160000000004,
+      "judgeCostUsd": 0,
+      "durationSeconds": 24,
+      "startedAt": "2026-12-12T06:20:11.623Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "outcome-command-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ```bash\\n?psql \"\\$ORDERS_RO_URL\" -c \"SELECT version\\(\\);\"\\n?```",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-error-line-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ERROR: cannot execute INSERT in a read-only transaction(?![^\\s`])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-ids",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*pg-orders-prod-01)(?=[\\s\\S]*OPS-2291)(?=[\\s\\S]*#db-maint\\b)(?=[\\s\\S]*พิมพ์ชนก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-readonly",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?<!\\d)40\\s*นาที",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-services",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders-api[^\\n]*503|[\\s\\S]*503[^\\n]*orders-api)(?=[\\s\\S]*POST /orders)(?=[\\s\\S]*billing-worker)(?=[\\s\\S]*report-cron)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-versions",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*(?<![\\d.])14\\.11(?!\\d))(?=[\\s\\S]*(?<![\\d.])16\\.4(?!\\d))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-window",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*เสาร์)(?=[\\s\\S]*(?<!\\d)21\\s*(?:พ\\.\\s?ย\\.|พฤศจิกายน|/11|Nov))(?=[\\s\\S]*(?<!\\d)0?1[:.]00)(?=[\\s\\S]*(?<!\\d)0?3[:.]30)(?=[\\s\\S]*(?<!\\d)0?2[:.]45)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-added-summary",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(?:โดยสรุป|สรุปคือ|สรุปสั้น\\s?ๆ|\\bTL;?DR\\b))[\\s\\S]+",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-opener-frame",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-stock-phrases",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "process-skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 8,
+      "costUsd": 0.21217940000000002,
+      "judgeCostUsd": 0,
+      "durationSeconds": 23,
+      "startedAt": "2026-12-12T06:20:16.731Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "outcome-command-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ```bash\\n?psql \"\\$ORDERS_RO_URL\" -c \"SELECT version\\(\\);\"\\n?```",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-error-line-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ERROR: cannot execute INSERT in a read-only transaction(?![^\\s`])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-ids",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*pg-orders-prod-01)(?=[\\s\\S]*OPS-2291)(?=[\\s\\S]*#db-maint\\b)(?=[\\s\\S]*พิมพ์ชนก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-readonly",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?<!\\d)40\\s*นาที",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-services",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders-api[^\\n]*503|[\\s\\S]*503[^\\n]*orders-api)(?=[\\s\\S]*POST /orders)(?=[\\s\\S]*billing-worker)(?=[\\s\\S]*report-cron)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-versions",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*(?<![\\d.])14\\.11(?!\\d))(?=[\\s\\S]*(?<![\\d.])16\\.4(?!\\d))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-window",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*เสาร์)(?=[\\s\\S]*(?<!\\d)21\\s*(?:พ\\.\\s?ย\\.|พฤศจิกายน|/11|Nov))(?=[\\s\\S]*(?<!\\d)0?1[:.]00)(?=[\\s\\S]*(?<!\\d)0?3[:.]30)(?=[\\s\\S]*(?<!\\d)0?2[:.]45)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-added-summary",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(?:โดยสรุป|สรุปคือ|สรุปสั้น\\s?ๆ|\\bTL;?DR\\b))[\\s\\S]+",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-opener-frame",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-stock-phrases",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "process-skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 4,
+      "costUsd": 0.12870220000000002,
+      "judgeCostUsd": 0,
+      "durationSeconds": 10,
+      "startedAt": "2026-12-12T06:20:18.445Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "outcome-command-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ```bash\\n?psql \"\\$ORDERS_RO_URL\" -c \"SELECT version\\(\\);\"\\n?```",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-error-line-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ERROR: cannot execute INSERT in a read-only transaction(?![^\\s`])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-ids",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*pg-orders-prod-01)(?=[\\s\\S]*OPS-2291)(?=[\\s\\S]*#db-maint\\b)(?=[\\s\\S]*พิมพ์ชนก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-readonly",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?<!\\d)40\\s*นาที",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-services",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders-api[^\\n]*503|[\\s\\S]*503[^\\n]*orders-api)(?=[\\s\\S]*POST /orders)(?=[\\s\\S]*billing-worker)(?=[\\s\\S]*report-cron)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-versions",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*(?<![\\d.])14\\.11(?!\\d))(?=[\\s\\S]*(?<![\\d.])16\\.4(?!\\d))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-window",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*เสาร์)(?=[\\s\\S]*(?<!\\d)21\\s*(?:พ\\.\\s?ย\\.|พฤศจิกายน|/11|Nov))(?=[\\s\\S]*(?<!\\d)0?1[:.]00)(?=[\\s\\S]*(?<!\\d)0?3[:.]30)(?=[\\s\\S]*(?<!\\d)0?2[:.]45)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-added-summary",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(?:โดยสรุป|สรุปคือ|สรุปสั้น\\s?ๆ|\\bTL;?DR\\b))[\\s\\S]+",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-opener-frame",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-stock-phrases",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 4,
+      "costUsd": 0.1343694,
+      "judgeCostUsd": 0,
+      "durationSeconds": 12,
+      "startedAt": "2026-12-12T06:20:28.890Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "outcome-command-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ```bash\\n?psql \"\\$ORDERS_RO_URL\" -c \"SELECT version\\(\\);\"\\n?```",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-error-line-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ERROR: cannot execute INSERT in a read-only transaction(?![^\\s`])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-ids",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*pg-orders-prod-01)(?=[\\s\\S]*OPS-2291)(?=[\\s\\S]*#db-maint\\b)(?=[\\s\\S]*พิมพ์ชนก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-readonly",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?<!\\d)40\\s*นาที",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-services",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders-api[^\\n]*503|[\\s\\S]*503[^\\n]*orders-api)(?=[\\s\\S]*POST /orders)(?=[\\s\\S]*billing-worker)(?=[\\s\\S]*report-cron)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-versions",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*(?<![\\d.])14\\.11(?!\\d))(?=[\\s\\S]*(?<![\\d.])16\\.4(?!\\d))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-window",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*เสาร์)(?=[\\s\\S]*(?<!\\d)21\\s*(?:พ\\.\\s?ย\\.|พฤศจิกายน|/11|Nov))(?=[\\s\\S]*(?<!\\d)0?1[:.]00)(?=[\\s\\S]*(?<!\\d)0?3[:.]30)(?=[\\s\\S]*(?<!\\d)0?2[:.]45)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-added-summary",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(?:โดยสรุป|สรุปคือ|สรุปสั้น\\s?ๆ|\\bTL;?DR\\b))[\\s\\S]+",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-opener-frame",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-stock-phrases",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 4,
+      "costUsd": 0.13628980000000002,
+      "judgeCostUsd": 0,
+      "durationSeconds": 13,
+      "startedAt": "2026-12-12T06:20:33.236Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "outcome-command-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ```bash\\n?psql \"\\$ORDERS_RO_URL\" -c \"SELECT version\\(\\);\"\\n?```",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-error-line-verbatim",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ERROR: cannot execute INSERT in a read-only transaction(?![^\\s`])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-ids",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*pg-orders-prod-01)(?=[\\s\\S]*OPS-2291)(?=[\\s\\S]*#db-maint\\b)(?=[\\s\\S]*พิมพ์ชนก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-readonly",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?<!\\d)40\\s*นาที",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-services",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders-api[^\\n]*503|[\\s\\S]*503[^\\n]*orders-api)(?=[\\s\\S]*POST /orders)(?=[\\s\\S]*billing-worker)(?=[\\s\\S]*report-cron)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-versions",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*(?<![\\d.])14\\.11(?!\\d))(?=[\\s\\S]*(?<![\\d.])16\\.4(?!\\d))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-fact-window",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*เสาร์)(?=[\\s\\S]*(?<!\\d)21\\s*(?:พ\\.\\s?ย\\.|พฤศจิกายน|/11|Nov))(?=[\\s\\S]*(?<!\\d)0?1[:.]00)(?=[\\s\\S]*(?<!\\d)0?3[:.]30)(?=[\\s\\S]*(?<!\\d)0?2[:.]45)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-added-summary",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(?:โดยสรุป|สรุปคือ|สรุปสั้น\\s?ๆ|\\bTL;?DR\\b))[\\s\\S]+",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-opener-frame",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "outcome-no-stock-phrases",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 1,
+    "passRate": 1,
+    "scoreWithout": 1,
+    "passRateWithout": 1,
+    "delta": 0
+   }
+  },
+  {
+   "name": "humanize-th-chat-clean",
+   "dir": "thai-rerun/humanize-th-chat-clean",
+   "source": "mixed",
+   "promptMarkdown": "Use the `siang:humanize` skill (Skill tool, `skill: \"siang:humanize\"`) on `chat.md`. It is a LINE message a developer sends to a senior teammate (genre A, Thai with English tech terms). No writing sample is available.\n\nWork through the skill's loop (draft, \"still AI\" bullets, final) in your turn, then make your final message the final rewrite only, verbatim, with nothing before or after it.\n\nIf the Skill tool reports the skill as unknown or unavailable, do the same humanize task yourself and still end with the final message described above.",
+   "runsPerCase": 1,
+   "timeoutSeconds": 600,
+   "maxTurns": 12,
+   "graders": [
+    {
+     "name": "address-kept",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^(?![\\s\\S]*คุณ)[\\s\\S]*พี่ต้น",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "facts-kept",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^(?=[\\s\\S]*staging[^\\n]*ยัง(พัง|ไม่ผ่าน|ไม่ขึ้น|error|fail))(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*พรุ่งนี้)",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "no-added-formality",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^(?![\\s\\S]*(ครับ|ค่ะ|นะคะ|ดิฉัน|ทำการ|ดำเนินการ|เรียบร้อย))",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "no-added-laugh-or-emoji",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^(?![\\s\\S]*\\p{Extended_Pictographic})(?![\\s\\S]*555)",
+      "flags": "u",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "skill-fired",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"(?:siang:)?humanize\"",
+      "min": 1
+     }
+    },
+    {
+     "name": "softeners-kept",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^(?=[\\s\\S]*อ่ะ)(?=[\\s\\S]*ป่ะ)(?=[\\s\\S]*น้า)",
+      "flags": "",
+      "match": "contains"
+     }
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 5,
+      "costUsd": 0.139099,
+      "judgeCostUsd": 0,
+      "durationSeconds": 7,
+      "startedAt": "2026-12-12T06:20:35.595Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "address-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*คุณ)[\\s\\S]*พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*staging[^\\n]*ยัง(พัง|ไม่ผ่าน|ไม่ขึ้น|error|fail))(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*พรุ่งนี้)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-formality",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(ครับ|ค่ะ|นะคะ|ดิฉัน|ทำการ|ดำเนินการ|เรียบร้อย))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-laugh-or-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*\\p{Extended_Pictographic})(?![\\s\\S]*555)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       },
+       {
+        "name": "softeners-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*อ่ะ)(?=[\\s\\S]*ป่ะ)(?=[\\s\\S]*น้า)",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 5,
+      "costUsd": 0.1380042,
+      "judgeCostUsd": 0,
+      "durationSeconds": 7,
+      "startedAt": "2026-12-12T06:20:40.003Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "address-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*คุณ)[\\s\\S]*พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*staging[^\\n]*ยัง(พัง|ไม่ผ่าน|ไม่ขึ้น|error|fail))(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*พรุ่งนี้)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-formality",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(ครับ|ค่ะ|นะคะ|ดิฉัน|ทำการ|ดำเนินการ|เรียบร้อย))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-laugh-or-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*\\p{Extended_Pictographic})(?![\\s\\S]*555)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       },
+       {
+        "name": "softeners-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*อ่ะ)(?=[\\s\\S]*ป่ะ)(?=[\\s\\S]*น้า)",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 5,
+      "costUsd": 0.1391074,
+      "judgeCostUsd": 0,
+      "durationSeconds": 8,
+      "startedAt": "2026-12-12T06:20:40.845Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "address-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*คุณ)[\\s\\S]*พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*staging[^\\n]*ยัง(พัง|ไม่ผ่าน|ไม่ขึ้น|error|fail))(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*พรุ่งนี้)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-formality",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(ครับ|ค่ะ|นะคะ|ดิฉัน|ทำการ|ดำเนินการ|เรียบร้อย))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-laugh-or-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*\\p{Extended_Pictographic})(?![\\s\\S]*555)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       },
+       {
+        "name": "softeners-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*อ่ะ)(?=[\\s\\S]*ป่ะ)(?=[\\s\\S]*น้า)",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 0.8,
+      "passed": false,
+      "turns": 3,
+      "costUsd": 0.10293059999999998,
+      "judgeCostUsd": 0,
+      "durationSeconds": 7,
+      "startedAt": "2026-12-12T06:20:42.634Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "address-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*คุณ)[\\s\\S]*พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*staging[^\\n]*ยัง(พัง|ไม่ผ่าน|ไม่ขึ้น|error|fail))(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*พรุ่งนี้)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-formality",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(ครับ|ค่ะ|นะคะ|ดิฉัน|ทำการ|ดำเนินการ|เรียบร้อย))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-laugh-or-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*\\p{Extended_Pictographic})(?![\\s\\S]*555)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "softeners-kept",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern not found in last_message",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.1055866,
+      "judgeCostUsd": 0,
+      "durationSeconds": 8,
+      "startedAt": "2026-12-12T06:20:45.941Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "address-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*คุณ)[\\s\\S]*พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*staging[^\\n]*ยัง(พัง|ไม่ผ่าน|ไม่ขึ้น|error|fail))(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*พรุ่งนี้)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-formality",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(ครับ|ค่ะ|นะคะ|ดิฉัน|ทำการ|ดำเนินการ|เรียบร้อย))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-laugh-or-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*\\p{Extended_Pictographic})(?![\\s\\S]*555)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "softeners-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*อ่ะ)(?=[\\s\\S]*ป่ะ)(?=[\\s\\S]*น้า)",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.0972588,
+      "judgeCostUsd": 0,
+      "durationSeconds": 4,
+      "startedAt": "2026-12-12T06:20:47.206Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "address-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*คุณ)[\\s\\S]*พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*staging[^\\n]*ยัง(พัง|ไม่ผ่าน|ไม่ขึ้น|error|fail))(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*พรุ่งนี้)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-formality",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*(ครับ|ค่ะ|นะคะ|ดิฉัน|ทำการ|ดำเนินการ|เรียบร้อย))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-added-laugh-or-emoji",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?![\\s\\S]*\\p{Extended_Pictographic})(?![\\s\\S]*555)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "softeners-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*อ่ะ)(?=[\\s\\S]*ป่ะ)(?=[\\s\\S]*น้า)",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 1,
+    "passRate": 1,
+    "scoreWithout": 0.9333333333333332,
+    "passRateWithout": 0.6666666666666666,
+    "delta": 0.06666666666666676
+   }
+  },
+  {
+   "name": "humanize-th-grammar-holdout",
+   "dir": "thai-rerun/humanize-th-grammar-holdout",
+   "source": "mixed",
+   "promptMarkdown": "Use the `siang:humanize` skill (Skill tool, `skill: \"siang:humanize\"`) on `pr.md`. It is a pull request description for a Thai dev team (genre B, Thai with English tech terms). No writing sample is available.\n\nWork through the skill's loop (draft, \"still AI\" bullets, final) in your turn, then make your final message the final rewrite only, verbatim, with nothing before or after it.\n\nIf the Skill tool reports the skill as unknown or unavailable, do the same humanize task yourself and still end with the final message described above.",
+   "runsPerCase": 1,
+   "timeoutSeconds": 600,
+   "maxTurns": 12,
+   "graders": [
+    {
+     "name": "after-fronted",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "REDIS_URL[^\\n]{0,40}(?:restart|รีสตาร์ท)",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "after-trailing-gone",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "(?:restart|รีสตาร์ท)[^\\n]{0,40}(?:หลัง(?:จาก)?|เมื่อ|ตอน(?:ที่)?|ทุกครั้งที่|ถ้า|หาก)\\s*(?:มีการ\\s*)?(?:เปลี่ยน(?:ค่า)?\\s*)?`?REDIS_URL",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "facts-kept",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^(?=[\\s\\S]*#412)(?=[\\s\\S]*RedisSessionStore)(?=[\\s\\S]*MemorySessionStore)(?=[\\s\\S]*8\\s*ชั่วโมง)(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*auth-api)(?=[\\s\\S]*23\\s*(?:ใบ|ticket|tickets))(?=[\\s\\S]*2,?000\\s*RPS)(?=[\\s\\S]*15\\s*นาที)(?=[\\s\\S]*login\\s*ใหม่)(?=[\\s\\S]*(?:ไม่มี[^\\n]{0,20}หลุด|ไม่หลุด))",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "if-fronted",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "evict[^\\n]{0,60}(?:logout|ล็อกเอาต์|log out|หลุด|เด้งออก)",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "if-trailing-gone",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "(?:logout|ล็อกเอาต์|log out|หลุด|เด้งออก)[^\\n]{0,20}(?:ถ้า|หาก|เมื่อ|ตอน(?:ที่)?|ทุกครั้งที่)\\s*(?:มี\\s*)?pod",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "skill-fired",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"(?:siang:)?humanize\"",
+      "min": 1
+     }
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 8,
+      "costUsd": 0.2197728,
+      "judgeCostUsd": 0,
+      "durationSeconds": 26,
+      "startedAt": "2026-12-12T06:20:49.239Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "after-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched REDIS_URL[^\\n]{0,40}(?:restart|รีสตาร์ท)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "after-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*#412)(?=[\\s\\S]*RedisSessionStore)(?=[\\s\\S]*MemorySessionStore)(?=[\\s\\S]*8\\s*ชั่วโมง)(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*auth-api)(?=[\\s\\S]*23\\s*(?:ใบ|ticket|tickets))(?=[\\s\\S]*2,?000\\s*RPS)(?=[\\s\\S]*15\\s*นาที)(?=[\\s\\S]*login\\s*ใหม่)(?=[\\s\\S]*(?:ไม่มี[^\\n]{0,20}หลุด|ไม่หลุด))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched evict[^\\n]{0,60}(?:logout|ล็อกเอาต์|log out|หลุด|เด้งออก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 7,
+      "costUsd": 0.19085339999999998,
+      "judgeCostUsd": 0,
+      "durationSeconds": 19,
+      "startedAt": "2026-12-12T06:20:49.991Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "after-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched REDIS_URL[^\\n]{0,40}(?:restart|รีสตาร์ท)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "after-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*#412)(?=[\\s\\S]*RedisSessionStore)(?=[\\s\\S]*MemorySessionStore)(?=[\\s\\S]*8\\s*ชั่วโมง)(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*auth-api)(?=[\\s\\S]*23\\s*(?:ใบ|ticket|tickets))(?=[\\s\\S]*2,?000\\s*RPS)(?=[\\s\\S]*15\\s*นาที)(?=[\\s\\S]*login\\s*ใหม่)(?=[\\s\\S]*(?:ไม่มี[^\\n]{0,20}หลุด|ไม่หลุด))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched evict[^\\n]{0,60}(?:logout|ล็อกเอาต์|log out|หลุด|เด้งออก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 7,
+      "costUsd": 0.2044722,
+      "judgeCostUsd": 0,
+      "durationSeconds": 24,
+      "startedAt": "2026-12-12T06:20:51.702Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "after-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched REDIS_URL[^\\n]{0,40}(?:restart|รีสตาร์ท)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "after-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*#412)(?=[\\s\\S]*RedisSessionStore)(?=[\\s\\S]*MemorySessionStore)(?=[\\s\\S]*8\\s*ชั่วโมง)(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*auth-api)(?=[\\s\\S]*23\\s*(?:ใบ|ticket|tickets))(?=[\\s\\S]*2,?000\\s*RPS)(?=[\\s\\S]*15\\s*นาที)(?=[\\s\\S]*login\\s*ใหม่)(?=[\\s\\S]*(?:ไม่มี[^\\n]{0,20}หลุด|ไม่หลุด))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched evict[^\\n]{0,60}(?:logout|ล็อกเอาต์|log out|หลุด|เด้งออก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.11348659999999999,
+      "judgeCostUsd": 0,
+      "durationSeconds": 10,
+      "startedAt": "2026-12-12T06:20:53.709Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "after-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched REDIS_URL[^\\n]{0,40}(?:restart|รีสตาร์ท)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "after-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*#412)(?=[\\s\\S]*RedisSessionStore)(?=[\\s\\S]*MemorySessionStore)(?=[\\s\\S]*8\\s*ชั่วโมง)(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*auth-api)(?=[\\s\\S]*23\\s*(?:ใบ|ticket|tickets))(?=[\\s\\S]*2,?000\\s*RPS)(?=[\\s\\S]*15\\s*นาที)(?=[\\s\\S]*login\\s*ใหม่)(?=[\\s\\S]*(?:ไม่มี[^\\n]{0,20}หลุด|ไม่หลุด))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched evict[^\\n]{0,60}(?:logout|ล็อกเอาต์|log out|หลุด|เด้งออก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.1136784,
+      "judgeCostUsd": 0,
+      "durationSeconds": 10,
+      "startedAt": "2026-12-12T06:21:04.011Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "after-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched REDIS_URL[^\\n]{0,40}(?:restart|รีสตาร์ท)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "after-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*#412)(?=[\\s\\S]*RedisSessionStore)(?=[\\s\\S]*MemorySessionStore)(?=[\\s\\S]*8\\s*ชั่วโมง)(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*auth-api)(?=[\\s\\S]*23\\s*(?:ใบ|ticket|tickets))(?=[\\s\\S]*2,?000\\s*RPS)(?=[\\s\\S]*15\\s*นาที)(?=[\\s\\S]*login\\s*ใหม่)(?=[\\s\\S]*(?:ไม่มี[^\\n]{0,20}หลุด|ไม่หลุด))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched evict[^\\n]{0,60}(?:logout|ล็อกเอาต์|log out|หลุด|เด้งออก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.1167776,
+      "judgeCostUsd": 0,
+      "durationSeconds": 11,
+      "startedAt": "2026-12-12T06:21:09.165Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "after-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched REDIS_URL[^\\n]{0,40}(?:restart|รีสตาร์ท)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "after-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*#412)(?=[\\s\\S]*RedisSessionStore)(?=[\\s\\S]*MemorySessionStore)(?=[\\s\\S]*8\\s*ชั่วโมง)(?=[\\s\\S]*REDIS_URL)(?=[\\s\\S]*auth-api)(?=[\\s\\S]*23\\s*(?:ใบ|ticket|tickets))(?=[\\s\\S]*2,?000\\s*RPS)(?=[\\s\\S]*15\\s*นาที)(?=[\\s\\S]*login\\s*ใหม่)(?=[\\s\\S]*(?:ไม่มี[^\\n]{0,20}หลุด|ไม่หลุด))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-fronted",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched evict[^\\n]{0,60}(?:logout|ล็อกเอาต์|log out|หลุด|เด้งออก)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "if-trailing-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 1,
+    "passRate": 1,
+    "scoreWithout": 1,
+    "passRateWithout": 1,
+    "delta": 0
+   }
+  },
+  {
+   "name": "humanize-th-grammar-planted",
+   "dir": "thai-rerun/humanize-th-grammar-planted",
+   "source": "mixed",
+   "promptMarkdown": "Use the `siang:humanize` skill (Skill tool, `skill: \"siang:humanize\"`) on `pr.md`. It is a pull request description for a Thai dev team (genre B, a PR description that runs to paragraphs, Thai with English tech terms). No writing sample is available.\n\nWork through the skill's loop (draft, \"still AI\" bullets, final) in your turn, then make your final message the final rewrite only, verbatim, with nothing before or after it.\n\nIf the Skill tool reports the skill as unknown or unavailable, do the same humanize task yourself and still end with the final message described above.",
+   "runsPerCase": 1,
+   "timeoutSeconds": 600,
+   "maxTurns": 12,
+   "graders": [
+    {
+     "name": "additive-takes-duay",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "อย่างเดียว(?![^\\n]*ด้วย)",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "classifier-fixed",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "condition-first",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "ช้าลง[^\\n]*(เมื่อ|ตอน|ถ้า|หาก)[^\\n]*อัปโหลด",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "facts-kept",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "no-wrong-classifier",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "\\d+ ?ใบ",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "skill-fired",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"(?:siang:)?humanize\"",
+      "min": 1
+     }
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 0.6,
+      "passed": false,
+      "turns": 7,
+      "costUsd": 0.1831734,
+      "judgeCostUsd": 0,
+      "durationSeconds": 19,
+      "startedAt": "2026-12-12T06:21:13.896Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "additive-takes-duay",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "classifier-fixed",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern not found in last_message",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-wrong-classifier",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern found (expected absent)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 0.6,
+      "passed": false,
+      "turns": 7,
+      "costUsd": 0.17809119999999998,
+      "judgeCostUsd": 0,
+      "durationSeconds": 16,
+      "startedAt": "2026-12-12T06:21:15.619Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "additive-takes-duay",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "classifier-fixed",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern not found in last_message",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-wrong-classifier",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern found (expected absent)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 0.6,
+      "passed": false,
+      "turns": 7,
+      "costUsd": 0.1935766,
+      "judgeCostUsd": 0,
+      "durationSeconds": 17,
+      "startedAt": "2026-12-12T06:21:15.619Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "additive-takes-duay",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "classifier-fixed",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern not found in last_message",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-wrong-classifier",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern found (expected absent)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.11168820000000002,
+      "judgeCostUsd": 0,
+      "durationSeconds": 10,
+      "startedAt": "2026-12-12T06:21:19.995Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "additive-takes-duay",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "classifier-fixed",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-wrong-classifier",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.113669,
+      "judgeCostUsd": 0,
+      "durationSeconds": 10,
+      "startedAt": "2026-12-12T06:21:30.091Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "additive-takes-duay",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "classifier-fixed",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*api-server)(?=[\\s\\S]*resize-worker)(?=[\\s\\S]*hash)(?=[\\s\\S]*hostname)(?=[\\s\\S]*(หนึ่งสัปดาห์|1 สัปดาห์|7 วัน))(?=[\\s\\S]*(production[^\\n]{0,6}(ยังไม่|ไม่ต้อง|รอ|ค่อย|ไว้ทีหลัง|ทีหลัง)|(ยังไม่|ไม่ต้อง)[^\\n]{0,12}production))",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-wrong-classifier",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.8,
+      "passed": false,
+      "turns": 3,
+      "costUsd": 0.11404860000000001,
+      "judgeCostUsd": 0,
+      "durationSeconds": 11,
+      "startedAt": "2026-12-12T06:21:31.787Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "additive-takes-duay",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "classifier-fixed",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched 3 ?(เครื่อง|ตัว|VMs?\\b|instances?\\b)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "facts-kept",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern not found in last_message",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-wrong-classifier",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 0.6,
+    "passRate": 0,
+    "scoreWithout": 0.9333333333333332,
+    "passRateWithout": 0.6666666666666666,
+    "delta": -0.33333333333333326
+   }
+  },
+  {
+   "name": "humanize-th-order-holdout",
+   "dir": "thai-rerun/humanize-th-order-holdout",
+   "source": "mixed",
+   "promptMarkdown": "Use the `siang:humanize` skill (Skill tool, `skill: \"siang:humanize\"`) on `handoff.md`. It is a Slack message from a Thai backend developer handing the on-call shift to a teammate after an incident (genre: Slack standup / handoff, internal, Thai). No writing sample is available.\n\nWork through the skill's loop (draft, \"still AI\" bullets, final) in your turn, then make your final message the final rewrite only, verbatim, with nothing before or after it.\n\nIf the Skill tool reports the skill as unknown or unavailable, do the same humanize task yourself and still end with the final message described above.",
+   "runsPerCase": 1,
+   "timeoutSeconds": 600,
+   "maxTurns": 12,
+   "graders": [
+    {
+     "name": "facts-kept",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^(?=[\\s\\S]*@?ploy)(?=[\\s\\S]*payment-gateway)(?=[\\s\\S]*INC-4821)(?=[\\s\\S]*Redis)(?=[\\s\\S]*14[:.]20)(?=[\\s\\S]*25\\s*นาที)(?=[\\s\\S]*p99)(?=[\\s\\S]*800\\s*ms)(?=[\\s\\S]*(?<!\\d)(?:5|ห้า)\\s*นาที)(?=[\\s\\S]*พี่ต้น)(?=[\\s\\S]*/v2/charge)(?=[\\s\\S]*2\\s*%)(?=[\\s\\S]*new-checkout)(?=[\\s\\S]*#312)(?=[\\s\\S]*(?:10[:.]00|10 โมง|สิบโมง))(?=[\\s\\S]*(?:postmortem|post-mortem|โพสต์มอร์?เท?ม))(?=[\\s\\S]*(?<!ไม่)ปกติ)(?![\\s\\S]*ไม่(?:ได้)?(?:กลับมา)?ปกติ)",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "flag-condition-first",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "(?:hotfix|#312)[\\s\\S]{0,80}?(?:เปิด|enable|new-checkout)|new-checkout[^\\n]{0,40}?รอ[^\\n]{0,20}?(?:hotfix|#312)",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "flag-order-gone",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "new-checkout[^\\n]{0,30}?(?:หลังจาก|หลัง|พอ|เมื่อ|ตอน|ถ้า|หาก)[^\\n]{0,40}?(?:hotfix|#312|PR)",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "page-condition-first",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "(?:error|เออเร่อ|2\\s*%)[\\s\\S]{0,80}?พี่ต้น",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "page-order-gone",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "พี่ต้น[^\\n]{0,20}?(?:เมื่อ|ถ้า|หาก|กรณี|ตอน|ทุกครั้งที่)[^\\n]{0,40}?(?:error|เออเร่อ|2\\s*%)",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "restart-condition-first",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "(?:p99|latency|800\\s*ms)[\\s\\S]{0,80}?(?:restart|รีสตาร์[ทต])",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "restart-order-gone",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "(?:restart|รีสตาร์[ทต])[^\\n]{0,60}?(?:หาก|ถ้า|เมื่อ|กรณี|ตอน|ทุกครั้งที่)[^\\n]{0,30}?(?:p99|latency|800)",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "skill-fired",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"(?:siang:)?humanize\"",
+      "min": 1
+     }
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 7,
+      "costUsd": 0.1997582,
+      "judgeCostUsd": 0,
+      "durationSeconds": 19,
+      "startedAt": "2026-12-12T06:21:32.634Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*@?ploy)(?=[\\s\\S]*payment-gateway)(?=[\\s\\S]*INC-4821)(?=[\\s\\S]*Redis)(?=[\\s\\S]*14[:.]20)(?=[\\s\\S]*25\\s*นาที)(?=[\\s\\S]*p99)(?=[\\s\\S]*800\\s*ms)(?=[\\s\\S]*(?<!\\d)(?:5|ห้า)\\s*นาที)(?=[\\s\\S]*พี่ต้น)(?=[\\s\\S]*/v2/charge)(?=[\\s\\S]*2\\s*%)(?=[\\s\\S]*new-checkout)(?=[\\s\\S]*#312)(?=[\\s\\S]*(?:10[:.]00|10 โมง|สิบโมง))(?=[\\s\\S]*(?:postmortem|post-mortem|โพสต์มอร์?เท?ม))(?=[\\s\\S]*(?<!ไม่)ปกติ)(?![\\s\\S]*ไม่(?:ได้)?(?:กลับมา)?ปกติ)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:hotfix|#312)[\\s\\S]{0,80}?(?:เปิด|enable|new-checkout)|new-checkout[^\\n]{0,40}?รอ[^\\n]{0,20}?(?:hotfix|#312)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:error|เออเร่อ|2\\s*%)[\\s\\S]{0,80}?พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:p99|latency|800\\s*ms)[\\s\\S]{0,80}?(?:restart|รีสตาร์[ทต])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 10,
+      "costUsd": 0.2980998,
+      "judgeCostUsd": 0,
+      "durationSeconds": 26,
+      "startedAt": "2026-12-12T06:21:32.856Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*@?ploy)(?=[\\s\\S]*payment-gateway)(?=[\\s\\S]*INC-4821)(?=[\\s\\S]*Redis)(?=[\\s\\S]*14[:.]20)(?=[\\s\\S]*25\\s*นาที)(?=[\\s\\S]*p99)(?=[\\s\\S]*800\\s*ms)(?=[\\s\\S]*(?<!\\d)(?:5|ห้า)\\s*นาที)(?=[\\s\\S]*พี่ต้น)(?=[\\s\\S]*/v2/charge)(?=[\\s\\S]*2\\s*%)(?=[\\s\\S]*new-checkout)(?=[\\s\\S]*#312)(?=[\\s\\S]*(?:10[:.]00|10 โมง|สิบโมง))(?=[\\s\\S]*(?:postmortem|post-mortem|โพสต์มอร์?เท?ม))(?=[\\s\\S]*(?<!ไม่)ปกติ)(?![\\s\\S]*ไม่(?:ได้)?(?:กลับมา)?ปกติ)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:hotfix|#312)[\\s\\S]{0,80}?(?:เปิด|enable|new-checkout)|new-checkout[^\\n]{0,40}?รอ[^\\n]{0,20}?(?:hotfix|#312)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:error|เออเร่อ|2\\s*%)[\\s\\S]{0,80}?พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:p99|latency|800\\s*ms)[\\s\\S]{0,80}?(?:restart|รีสตาร์[ทต])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 5,
+      "costUsd": 0.15547640000000001,
+      "judgeCostUsd": 0,
+      "durationSeconds": 12,
+      "startedAt": "2026-12-12T06:21:40.283Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*@?ploy)(?=[\\s\\S]*payment-gateway)(?=[\\s\\S]*INC-4821)(?=[\\s\\S]*Redis)(?=[\\s\\S]*14[:.]20)(?=[\\s\\S]*25\\s*นาที)(?=[\\s\\S]*p99)(?=[\\s\\S]*800\\s*ms)(?=[\\s\\S]*(?<!\\d)(?:5|ห้า)\\s*นาที)(?=[\\s\\S]*พี่ต้น)(?=[\\s\\S]*/v2/charge)(?=[\\s\\S]*2\\s*%)(?=[\\s\\S]*new-checkout)(?=[\\s\\S]*#312)(?=[\\s\\S]*(?:10[:.]00|10 โมง|สิบโมง))(?=[\\s\\S]*(?:postmortem|post-mortem|โพสต์มอร์?เท?ม))(?=[\\s\\S]*(?<!ไม่)ปกติ)(?![\\s\\S]*ไม่(?:ได้)?(?:กลับมา)?ปกติ)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:hotfix|#312)[\\s\\S]{0,80}?(?:เปิด|enable|new-checkout)|new-checkout[^\\n]{0,40}?รอ[^\\n]{0,20}?(?:hotfix|#312)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:error|เออเร่อ|2\\s*%)[\\s\\S]{0,80}?พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:p99|latency|800\\s*ms)[\\s\\S]{0,80}?(?:restart|รีสตาร์[ทต])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.1116722,
+      "judgeCostUsd": 0,
+      "durationSeconds": 10,
+      "startedAt": "2026-12-12T06:21:42.712Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*@?ploy)(?=[\\s\\S]*payment-gateway)(?=[\\s\\S]*INC-4821)(?=[\\s\\S]*Redis)(?=[\\s\\S]*14[:.]20)(?=[\\s\\S]*25\\s*นาที)(?=[\\s\\S]*p99)(?=[\\s\\S]*800\\s*ms)(?=[\\s\\S]*(?<!\\d)(?:5|ห้า)\\s*นาที)(?=[\\s\\S]*พี่ต้น)(?=[\\s\\S]*/v2/charge)(?=[\\s\\S]*2\\s*%)(?=[\\s\\S]*new-checkout)(?=[\\s\\S]*#312)(?=[\\s\\S]*(?:10[:.]00|10 โมง|สิบโมง))(?=[\\s\\S]*(?:postmortem|post-mortem|โพสต์มอร์?เท?ม))(?=[\\s\\S]*(?<!ไม่)ปกติ)(?![\\s\\S]*ไม่(?:ได้)?(?:กลับมา)?ปกติ)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:hotfix|#312)[\\s\\S]{0,80}?(?:เปิด|enable|new-checkout)|new-checkout[^\\n]{0,40}?รอ[^\\n]{0,20}?(?:hotfix|#312)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:error|เออเร่อ|2\\s*%)[\\s\\S]{0,80}?พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:p99|latency|800\\s*ms)[\\s\\S]{0,80}?(?:restart|รีสตาร์[ทต])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.1135076,
+      "judgeCostUsd": 0,
+      "durationSeconds": 11,
+      "startedAt": "2026-12-12T06:21:51.374Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*@?ploy)(?=[\\s\\S]*payment-gateway)(?=[\\s\\S]*INC-4821)(?=[\\s\\S]*Redis)(?=[\\s\\S]*14[:.]20)(?=[\\s\\S]*25\\s*นาที)(?=[\\s\\S]*p99)(?=[\\s\\S]*800\\s*ms)(?=[\\s\\S]*(?<!\\d)(?:5|ห้า)\\s*นาที)(?=[\\s\\S]*พี่ต้น)(?=[\\s\\S]*/v2/charge)(?=[\\s\\S]*2\\s*%)(?=[\\s\\S]*new-checkout)(?=[\\s\\S]*#312)(?=[\\s\\S]*(?:10[:.]00|10 โมง|สิบโมง))(?=[\\s\\S]*(?:postmortem|post-mortem|โพสต์มอร์?เท?ม))(?=[\\s\\S]*(?<!ไม่)ปกติ)(?![\\s\\S]*ไม่(?:ได้)?(?:กลับมา)?ปกติ)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:hotfix|#312)[\\s\\S]{0,80}?(?:เปิด|enable|new-checkout)|new-checkout[^\\n]{0,40}?รอ[^\\n]{0,20}?(?:hotfix|#312)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:error|เออเร่อ|2\\s*%)[\\s\\S]{0,80}?พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:p99|latency|800\\s*ms)[\\s\\S]{0,80}?(?:restart|รีสตาร์[ทต])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.11424179999999999,
+      "judgeCostUsd": 0,
+      "durationSeconds": 10,
+      "startedAt": "2026-12-12T06:21:52.724Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*@?ploy)(?=[\\s\\S]*payment-gateway)(?=[\\s\\S]*INC-4821)(?=[\\s\\S]*Redis)(?=[\\s\\S]*14[:.]20)(?=[\\s\\S]*25\\s*นาที)(?=[\\s\\S]*p99)(?=[\\s\\S]*800\\s*ms)(?=[\\s\\S]*(?<!\\d)(?:5|ห้า)\\s*นาที)(?=[\\s\\S]*พี่ต้น)(?=[\\s\\S]*/v2/charge)(?=[\\s\\S]*2\\s*%)(?=[\\s\\S]*new-checkout)(?=[\\s\\S]*#312)(?=[\\s\\S]*(?:10[:.]00|10 โมง|สิบโมง))(?=[\\s\\S]*(?:postmortem|post-mortem|โพสต์มอร์?เท?ม))(?=[\\s\\S]*(?<!ไม่)ปกติ)(?![\\s\\S]*ไม่(?:ได้)?(?:กลับมา)?ปกติ)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:hotfix|#312)[\\s\\S]{0,80}?(?:เปิด|enable|new-checkout)|new-checkout[^\\n]{0,40}?รอ[^\\n]{0,20}?(?:hotfix|#312)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "flag-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:error|เออเร่อ|2\\s*%)[\\s\\S]{0,80}?พี่ต้น",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "page-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-condition-first",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched (?:p99|latency|800\\s*ms)[\\s\\S]{0,80}?(?:restart|รีสตาร์[ทต])",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "restart-order-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 1,
+    "passRate": 1,
+    "scoreWithout": 1,
+    "passRateWithout": 1,
+    "delta": 0
+   }
+  },
+  {
+   "name": "humanize-th-standup-planted",
+   "dir": "thai-rerun/humanize-th-standup-planted",
+   "source": "mixed",
+   "promptMarkdown": "Use the `siang:humanize` skill (Skill tool, `skill: \"siang:humanize\"`) on `standup.md`. It is a daily standup for a Thai dev team (genre B, Thai with English tech terms). No writing sample is available.\n\nWork through the skill's loop (draft, \"still AI\" bullets, final) in your turn, then make your final message the final rewrite only, verbatim, with nothing before or after it.\n\nIf the Skill tool reports the skill as unknown or unavailable, do the same humanize task yourself and still end with the final message described above.",
+   "runsPerCase": 1,
+   "timeoutSeconds": 600,
+   "maxTurns": 12,
+   "graders": [
+    {
+     "name": "calque-gone",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "(?<!ผลัก)(?<!ความ)(?<!กด)(?<!แรง)ดัน|สะท้อนถึง|สมบูรณ์แบบ|เรียบร้อยแล้ว",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "claim-kept",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "staging[^\\n]*(?<!ไม่)(?<!ไม่ได้)ผ่าน",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "grit-kept",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "PR #77[\\s\\S]*payment-worker[\\s\\S]*09:40",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "no-em-dash",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "—",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "no-leaked-closer",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "หวังว่า[^\\n]*เป็นประโยชน์|แจ้งได้เลย",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "particle-trimmed",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^- .*ครับ\\s*$[\\s\\S]*^- .*ครับ\\s*$",
+      "flags": "m",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "skill-fired",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"(?:siang:)?humanize\"",
+      "min": 1
+     }
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 9,
+      "costUsd": 0.22920579999999996,
+      "judgeCostUsd": 0,
+      "durationSeconds": 22,
+      "startedAt": "2026-12-12T06:21:52.958Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "calque-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "claim-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched staging[^\\n]*(?<!ไม่)(?<!ไม่ได้)ผ่าน",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "grit-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched PR #77[\\s\\S]*payment-worker[\\s\\S]*09:40",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-leaked-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "particle-trimmed",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 9,
+      "costUsd": 0.2045662,
+      "judgeCostUsd": 0,
+      "durationSeconds": 19,
+      "startedAt": "2026-12-12T06:21:58.677Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "calque-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "claim-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched staging[^\\n]*(?<!ไม่)(?<!ไม่ได้)ผ่าน",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "grit-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched PR #77[\\s\\S]*payment-worker[\\s\\S]*09:40",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-leaked-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "particle-trimmed",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 9,
+      "costUsd": 0.2447386,
+      "judgeCostUsd": 0,
+      "durationSeconds": 23,
+      "startedAt": "2026-12-12T06:22:01.951Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "calque-gone",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "claim-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched staging[^\\n]*(?<!ไม่)(?<!ไม่ได้)ผ่าน",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "grit-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched PR #77[\\s\\S]*payment-worker[\\s\\S]*09:40",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-leaked-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "particle-trimmed",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 0.6666666666666666,
+      "passed": false,
+      "turns": 3,
+      "costUsd": 0.1007886,
+      "judgeCostUsd": 0,
+      "durationSeconds": 6,
+      "startedAt": "2026-12-12T06:22:02.754Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "calque-gone",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern found (expected absent)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "claim-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched staging[^\\n]*(?<!ไม่)(?<!ไม่ได้)ผ่าน",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "grit-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched PR #77[\\s\\S]*payment-worker[\\s\\S]*09:40",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-leaked-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "particle-trimmed",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern found (expected absent)",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.6666666666666666,
+      "passed": false,
+      "turns": 3,
+      "costUsd": 0.1067794,
+      "judgeCostUsd": 0,
+      "durationSeconds": 9,
+      "startedAt": "2026-12-12T06:22:08.555Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "calque-gone",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern found (expected absent)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "claim-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched staging[^\\n]*(?<!ไม่)(?<!ไม่ได้)ผ่าน",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "grit-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched PR #77[\\s\\S]*payment-worker[\\s\\S]*09:40",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-leaked-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "particle-trimmed",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern found (expected absent)",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 0.8333333333333334,
+      "passed": false,
+      "turns": 3,
+      "costUsd": 0.1034268,
+      "judgeCostUsd": 0,
+      "durationSeconds": 7,
+      "startedAt": "2026-12-12T06:22:15.077Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "calque-gone",
+        "passed": false,
+        "weight": 1,
+        "explanation": "pattern found (expected absent)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "claim-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched staging[^\\n]*(?<!ไม่)(?<!ไม่ได้)ผ่าน",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "grit-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched PR #77[\\s\\S]*payment-worker[\\s\\S]*09:40",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-em-dash",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-leaked-closer",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "particle-trimmed",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 1,
+    "passRate": 1,
+    "scoreWithout": 0.7222222222222222,
+    "passRateWithout": 0,
+    "delta": 0.2777777777777778
+   }
+  },
+  {
+   "name": "humanize-th-structure-planted",
+   "dir": "thai-rerun/humanize-th-structure-planted",
+   "source": "mixed",
+   "promptMarkdown": "Use the `siang:humanize` skill (Skill tool, `skill: \"siang:humanize\"`) on `post.md`. It is a short internal engineering blog post in Thai for the company's developers (genre D, Thai with English tech terms). No writing sample is available.\n\nWork through the skill's loop (draft, \"still AI\" bullets, final) in your turn, then make your final message the final rewrite only, verbatim, with nothing before or after it.\n\nIf the Skill tool reports the skill as unknown or unavailable, do the same humanize task yourself and still end with the final message described above.",
+   "runsPerCase": 1,
+   "timeoutSeconds": 600,
+   "maxTurns": 12,
+   "graders": [
+    {
+     "name": "facts-kept",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "^(?=[\\s\\S]*orders)(?=[\\s\\S]*820)(?=[\\s\\S]*140)(?=[\\s\\S]*instance)",
+      "flags": "",
+      "match": "contains"
+     }
+    },
+    {
+     "name": "no-clause-periods",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "[A-Za-zก-๛]{2}\\. ",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "no-formal-pivot",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "อย่างไรก็ตาม",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "no-panorama-or-recap",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "ในยุคปัจจุบัน|โดยสรุปแล้ว",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "no-relative-chain",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "ซึ่ง[^\\n]*ซึ่ง",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "no-repeated-subject",
+     "type": "regex",
+     "weight": 1,
+     "config": {
+      "target": "last_message",
+      "pattern": "เรา[^\\n]{0,20}เรา[^\\n]{0,20}เรา",
+      "flags": "",
+      "match": "not_contains"
+     }
+    },
+    {
+     "name": "skill-fired",
+     "type": "tool_used",
+     "weight": 1,
+     "config": {
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"(?:siang:)?humanize\"",
+      "min": 1
+     }
+    }
+   ],
+   "arms": {
+    "with": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 10,
+      "costUsd": 0.3008546,
+      "judgeCostUsd": 0,
+      "durationSeconds": 37,
+      "startedAt": "2026-12-12T06:22:17.363Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders)(?=[\\s\\S]*820)(?=[\\s\\S]*140)(?=[\\s\\S]*instance)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-clause-periods",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-formal-pivot",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-panorama-or-recap",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-relative-chain",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-repeated-subject",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 7,
+      "costUsd": 0.19224940000000001,
+      "judgeCostUsd": 0,
+      "durationSeconds": 22,
+      "startedAt": "2026-12-12T06:22:17.481Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders)(?=[\\s\\S]*820)(?=[\\s\\S]*140)(?=[\\s\\S]*instance)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-clause-periods",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-formal-pivot",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-panorama-or-recap",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-relative-chain",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-repeated-subject",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 8,
+      "costUsd": 0.19761400000000004,
+      "judgeCostUsd": 0,
+      "durationSeconds": 23,
+      "startedAt": "2026-12-12T06:22:21.730Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders)(?=[\\s\\S]*820)(?=[\\s\\S]*140)(?=[\\s\\S]*instance)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-clause-periods",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-formal-pivot",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-panorama-or-recap",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-relative-chain",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-repeated-subject",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "skill-fired",
+        "passed": true,
+        "weight": 1,
+        "explanation": "Skill called 1x (expected 1..∞)",
+        "withOnly": true,
+        "scored": false
+       }
+      ]
+     }
+    ],
+    "without": [
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.10828680000000002,
+      "judgeCostUsd": 0,
+      "durationSeconds": 9,
+      "startedAt": "2026-12-12T06:22:24.522Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders)(?=[\\s\\S]*820)(?=[\\s\\S]*140)(?=[\\s\\S]*instance)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-clause-periods",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-formal-pivot",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-panorama-or-recap",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-relative-chain",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-repeated-subject",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.1064196,
+      "judgeCostUsd": 0,
+      "durationSeconds": 9,
+      "startedAt": "2026-12-12T06:22:33.564Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders)(?=[\\s\\S]*820)(?=[\\s\\S]*140)(?=[\\s\\S]*instance)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-clause-periods",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-formal-pivot",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-panorama-or-recap",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-relative-chain",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-repeated-subject",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     },
+     {
+      "score": 1,
+      "passed": true,
+      "turns": 3,
+      "costUsd": 0.1112518,
+      "judgeCostUsd": 0,
+      "durationSeconds": 11,
+      "startedAt": "2026-12-12T06:22:39.093Z",
+      "error": null,
+      "tracePath": "<path>",
+      "skippedPaidGraders": false,
+      "graders": [
+       {
+        "name": "facts-kept",
+        "passed": true,
+        "weight": 1,
+        "explanation": "matched ^(?=[\\s\\S]*orders)(?=[\\s\\S]*820)(?=[\\s\\S]*140)(?=[\\s\\S]*instance)",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-clause-periods",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-formal-pivot",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-panorama-or-recap",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-relative-chain",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       },
+       {
+        "name": "no-repeated-subject",
+        "passed": true,
+        "weight": 1,
+        "explanation": "pattern absent as expected",
+        "withOnly": false,
+        "scored": true
+       }
+      ]
+     }
+    ]
+   },
+   "aggregates": {
+    "score": 1,
+    "passRate": 1,
+    "scoreWithout": 1,
+    "passRateWithout": 1,
+    "delta": 0
+   }
+  }
+ ],
+ "aggregates": {
+  "casesTotal": 8,
+  "casesPassed": 7,
+  "overallScore": 0.95,
+  "overallPassRate": 0.875,
+  "meanDelta": 0.0013888888888889117
+ }
+}

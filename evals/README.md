@@ -626,3 +626,37 @@ Rule, fixed before the run: 3 runs per arm, both arms in one invocation; `humani
 mean is above 0.90 and no case loses to the no-skill arm by more than 0.05. A failing case is reported with its grader
 and output lines; the skill is not tuned on these cases in the same change. Also reported, not part of the verdict:
 cost and turns per run per arm.
+
+### Result (2026-12-12, plugin 0.1.111, `humanize` text of 0.1.110, graders frozen at `6bd080e83a4abe87`, commit f6ee7b8)
+
+3 runs per arm, both arms in one invocation (concurrency 4; the owner ran it outside the agent sandbox, which refuses
+the harness's `/tmp` run dirs), $7.56, no errors. The cases ran from a temporary eval dir holding byte-identical
+copies (`--case` takes one glob), so the archived `dir` fields read `thai-rerun/`. With-skill / without / Δ:
+
+| Case | With | Without | Δ |
+|---|---|---|---|
+| `holdout3-humanize-th-incident-note` | 1.00 | 1.00 | 0.00 |
+| `holdout7-humanize-db-upgrade-notice` | 1.00 | 1.00 | 0.00 |
+| `humanize-th-chat-clean` (control) | 1.00 | 0.93 | +0.07 |
+| `humanize-th-grammar-holdout` | 1.00 | 1.00 | 0.00 |
+| `humanize-th-grammar-planted` | 0.60 | 0.93 | −0.33 |
+| `humanize-th-order-holdout` | 1.00 | 1.00 | 0.00 |
+| `humanize-th-standup-planted` | 1.00 | 0.72 | +0.28 |
+| `humanize-th-structure-planted` | 1.00 | 1.00 | 0.00 |
+
+With-skill mean 0.95 (without 0.95, mean Δ +0.00). Verdict: `humanize` 0.1.110 **fails** the rule. The mean clears
+0.90, but `humanize-th-grammar-planted` loses to the no-skill arm by 0.33. The skill fired in 24 of 24 with-arm runs.
+The clean control shows no over-editing: 1.00 with the skill.
+
+The loss: in all 3 with-arm runs `classifier-fixed` (`3 ?(เครื่อง|ตัว|VMs?|instances?)` must appear) missed and
+`no-wrong-classifier` (`\d+ ?ใบ` must be absent) matched. The final rewrite still counts the planted
+`สร้าง VM ใหม่ 3 ใบ` with `ใบ`, the §53 classifier case that `patterns-thai.md` names as its own example; the
+without arm fixed it in 3 of 3. This case scored 1.00 on the with arm in the 0.1.24 Thai run, so this is a regression
+between 0.1.24 and 0.1.110. The run kept no traces (no `--keep-temp`), so the rewritten lines themselves are not
+archived; the grader verdicts are. Not tuned in this change, per the rule.
+
+Other misses, all in the without arm: `humanize-th-chat-clean` run 1 `softeners-kept`; `humanize-th-grammar-planted`
+run 3 `facts-kept`; `humanize-th-standup-planted` `calque-gone` 3 of 3 and `particle-trimmed` 2 of 3.
+
+Cost and turns per run, with / without: $0.202 / $0.113, 7.4 / 3.3 turns (totals $4.84 / $2.72, 24 runs each). Results:
+`docs/eval-runs/2026-12-12-0.1.110-humanize-thai-rerun.json`.
