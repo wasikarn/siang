@@ -29,7 +29,7 @@ claude plugin install siang@siang
 
 | skill | ใช้เมื่อ | ทำอะไร |
 |---|---|---|
-| `siang:thai-pua-repair` | ข้อความจาก PDF ไทยมีอักขระ private-use วรรณยุกต์หรือสระเพี้ยน | แปลงกลับเป็นอักษรไทยมาตรฐาน หรือซ่อมไฟล์ PDF เอง |
+| `siang:thai-pua-repair` | ข้อความจาก PDF ไทยมีอักขระ private-use วรรณยุกต์หรือสระเพี้ยน | แปลงกลับเป็นอักษรไทยมาตรฐาน หรือซ่อม file PDF เอง |
 | `siang:humanize` | แก้ chat, standup, PR, commit, ข้อความใน UI, ADR, README ให้ไม่เหมือน AI เขียน | ไล่ tell ตาม pattern แล้วเขียนใหม่ ทั้งอังกฤษ ไทย และไทยปนอังกฤษ |
 | `siang:personal-voice` | อยากให้งานเขียนฟังเหมือนคุณ | สร้าง profile เสียงจากตัวอย่างงานของคุณ แล้วร่างตาม profile |
 | `siang:technical-writing` | ร่างหรือปรับ README, how-to, tutorial, reference, runbook, ADR, release note | เขียนให้ผู้อ่านทำงานจนเสร็จได้ ข้อมูลมาจาก code และผลคำสั่งจริง |
@@ -63,10 +63,10 @@ claude plugin install siang@siang
 # ข้อความ: เช็กอย่างเดียว (exit 1 ถ้าเจอ glyph ที่แปลงได้, exit 2 ถ้ามีตัวที่แปลงไม่ได้เหลือ)
 python3 skills/thai-pua-repair/scripts/pua_fix.py --check extracted.txt
 
-# ข้อความ: แปลงแล้วพิมพ์ออก stdout (อ่านจาก stdin ได้ถ้าไม่ระบุไฟล์)
+# ข้อความ: แปลงแล้วพิมพ์ออก stdout (อ่านจาก stdin ได้ถ้าไม่ระบุ file)
 python3 skills/thai-pua-repair/scripts/pua_fix.py extracted.txt > fixed.txt
 
-# ไฟล์ PDF: แก้ ToUnicode map ให้ copy และค้นหาได้ถูก (ต้อง pip install pikepdf)
+# file PDF: แก้ ToUnicode map ให้ copy และค้นหาได้ถูก (ต้อง pip install pikepdf)
 python3 skills/thai-pua-repair/scripts/pua_pdf.py in.pdf out.pdf
 ```
 
@@ -88,7 +88,7 @@ python3 docs/document-review/doc_check.py runbook.md --sections "Purpose,Procedu
 `skills/humanize/` เก็บลำดับขั้นใน `SKILL.md`, cue sheet, pattern สากล (§1-§30, §59-§68), pattern ไทย
 (§31-§42, §53-§58), โครงสร้างประโยคไทย (§43-§52, §69-§72) และตัวอย่าง ส่วน `scripts/scan.py` ไล่หา tell ที่ pattern
 จับได้ (em dash, คำสาย AI, ประโยคปิดแบบ chat, การสะกดและรูปแบบวันที่ไทย, คำซ้ำติดกัน, heading เยอะในข้อความสั้น,
-จำนวนที่เขียนเป็นคำไทย) พร้อมเลขบรรทัดและเลข §:
+จำนวนที่เขียนเป็นคำไทย, เงื่อนไขที่ค้างท้ายประโยค, กรอบ `มันเป็น…ที่จะ`) พร้อมเลขบรรทัดและเลข §:
 
 ```bash
 python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้า stdin
@@ -100,23 +100,23 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 
 | path | เนื้อหา |
 |---|---|
-| `skills/humanize/` | `SKILL.md` (ลำดับขั้น), `playbooks/` (แชตหรือ reply, ทั้ง file, ตรวจ rewrite), โน้ต register กับ grit, cue sheet, pattern สากลและไทย, ตัวอย่าง, แหล่งอ้างอิง, `scripts/scan.py` |
+| `skills/humanize/` | `SKILL.md` (ลำดับขั้น), `playbooks/` (แชตหรือ reply, ทั้ง file, ตรวจ rewrite, โครงสร้างประโยคไทย), โน้ต register กับ grit, cue sheet, pattern สากลและไทย, ตัวอย่าง, แหล่งอ้างอิง, `scripts/scan.py` |
 | `skills/thai-pua-repair/` | `SKILL.md`, `scripts/pua_fix.py`, `scripts/pua_pdf.py` |
 | `skills/personal-voice/` | `SKILL.md`, `scripts/voice_stats.py` |
-| `skills/technical-writing/` | `SKILL.md` ไฟล์เดียว |
+| `skills/technical-writing/` | `SKILL.md` file เดียว |
 | `skills/thai-summary/` | `SKILL.md` (template สรุป 5 หัวข้อ), `scripts/summary_check.py` |
-| `skills/executive-summary/` | `SKILL.md` ไฟล์เดียว |
-| `skills/friendly-tone/` | `SKILL.md` ไฟล์เดียว |
-| `skills/shorten-text/` | `SKILL.md` ไฟล์เดียว |
-| `skills/suggest-replies/` | `SKILL.md` ไฟล์เดียว |
-| `skills/explain-simply/` | `SKILL.md` ไฟล์เดียว |
-| `skills/create-outline/` | `SKILL.md` ไฟล์เดียว |
-| `skills/action-items/` | `SKILL.md` ไฟล์เดียว |
-| `skills/break-it-down/` | `SKILL.md` ไฟล์เดียว |
-| `skills/summarize-as-text/` | `SKILL.md` ไฟล์เดียว |
-| `skills/whats-in-this/` | `SKILL.md` ไฟล์เดียว |
-| `skills/deep-questions/` | `SKILL.md` ไฟล์เดียว |
-| `skills/creative-writing/` | `SKILL.md` ไฟล์เดียว |
+| `skills/executive-summary/` | `SKILL.md` file เดียว |
+| `skills/friendly-tone/` | `SKILL.md` file เดียว |
+| `skills/shorten-text/` | `SKILL.md` file เดียว |
+| `skills/suggest-replies/` | `SKILL.md` file เดียว |
+| `skills/explain-simply/` | `SKILL.md` file เดียว |
+| `skills/create-outline/` | `SKILL.md` file เดียว |
+| `skills/action-items/` | `SKILL.md` file เดียว |
+| `skills/break-it-down/` | `SKILL.md` file เดียว |
+| `skills/summarize-as-text/` | `SKILL.md` file เดียว |
+| `skills/whats-in-this/` | `SKILL.md` file เดียว |
+| `skills/deep-questions/` | `SKILL.md` file เดียว |
+| `skills/creative-writing/` | `SKILL.md` file เดียว |
 | `evals/` | 78 เคสรูปแบบ `claude plugin eval` อธิบายใน [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | ขั้นตอนตรวจเอกสาร (เดิมเป็น skill) และ `doc_check.py` |
 | `docs/persuasion/` | ขั้นตอนเขียนโน้มน้าวใจอย่างซื่อสัตย์ (plain doc ไม่ใช่ skill) |
@@ -181,6 +181,8 @@ siang เริ่มจาก skill `tech-humanize` ใน [wasikarn/method-har
 
 - [blader/humanizer](https://github.com/blader/humanizer) (MIT, Copyright (c) 2025 Siqi Chen): ชื่อ ลำดับ และโครงของ
   pattern สากล §1-§30 (จาก v2.7.0) กับ §59-§61 และการ scan ซ้ำในขั้นที่ 6 (จาก v3.1.0) และ §62-§64 (จาก main หลัง v4.0.0)
+- [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Copyright (c) 2026 Lauren Tan): กฎจาก skill `unslop`
+  ที่กลายเป็น §65-§68 และส่วนเสริมใน §7, §14, §16 กับ `grit.md`
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) ดูแลโดย
   WikiProject AI Cleanup: รายการ tell ต้นทางที่ทั้ง humanizer และ siang ใช้ตั้งต้น (license CC BY-SA 4.0 และ commit
   ก่อน `27feec4` ยังมีข้อความที่ยกมาจากหน้านี้ ดูใน notices)
@@ -193,8 +195,8 @@ siang เริ่มจาก skill `tech-humanize` ใน [wasikarn/method-har
 ถ้อยคำของกฎและตัวอย่างเป็นของ siang เองตั้งแต่ 2026-11-09 ก่อนหน้านั้นคัดลอกข้อความจาก humanizer มาหลายส่วน
 วันที่ 2026-11-09 ตรวจด้วย script ชั่วคราวเทียบกับทั้ง 4 แหล่งนี้แล้ว ไม่เจอช่วงที่ซ้ำกันตั้งแต่ 6 คำขึ้นไป ยกเว้นชื่อ pattern
 ชื่อหัวข้อ วลี tell และรายการคำที่กฎยกมา และชื่อแหล่ง ส่วน script ตัวนั้นไม่ได้อยู่ใน repo
-ไฟล์ไหนดัดแปลงอะไรมา และ license ฉบับเต็ม ดูได้ที่ [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+file ไหนดัดแปลงอะไรมา และ license ฉบับเต็ม ดูได้ที่ [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
-ขอบคุณผู้เขียนทั้ง 3 คนที่เผยแพร่งานภายใต้ MIT
+ขอบคุณผู้เขียนทั้ง 4 คนที่เผยแพร่งานภายใต้ MIT
 
 license ของ repo นี้คือ MIT ดู [LICENSE](LICENSE)

@@ -90,7 +90,7 @@ python3 docs/document-review/doc_check.py runbook.md --sections "Purpose,Procedu
 `skills/humanize/` holds the step order in `SKILL.md`, a cue sheet, universal patterns (§1-§30, §59-§68), Thai
 patterns (§31-§42, §53-§58), Thai sentence structure (§43-§52, §69-§72) and examples. `scripts/scan.py` finds the tells
 a pattern can catch (em dashes, AI-flavored words, chat-style closers, Thai spelling and date formats, a word typed
-twice, many headings in a short text, quantities in Thai number words), with line numbers and § numbers:
+twice, many headings in a short text, quantities in Thai number words, a trailing condition, the `มันเป็น…ที่จะ` frame), with line numbers and § numbers:
 
 ```bash
 python3 skills/humanize/scripts/scan.py draft.md   # or pipe into stdin
@@ -102,7 +102,7 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 
 | path | contents |
 |---|---|
-| `skills/humanize/` | `SKILL.md` (steps), `playbooks/` (chat or reply, whole file, rewrite check), register and grit notes, cue sheet, universal and Thai patterns, examples, references, `scripts/scan.py` |
+| `skills/humanize/` | `SKILL.md` (steps), `playbooks/` (chat or reply, whole file, rewrite check, Thai structure), register and grit notes, cue sheet, universal and Thai patterns, examples, references, `scripts/scan.py` |
 | `skills/thai-pua-repair/` | `SKILL.md`, `scripts/pua_fix.py`, `scripts/pua_pdf.py` |
 | `skills/personal-voice/` | `SKILL.md`, `scripts/voice_stats.py` |
 | `skills/technical-writing/` | `SKILL.md` |
@@ -182,6 +182,8 @@ The knowledge comes from these sources:
 
 - [blader/humanizer](https://github.com/blader/humanizer) (MIT, Copyright (c) 2025 Siqi Chen): the names, order
   and structure of universal patterns §1-§30 (from v2.7.0), §59-§61 and the re-scan in step 6 (from v3.1.0), §62-§64 (from main after v4.0.0).
+- [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT, Copyright (c) 2026 Lauren Tan): the `unslop`
+  rules that became §65-§68 and the additions to §7, §14, §16 and `grit.md`.
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by
   WikiProject AI Cleanup: the original list of tells that both humanizer and siang started from (CC BY-SA 4.0;
   commits before `27feec4` still contain text quoted from this page, see the notices).
@@ -197,6 +199,6 @@ shared run of six or more words, except pattern names, headings, tell phrases, w
 source names. That script is not in the repo. Which file adapts what, and the full license texts, are in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Thanks to the three authors who published their work under MIT.
+Thanks to the four authors who published their work under MIT.
 
 This repo is MIT licensed, see [LICENSE](LICENSE).
