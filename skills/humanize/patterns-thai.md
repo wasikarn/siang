@@ -81,15 +81,15 @@ Customer/non-dev reads it? ─ yes ─> is there a clear Thai word? ─ yes ─>
 | client (software) | client | ไม่ใช่ "ลูกค้า"; ใช้ชื่อแอปหรือ "แอป" |
 | ticket / issue (Jira, GitHub) | ticket (เก็บอังกฤษ) | "รายการแจ้งงาน" หรือคง ticket: ห้ามใช้ "ตั๋ว" (แปลว่าตั๋วเดินทาง/ตั๋วหนัง คนละความหมายกับ issue-tracker record เลย — drift-in-meaning (a), ไม่ใช่แค่ทับศัพท์ผิด) |
 
-> Product-specific terms (ANPR, dwell, front-facing, PDPA, traffic-campaign) → keep them in a separate project glossary, not in this global skill.
+> Product-specific terms (a product's feature names and internal codenames) → keep them in a separate project glossary, not in this global skill.
 
 When replacing a calque, pick a verb matching the real action — not a vague placeholder — as the before/after pairs below do.
 
 **Before (terminology drift + calque):**
-> ตัวกรองหันหน้าผมถือไว้ก่อน รอดันแก้เรื่องมอไซค์
+> ตัวกรองสแปมผมถือไว้ก่อน รอดันแก้เรื่องอีเมลซ้ำ
 
 **After (default `เก็บอังกฤษ`, Thai as glue):**
-> front-facing filter ยังไม่ปล่อยขึ้น prod รอแก้ moto-drop ก่อน
+> spam filter ยังไม่ปล่อยขึ้น prod รอแก้ duplicate-email ก่อน
 
 **Before (non-standard transliteration):**
 > เซสชั่นหมดอายุ
@@ -103,7 +103,7 @@ When replacing a calque, pick a verb matching the real action — not a vague pl
 **After (`เก็บอังกฤษ`, keep English):**
 > แผนผังความสัมพันธ์ Ticket (Dependency Map)
 
-Same (a) drift-in-meaning failure as the `front-facing`/`API` cases above, in the issue-tracking vocabulary domain instead of deploy. The glossary row covers `ตั๋ว`; the meaning-overlap test above catches the next term the glossary doesn't list.
+Same (a) drift-in-meaning failure as the `spam filter`/`API` cases above, in the issue-tracking vocabulary domain instead of deploy. The glossary row covers `ตั๋ว`; the meaning-overlap test above catches the next term the glossary doesn't list.
 
 
 **One form per term, gloss once** (Adapted from chakrit/kien-thai (MIT)):
@@ -201,8 +201,8 @@ When citing for real (T3), use a format the reader can verify onward:
 | Paper | `Author et al. (Year) [link/doi]` | `"<Author> et al. (<Year>) arxiv:<id>"` |
 | Blog | `Title, Author, Date` | `"Postgres hypertables, Timescale, 2024-11"` |
 | RFC/Standard | `RFC NNNN / ISO NNNN` | `"RFC 7231 (HTTP semantics)"` |
-| Internal doc | `path:section` | `"docs/anpr/sse-stream.md#auth"` |
-| Log/metric | `dashboard URL + timestamp` | `"grafana/tat-anpr?from=2026-06-04T15:11Z"` |
+| Internal doc | `path:section` | `"docs/payments/webhook.md#auth"` |
+| Log/metric | `dashboard URL + timestamp` | `"grafana/checkout-latency?from=2026-06-04T15:11Z"` |
 
 ❌ `"จาก research 2024 พบว่า..."` — ไม่มี source ที่ verify ได้
 ✅ `"<Author> et al. (<Year>), arxiv:<id>: Codex 55% บน HumanEval"` (เฉพาะเมื่อเปิดอ่าน paper จริงแล้ว)
@@ -236,11 +236,11 @@ In an internal Thai doc use this pattern:
 | Jira | `TP-XXX` (verify ใน Jira ก่อน) | `"ดู TP-549"` |
 | PR | `repo#PR_NUMBER` (verify ใน GitHub) | `"acme-api#64"` |
 | Commit | short SHA + message | `"a1b2c3d: fix rate-limiter"` |
-| Doc path | `path:line` | `"docs/anpr/measurement.md#L42"` |
-| Slack/Chat | channel + date (link) | `"#anpr-dev 2026-06-02"` |
+| Doc path | `path:line` | `"docs/payments/retry.md#L42"` |
+| Slack/Chat | channel + date (link) | `"#payments-dev 2026-06-02"` |
 
 ❌ `"ตามที่คุยกันในทีม"` — ไม่มี link, verify ไม่ได้
-✅ `"Slack #anpr-dev 2026-06-02 (<link>): คุยกับ P'X เรื่อง rate-limiter threshold"`
+✅ `"Slack #payments-dev 2026-06-02 (<link>): คุยกับ P'X เรื่อง rate-limiter threshold"`
 
 ### 32.6 Epistemic Frame — Self-Aware Uncertainty (v2.2)
 

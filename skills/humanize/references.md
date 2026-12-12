@@ -96,7 +96,7 @@ Each `unslop` rule by its stable id, with the humanize rule that covers it. "Add
 
 ## Default Thai+Tech Glossary
 
-Canonical table lives in `patterns-thai.md` §31 — load it for the current, complete glossary. Sample rows only below, to show the shape; do not treat this file as authoritative for glossary lookups. Project-specific terms (ANPR, dwell, front-facing, PDPA, traffic-campaign) go in a project glossary, not here.
+Canonical table lives in `patterns-thai.md` §31 — load it for the current, complete glossary. Sample rows only below, to show the shape; do not treat this file as authoritative for glossary lookups. Project-specific terms (a product's feature names and internal codenames) go in a project glossary, not here.
 
 | Term | Internal | User-facing |
 |----|----------|-------------|
