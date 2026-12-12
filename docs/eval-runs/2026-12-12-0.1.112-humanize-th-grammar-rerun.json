@@ -106,7 +106,6 @@
             "durationSeconds": 18,
             "startedAt": "2026-12-12T06:32:37.148Z",
             "error": null,
-            "tracePath": "/private/tmp/e-WOFeVD/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -168,7 +167,6 @@
             "durationSeconds": 23,
             "startedAt": "2026-12-12T06:32:55.358Z",
             "error": null,
-            "tracePath": "/private/tmp/e-JEZhAK/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -230,7 +228,6 @@
             "durationSeconds": 22,
             "startedAt": "2026-12-12T06:33:18.540Z",
             "error": null,
-            "tracePath": "/private/tmp/e-lJCYFP/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -294,7 +291,6 @@
             "durationSeconds": 12,
             "startedAt": "2026-12-12T06:33:40.162Z",
             "error": null,
-            "tracePath": "/private/tmp/e-hmwsqp/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -348,7 +344,6 @@
             "durationSeconds": 11,
             "startedAt": "2026-12-12T06:33:51.978Z",
             "error": null,
-            "tracePath": "/private/tmp/e-YW6VQT/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
@@ -402,7 +397,6 @@
             "durationSeconds": 9,
             "startedAt": "2026-12-12T06:34:02.795Z",
             "error": null,
-            "tracePath": "/private/tmp/e-KlSPMl/out/trace.jsonl",
             "skippedPaidGraders": false,
             "graders": [
               {
