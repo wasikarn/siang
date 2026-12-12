@@ -6,7 +6,7 @@
   nothing while the version is unchanged.
   `git-hooks/pre-commit` refuses a `skills/` commit without a bump; enable it once per clone with
   `git config core.hooksPath git-hooks` (relative path). Its test: `bash tests/test-version-hook.sh`.
-  No CI runs since the workflows were removed in #11: run the ten `tests/*.sh` scripts yourself before opening a PR; a clone
+  No CI runs since the workflows were removed in #11: run the ten `tests/*.sh` scripts yourself before you push; a clone
   without the hook is caught by nothing. Amending a skills/ fix into a commit that already bumped still
   needs a fresh bump, since the hook compares with HEAD.
 - Skill files may contain Thai: Thai writing is the subject matter.
