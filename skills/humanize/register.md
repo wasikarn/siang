@@ -17,6 +17,6 @@ A person replying to a customer in chat (support, incident thread) is C in conte
 
 **Terminology:** keep English by default in internal dev writing (commit, merge, PR, staging, develop, production); user-facing text translates or transliterates per the Royal Society's transliteration rules; Thai is never romanized internally. Decision tree: §31 in `patterns-thai.md`.
 
-**Typography:** Thai has no inter-word spaces (a space is a phrase or sentence break); one space around English when it helps, glued to identifiers and numbers is fine (`PR #82`, `v1.11.37`); Arabic numerals (`2026`, `77%`), never Thai numerals in dev/tech text; user-facing dates use the BE year and `01.00 น.` (§56); strip zero-width spaces and keep one `ๆ` spacing form per piece (§58).
+**Typography:** Thai has no inter-word spaces (a space is a phrase or sentence break); always one space between an English word and Thai on both sides (`แก้ file นี้`, not `แก้fileนี้`), except glued to a number or an identifier (`PR #82`, `v1.11.37`); Arabic numerals (`2026`, `77%`), never Thai numerals in dev/tech text; user-facing dates use the BE year and `01.00 น.` (§56); strip zero-width spaces and keep one `ๆ` spacing form per piece (§58).
 
 **Calques to replace:** `ถือไว้` → `ยังไม่ปล่อยขึ้น prod / พักไว้`; `ดัน` → `merge / นำขึ้น prod`; `ระบบล้ม` → `ระบบล่ม / down` (§31 has worked before/after). An unverified completion claim (`ทดสอบบน staging ผ่าน`) is a fabrication-boundary case, not a calque: §32.
