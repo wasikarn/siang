@@ -4,8 +4,6 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 scan="$root/skills/humanize/scripts/scan.py"
-work=$(mktemp -d)
-trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT
 fail=0
 expect() {  # expect <label> <want> <<< text; a count ("0 candidate(s)") must start the summary line
   local out ok=0; out=$(python3 "$scan" - )
@@ -265,7 +263,7 @@ corpus=("$root"/skills/humanize/examples.md "$root"/skills/humanize/playbooks/*.
 out=$(python3 - "$scan" "${corpus[@]}" <<'PY'
 import re, subprocess, sys
 scan, files = sys.argv[1], sys.argv[2:]
-labels = ("repeated word", "many headings", "Thai number words")
+labels = ("repeated word", "many headings", "Thai number words", "dummy-subject", "metaphor noun", "condition after the main clause")
 for f in files:
     text = open(f, encoding="utf-8").read()
     blocks, cur = [text], []
