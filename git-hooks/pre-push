@@ -22,8 +22,10 @@ while read -r _ local_sha _ remote_sha; do
   # a remote tip we never fetched (forced update) cannot bound the range: check everything not on this remote
   if [ "$remote_sha" != "$zero" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then # fallback: probe only, a miss picks the wider range
     range="$remote_sha..$local_sha"
-  else
+  elif git remote | grep -qxF -- "$1"; then
     range="$local_sha --not --remotes=$1"
+  else # a push to a URL: $1 names no remote, so bound the range by every remote-tracking ref
+    range="$local_sha --not --remotes"
   fi
   # shellcheck disable=SC2086
   log=$(git log --format='%h %ae %ce' $range) || { echo "pre-push: cannot list commits for $range" >&2; exit 1; }
