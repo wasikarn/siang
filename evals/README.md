@@ -627,7 +627,7 @@ mean is above 0.90 and no case loses to the no-skill arm by more than 0.05. A fa
 and output lines; the skill is not tuned on these cases in the same change. Also reported, not part of the verdict:
 cost and turns per run per arm.
 
-### Result (2026-12-12, plugin 0.1.111, `humanize` text of 0.1.110, graders frozen at `6bd080e83a4abe87`, commit f6ee7b8)
+### Result (2026-12-12, plugin 0.1.111, `humanize` text of 0.1.110, graders frozen at `6bd080e83a4abe87`; rule in f6ee7b8, result in 3c4d82e)
 
 3 runs per arm, both arms in one invocation (concurrency 4; the owner ran it outside the agent sandbox, which refuses
 the harness's `/tmp` run dirs), $7.56, no errors. The cases ran from a temporary eval dir holding byte-identical

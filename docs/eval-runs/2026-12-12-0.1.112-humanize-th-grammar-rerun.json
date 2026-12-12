@@ -6,7 +6,7 @@
   "costUsd": 1.0675572,
   "partial": false,
   "suite": {
-    "root": "/Users/kobig/Codes/Personals/siang",
+    "root": "<path>",
     "ablation": "with-without",
     "caseFilter": "humanize-th-grammar-planted",
     "threshold": 1,
@@ -15,7 +15,7 @@
       {
         "name": "siang",
         "version": "0.1.112",
-        "path": "/Users/kobig/Codes/Personals/siang"
+        "path": "<path>"
       }
     ]
   },
