@@ -146,3 +146,14 @@ that text is covered by their MIT notices above.
   number), the single spaced hyphen in §14, the bold lead-in exemption in §16, `utilize` in §7 and the
   another-project test in `grit.md`; the rule-by-rule mapping is in `skills/humanize/references.md`. `skills/technical-writing/SKILL.md` step 3 only points to the installed
   plugin's file; no pstack text is copied into siang.
+
+## Thai translation and second-language research (§37, §47, §50, §69-§72)
+
+- Sources: Kenny & Satthachai (2018, *Meta*); a Royal Society of Thailand seminar summary on Thai in translation
+  (2004); Prasithrathsint (1997); Pongpairoj & Mallikamas (2004, วารสารอักษรศาสตร์); Kawtrakul (2002, ACL
+  Anthology W02-1207); Leenakitti & Pongpairoj (2019, *PASAA*); Wongthanet, Todd & Pojanapunya (*Languages in
+  Contrast*); SEACrowd (arXiv 2406.10118). Read 2026-12-12; no license stated for any of them.
+- Used for: the findings behind §69-§72 in `skills/humanize/patterns-thai-structure.md`, the additions to §37, §47 and
+  §50, and `skills/humanize/playbooks/thai-structure.md`. Full citations and what each supports are in
+  `skills/humanize/references.md`. Only numbers and short Thai fragments are quoted; the rules and examples are
+  siang's own.

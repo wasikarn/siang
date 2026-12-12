@@ -1,6 +1,6 @@
 # Pattern cue-sheet (§1–§30 and §59–§68)
 
-Scan for these 40 universal tells (all languages). Thai-only tells: §31–§42 and §53–§58 in `patterns-thai.md`, §43–§52 (sentence structure) in `patterns-thai-structure.md`. Worked before/after per pattern and the false-positive list: `patterns-universal.md`.
+Scan for these 40 universal tells (all languages). Thai-only tells: §31–§42 and §53–§58 in `patterns-thai.md`, §43–§52 and §69–§72 (sentence structure) in `patterns-thai-structure.md`. Worked before/after per pattern and the false-positive list: `patterns-universal.md`.
 
 | # | Pattern | Cue (EN / TH) | Fix |
 |---|---------|---------------|-----|

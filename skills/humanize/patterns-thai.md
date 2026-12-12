@@ -20,9 +20,9 @@
 - 56. Dates, times and numbers
 - 57. Apology and promises (human customer replies)
 - 58. Hidden characters and marks
-- 43-52: sentence and paragraph structure, in `patterns-thai-structure.md`
+- 43-52 and 69-72: sentence and paragraph structure, in `patterns-thai-structure.md`
 
-> This file extends the catalog in `patterns-universal.md` with Thai-only patterns (§31-§42, §53-§58; §43-§52 live in `patterns-thai-structure.md`) that only Thai text needs: terminology & calque, anti-fabrication, connectives, register matrix, code-switching tells, AI-leaked closers. Read `register.md` §0 (register and language gate) first, then come back here.
+> This file extends the catalog in `patterns-universal.md` with Thai-only patterns (§31-§42, §53-§58; §43-§52 and §69-§72 live in `patterns-thai-structure.md`) that only Thai text needs: terminology & calque, anti-fabrication, connectives, register matrix, code-switching tells, AI-leaked closers. Read `register.md` §0 (register and language gate) first, then come back here.
 >
 > ❌/✅ below is the notation for bad/good examples (like code // BAD / // GOOD), not the decorative emoji that §18 in `cue-sheet.md` says to cut from real writing.
 
@@ -407,10 +407,14 @@ Tell them apart:
 - `มีความ + adj` → bare adjective: `มีความซับซ้อน` → `ซับซ้อน`. Exception: `เป็นความ + verb` (`เป็นความตั้งใจ`) is required grammar; keep it.
 - `ที่มี(ความ) + quality` → noun compound: `cluster ที่มีขนาดใหญ่` → `cluster ขนาดใหญ่`
 - `การที่ X ทำให้ Y` → make X the topic, give it a real verb (§43)
+- `การ + verb X ทำให้ Y` → say the action, then the result: ❌ `การเพิ่ม index ทำให้ query มีความเร็วสูงขึ้น` ✅ `เพิ่ม index แล้ว query เร็วขึ้น`
+- `X ทำให้ผม/ทีม + feeling` → make the person who feels it the subject: ❌ `ผล load test ทำให้ทีมกังวลเรื่อง p99` ✅ `ทีมกังวลเรื่อง p99 จากผล load test`
 - `ของ` chains → juxtapose: `การตั้งค่าของ cluster ของทีม` → `config cluster ของทีม`
 
 ❌ `ทีมได้ทำการวิเคราะห์แล้วพบว่า query ตัวนี้มีความช้าและมีความสิ้นเปลือง`
 ✅ `ดูแล้ว query ตัวนี้ทั้งช้าทั้งเปลือง`
+
+**Genre limit:** nominalization is normal in formal Thai, and calling every case an English calque over-generalizes (Prasithrathsint 1997). Cut it in A, B and C and in plain D prose; in a formal letter, or an ADR written in formal register throughout, keep `การ` + verb where the rest of the text matches it.
 
 ### 38. Code-Switching Tells (Mixed Thai/English)
 
@@ -534,7 +538,7 @@ Tell them apart:
 ❌ `ขั้นตอนนี้ช่วยให้นักพัฒนาตั้งค่า env ได้เร็วขึ้น`
 ✅ `ขั้นตอนนี้ช่วยให้คุณตั้งค่า env ได้เร็วขึ้น`
 
-**Structure:** for any Thai text over one sentence, run `patterns-thai-structure.md` before this lexical pass (all of §43-§52 for D prose and long B, §44 sentence order for A, C and short B); many §33 and §37 tells disappear once the sentence shape is Thai.
+**Structure:** for any Thai text over one sentence, run `patterns-thai-structure.md` before this lexical pass (all of §43-§52 and §69-§72 for D prose and long B; for A, C and short B, §44 sentence order and §69-§71, §71 not in C); many §33 and §37 tells disappear once the sentence shape is Thai.
 
 ### 40. AI-Leaked Thai Closers (v2.2 — Comprehensive)
 
@@ -604,7 +608,7 @@ See §32.8. §41 stays as a numbered pointer so catalog numbers never shift.
 | §38 | Code-switching tells | mixed register |
 | §39 | Register-specific tells | 4 register deep-dive |
 | §40 | AI-leaked closers | closers + particle |
-| §43-§52 | Sentence and paragraph structure | D prose, long B; §44 order in every genre (`patterns-thai-structure.md`) |
+| §43-§52, §69-§72 | Sentence and paragraph structure | D prose, long B; §44 order, §69 and §70 in every genre, §71 in A and B (`patterns-thai-structure.md`) |
 | §53 | Surface grammar slips | every genre |
 | §54 | Headings | D |
 | §55 | Pronouns and self-reference | every genre |

@@ -76,6 +76,14 @@ expect "§40 particle slip"             "§40"  <<< "ส่งสลิปได
 expect "§44 trailing เมื่อ"            "§44"  <<< "request ของ API จะช้าลงเกือบเท่าตัวเมื่อมีคนอัปโหลดรูปพร้อมกัน"
 expect "§44 พอ-first sentence ok"     "0 candidate(s)" <<< "พอมีคนอัปโหลดรูปพร้อมกันเยอะ request ก็ช้าลง"
 expect "§44 leading เมื่อ ok"          "0 candidate(s)" <<< "เมื่อมีคนอัปโหลดรูปพร้อมกัน request จะช้าลงเกือบเท่าตัว"
+expect "§70 dummy subject"             "§70 dummy-subject frame" <<< "มันเป็นเรื่องสำคัญที่จะต้อง backup ก่อน migrate"
+expect "§70 ไปไม่ได้ที่จะ"               "§70 dummy-subject frame" <<< "มันเป็นไปไม่ได้ที่จะ deploy ช่วง code freeze"
+expect "§70 controls" "0 candidate(s)" <<'MD'
+ต้อง backup ก่อน migrate
+backup เป็นขั้นแรกที่จะทำก่อน migrate
+มันเป็น bug เก่า
+มันเป็น service ที่จะปิดเดือนหน้า
+MD
 # Correct Thai words that contain a rule's letters must not fire (audit 2026-11-10).
 expect "วันทำการ/เวลาทำการ/ที่ทำการ ok" "0 candidate(s)" <<'MD'
 ระบบจะคืนเงินภายใน 3 วันทำการค่ะ

@@ -27,6 +27,7 @@ Match the request to one job before step 1. A job with a playbook: open it, copy
 
 - **Chat message or thread reply:** `playbooks/chat-reply.md`.
 - **A file to edit:** `playbooks/whole-file.md`.
+- **Thai longer than one paragraph, translated from English or written by a model** (doc, ADR, README, long PR description, formal letter): `playbooks/thai-structure.md`. For a file, run it as step 5 of `playbooks/whole-file.md`.
 - **A rewrite reported wrong, or one to check against its source:** `playbooks/rewrite-check.md`.
 
 ## Steps
@@ -50,7 +51,7 @@ Match the request to one job before step 1. A job with a playbook: open it, copy
 - `grit.md`: Grit Gate, fabrication boundary, Voice. **Load at step 2.**
 - `cue-sheet.md`: the 40 universal tells (§1–§30, §59–§68), one row each with cue and fix. **Load at step 3 and step 5.**
 - `patterns-thai.md`: §31–§42 and §53–§58, Thai terminology, anti-fabrication tiers, register, grammar, dates, apologies, hidden characters. **Load when the text has Thai; for English, read §32 only.**
-- `patterns-thai-structure.md`: §43–§52 Thai sentence order and discourse frames. **Load for Thai longer than one sentence;** in A, C and short B apply only the order rules (§44).
+- `patterns-thai-structure.md`: §43–§52 and §69–§72 Thai sentence order, discourse frames and translation structure. **Load for Thai longer than one sentence;** in A, C and short B apply only the order rule (§44) and §69–§71 (§71 not in C).
 - `patterns-universal.md`: full §1–§30 and §59–§68 with before/after, and Detection Guidance (signs a person wrote it). **Load when a tell resists a fix, or before calling prose AI:** one tell proves nothing, a cluster does.
 - `examples.md`: worked examples A–G and the Grit Gate pair. **Load when stuck.**
 - `references.md`: sources, Thai-tech glossary, transliteration. **Load to verify a transliteration or citation.**

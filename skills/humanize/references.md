@@ -1,12 +1,12 @@
 # References (extends SKILL.md)
 
-> Sources + glossary for the Thai-specific patterns (§31-§42 and §53-§58 in `patterns-thai.md`, §43-§52 in `patterns-thai-structure.md`) and the universal patterns (§1-§30, §59-§68). No need to load this file to apply a pattern; load it when you must verify a transliteration or cite a source.
+> Sources + glossary for the Thai-specific patterns (§31-§42 and §53-§58 in `patterns-thai.md`, §43-§52 and §69-§72 in `patterns-thai-structure.md`) and the universal patterns (§1-§30, §59-§68). No need to load this file to apply a pattern; load it when you must verify a transliteration or cite a source.
 
 ---
 
 ## Reference
 
-This kit extends [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup, by way of [blader/humanizer](https://github.com/blader/humanizer), with 28 Thai-specific top-level patterns (§31-§42 and §53-§58 in `patterns-thai.md`: terminology & calque, anti-fabrication, connectives, register matrix, code-switching tells, AI-leaked closers, grammar slips, headings, pronouns, dates, apologies, hidden characters; §43-§52 in `patterns-thai-structure.md`: sentence and paragraph structure) and a Thai-register foundation (§0).
+This kit extends [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup, by way of [blader/humanizer](https://github.com/blader/humanizer), with 32 Thai-specific top-level patterns (§31-§42 and §53-§58 in `patterns-thai.md`: terminology & calque, anti-fabrication, connectives, register matrix, code-switching tells, AI-leaked closers, grammar slips, headings, pronouns, dates, apologies, hidden characters; §43-§52 and §69-§72 in `patterns-thai-structure.md`: sentence and paragraph structure) and a Thai-register foundation (§0).
 
 ### Sources adapted (MIT)
 
@@ -71,6 +71,16 @@ Each `unslop` rule by its stable id, with the humanize rule that covers it. "Add
 - Microsoft Thai typography: https://learn.microsoft.com/en-us/typography/script-development/thai
 - Thaweephol, P. & Saisuwan, P. (2021). Attitudes towards Thai-English code-switching among Thai speakers in Generation Y. *Journal of Language and Culture* 40(2), 53-78. https://so03.tci-thaijo.org/index.php/JLC/article/view/257581 (ChulaSEAL summary of the follow-on thesis, 2024: https://www.arts.chula.ac.th/chulaseal/2024/05/31/do-thai-people-really-consider-code-switching-inappropriate-and-unnatural-an-insight-into-thai-peoples-attitude-toward-code-switching/)
 - Umpornpun, A. & Mongkolhutthi, P. (2022). Conversational code-switching among Thai teenage multilingual gamers: a sequential analysis. *Theory and Practice in Language Studies* 12(11). https://tpls.academypublication.com/index.php/tpls/article/view/5030 (closest published setting to "dev chat")
+- **Translation-structure sources for §37 (genre limit, causatives), §47 (reference data), §50 (clause-chain note) and §69-§72**, gathered 2026-12-12. No license was shown for any of them, so nothing was copied: rules and examples are siang's own, and only numbers and short Thai fragments are quoted.
+  - Kenny & Satthachai (2018), *Meta* 63(3), 604-626, doi:10.7202/1060165ar. §69: in translated legal Thai, `ถูก` at 1.62 and `ได้รับ` at 1.75 times the non-translated rate; English passives rendered unmarked 42%, marked 21%, active 26%. Evidence moderate (one legal corpus).
+  - Royal Society of Thailand seminar summary, การใช้ภาษาไทยในบทแปล (2004): http://legacy.orst.go.th/?knowledges=การใช้ภาษาไทยในบทแปล. §69 (`ถูก` before a verb with a good meaning is foreign influence), §70 (`มันเป็น` / `เป็น` with a trailing clause), §72 (Thai does not favour a fronted preposition-led phrase; translations carry extra prepositions; a talk by รศ. ดร.นววรรณ พันธุเมธา). Expert opinion.
+  - Prasithrathsint (1997): http://sealang.net/sala/archives/pdf8/prasithrathsint1997emergence.pdf. The qualifiers in §69 (the rejection of `ถูก` is partly prescriptive) and §37 (nominalization suits formal style; calling it a calque over-generalizes).
+  - Pongpairoj & Mallikamas (2004), วารสารอักษรศาสตร์ 33(1), 69-110, doi:10.58837/CHULA.JLETTERS.33.1.4. §70 (dummy subject) and §71 (possessive over-marking; a sentence test of 136 students). Evidence low to moderate. Chansopha (2025) reports the dummy-subject frame in student writing too.
+  - Kawtrakul (2002), https://aclanthology.org/W02-1207.pdf, Table 9. §47: zero anaphora about 50%, noun repetition 28-34%, pronouns 2-13%. Evidence low to moderate.
+  - Leenakitti & Pongpairoj (2019), *PASAA*. §50 clause-chain note: translators restructure about half of English relative clauses. No non-translated baseline, so the note is labelled an inference.
+  - Wongthanet, Todd & Pojanapunya, *Languages in Contrast*, doi:10.1075/lic.00066.won. The one-line §50 note on Thai discourse progression; a hypothesis from one abstract, not a rule.
+  - SEACrowd (arXiv 2406.10118v1, Table 2): a classifier judged 34.21% of 2023-24 LLM answers in Thai natural. Cited in the §69-§72 intro as background only.
+  - No usable source was found for serial verbs in place of English prepositional phrases, cause-result order, or Thai paragraph topic sentences, so the skill has no rule for them.
 - Conventional Commits Thai v1.0.0: https://www.conventionalcommits.org/th/v1.0.0/  *(keeps `fix:`/`feat:` in English — tooling requirement)*
 
 ### Universal references
