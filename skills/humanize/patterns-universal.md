@@ -660,7 +660,7 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 
 **Signs to watch:** an adverb that grades instead of measuring: significantly faster, greatly improved, highly efficient, extremely slow, very large
 
-**Thai cue:** `เร็วขึ้นอย่างมาก`, `ดีขึ้นอย่างเห็นได้ชัด` with no number nearby → suspect
+**Thai cue:** `เร็วขึ้นอย่างมาก`, `ดีขึ้นอย่างเห็นได้ชัด` on a measurable change with no number nearby → suspect. A single `อย่างมาก` that grades no measurable change stays fine (§7).
 
 **Problem:** The adverb asks the reader to trust a size the text never gives. Give the number, or use a verb that carries the size ("rose a lot" becomes "doubled").
 

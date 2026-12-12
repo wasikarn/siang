@@ -43,4 +43,4 @@ Scan for these 40 universal tells (all languages). Thai-only tells: §31–§42 
 | 65 | Colon as a mid-sentence connector | "The fix was small: …", "The result: …" | A period, or "so"/"because"; keep colons before a list, an example or a label |
 | 66 | Metaphor nouns and figurative language | substrate, wedge, vector, nexus, primitive, harness, surface, scaffolding, paradigm, ratchet, north star, flywheel; "the cache remembers"; aphorisms | Name the concrete thing; terms of art (attack surface, test harness) stay |
 | 67 | Several ideas in one sentence | claims chained with and / which / while that make the reader go back | One idea per sentence; a long sentence with one point stays |
-| 68 | Adverbs in place of a number | significantly faster, greatly improved, extremely slow / เร็วขึ้นอย่างมาก | Give the number from the source, a verb that carries the size, or `<N>` |
+| 68 | Adverbs in place of a number | significantly faster, greatly improved, extremely slow / เร็วขึ้นอย่างมาก | On a measurable change only: give the number from the source, a verb that carries the size, or `<N>` |
