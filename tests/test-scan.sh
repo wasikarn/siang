@@ -76,6 +76,8 @@ expect "§40 particle slip"             "§40"  <<< "ส่งสลิปได
 expect "§44 trailing เมื่อ"            "§44"  <<< "request ของ API จะช้าลงเกือบเท่าตัวเมื่อมีคนอัปโหลดรูปพร้อมกัน"
 expect "§44 พอ-first sentence ok"     "0 candidate(s)" <<< "พอมีคนอัปโหลดรูปพร้อมกันเยอะ request ก็ช้าลง"
 expect "§44 leading เมื่อ ok"          "0 candidate(s)" <<< "เมื่อมีคนอัปโหลดรูปพร้อมกัน request จะช้าลงเกือบเท่าตัว"
+expect "§44 trailing เมื่อ after a spaced English word" "§44" <<< "ระบบจะหยุด service เมื่อ memory เกิน 80%"
+expect "§44 Thai word, space, เมื่อ-sentence ok" "0 candidate(s)" <<< "ระบบจะหยุดทำงาน เมื่อวานก็หยุด"
 expect "§70 dummy subject"             "§70 dummy-subject frame" <<< "มันเป็นเรื่องสำคัญที่จะต้อง backup ก่อน migrate"
 expect "§70 ไปไม่ได้ที่จะ"               "§70 dummy-subject frame" <<< "มันเป็นไปไม่ได้ที่จะ deploy ช่วง code freeze"
 expect "§70 controls" "0 candidate(s)" <<'MD'

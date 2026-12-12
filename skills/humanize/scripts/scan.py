@@ -43,7 +43,7 @@ RULES = [
     ("§32.8", "formal address (fine in legal/bank letters)", r"ท่านผู้อ่าน|ท่านลูกค้า|ของท่าน|ข้าพเจ้า|กระผม"),
     ("§51", "panorama opener", r"ในยุคปัจจุบัน|ในโลกยุคใหม่"),
     ("§56", "western date/time (user-facing Thai only; internal ISO and colon times are correct)", r"\b\d{1,2}:\d{2}[^\S\n]?(AM|PM|am|pm)\b|\b\d{1,2}/\d{1,2}/\d{4}\b"),
-    ("§44", "condition after the main clause? (check order)", r"จะ[^\n]{1,40}?[ก-๛A-Za-z0-9]เมื่อ(?!ไหร่|ไร(?!้|ก็ตาม)|วาน|เช้า|คืน(นี้|ที่แล้ว|ก่อน|วาน)?(?![ก-๛])|กี้|ก่อน)"),
+    ("§44", "condition after the main clause? (check order)", r"จะ[^\n]{1,40}?(?:[ก-๛A-Za-z0-9]|[A-Za-z0-9] )เมื่อ(?!ไหร่|ไร(?!้|ก็ตาม)|วาน|เช้า|คืน(นี้|ที่แล้ว|ก่อน|วาน)?(?![ก-๛])|กี้|ก่อน)"),
     ("§57", "apology size", r"ขออภัยอย่างสูง"),
     ("§70", "dummy-subject frame? (มันเป็น...ที่จะ)", r"มันเป็น[^\s]{1,30}?ที่จะ"),  # no space in the gap: "มันเป็น service ที่จะปิด" points back to a real thing
     ("§57", "stock reassurance", r"ไม่ต้อง(กังวล|ห่วง)"),
