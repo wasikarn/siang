@@ -90,7 +90,7 @@ python3 docs/document-review/doc_check.py runbook.md --sections "Purpose,Procedu
 `skills/humanize/` holds the step order in `SKILL.md`, a cue sheet, universal patterns (§1-§30, §59-§68), Thai
 patterns (§31-§42, §53-§58), Thai sentence structure (§43-§52, §69-§72) and examples. `scripts/scan.py` finds the tells
 a pattern can catch (em dashes, AI-flavored words, chat-style closers, Thai spelling and date formats, a word typed
-twice, many headings in a short text, quantities in Thai number words, a trailing condition, the `มันเป็น…ที่จะ` frame), with line numbers and § numbers:
+twice, many headings in a short text, quantities in Thai number words, the classifier `ใบ` after a tech noun, a trailing condition, the `มันเป็น…ที่จะ` frame), with line numbers and § numbers:
 
 ```bash
 python3 skills/humanize/scripts/scan.py draft.md   # or pipe into stdin

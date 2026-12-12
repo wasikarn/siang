@@ -148,6 +148,15 @@ expect "§19"  "§19 curly quote" <<< "He said “ship it”."
 expect "§53 numeral before English"  "§53 Thai numeral before an English noun" <<< "ระบบมีสอง skill ให้ใช้"
 expect "§53 numeral after another word" "§53 Thai numeral before an English noun" <<< "เคสของอีกสี่ skill รันซ้ำ"
 expect "§53 Arabic numeral is fine" "0 candidate(s)" <<< "ระบบมี 2 skill ให้ใช้ และ skill อีก 4 ตัว"
+expect "§53 classifier VM ใบ"        "§53 classifier ใบ on a tech noun: VM ใหม่ 3 ใบ" <<< "ต้องสร้าง VM ใหม่ 3 ใบให้ worker"
+expect "§53 classifier server ใบ"    "§53 classifier ใบ on a tech noun: server 2 ใบ" <<< "เพิ่ม server 2 ใบ"
+expect "§53 classifier pods ใบ"      "§53 classifier ใบ on a tech noun: pods อีก 4 ใบ" <<< "scale pods อีก 4 ใบ"
+expect "§53 classifier controls" "0 candidate(s)" <<'MD'
+ลูกค้าแนบบัตร 2 ใบ
+แนบใบเสร็จ 3 ใบ
+ต้องสร้าง VM ใหม่ 3 เครื่อง
+ออก invoice 2 ใบ
+MD
 # Three cues beyond single-line regexes: a word repeated next to itself (§53), many headings in a short text (§29),
 # and a quantity in Thai number words (§56).
 expect "PR draft: repeated word"      "§53 repeated word: จะทิ้ง row ทิ้ง" <<< "$(fixture humanize-th-pr-draft-planted)"
@@ -266,7 +275,7 @@ corpus=("$root"/skills/humanize/examples.md "$root"/skills/humanize/playbooks/*.
 out=$(python3 - "$scan" "${corpus[@]}" <<'PY'
 import re, subprocess, sys
 scan, files = sys.argv[1], sys.argv[2:]
-labels = ("repeated word", "many headings", "Thai number words", "dummy-subject", "metaphor noun", "condition after the main clause")
+labels = ("repeated word", "many headings", "Thai number words", "dummy-subject", "metaphor noun", "condition after the main clause", "classifier")
 for f in files:
     text = open(f, encoding="utf-8").read()
     blocks, cur = [text], []

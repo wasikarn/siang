@@ -49,6 +49,9 @@ RULES = [
     ("§57", "stock reassurance", r"ไม่ต้อง(กังวล|ห่วง)"),
     ("§59", "echo-back of the customer's message", r"แจ้ง(มา)?ว่า[^\n]{0,80}ใช่(ไหม|มั้ย)(คะ|ครับ)"),
     ("§53", "Thai numeral before an English noun", r"(สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|หนึ่ง)[ ]+[A-Za-z]"),  # write 2 skill ตัว as "2 ตัว" or "skill 2 ตัว"
+    # ใบ after a count of an English tech noun that §53 gives another classifier (VM ใหม่ 3 ใบ → 3 เครื่อง); real ใบ nouns
+    # (บัตร 2 ใบ, ใบเสร็จ 3 ใบ) have no tech noun before the count.
+    ("§53", "classifier ใบ on a tech noun", r"(?i)(?<![A-Za-z])(VMs?|servers?|instances?|containers?|pods?|nodes?|hosts?|machines?|databases?|DBs?|clusters?|functions?|tokens?)(?:[^\S\n]*(?:ใหม่|อีก))?[^\S\n]*\d+[^\S\n]*ใบ"),
     ("§58", "zero-width character", r"[\u200b\u200c\u200d\ufeff]"),
     ("§40", "particle slip (ค่ะ for คะ)", r"((?<!ช)นะ|(?<!ผ้า)ไหม|มั้ย|หรือเปล่า)ค่ะ"),
     # ทั้ง + number, unless the letters after it make another word: สามารถ, ห้าม (ม not followed by a vowel or tone

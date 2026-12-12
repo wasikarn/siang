@@ -88,7 +88,7 @@ python3 docs/document-review/doc_check.py runbook.md --sections "Purpose,Procedu
 `skills/humanize/` เก็บลำดับขั้นใน `SKILL.md`, cue sheet, pattern สากล (§1-§30, §59-§68), pattern ไทย
 (§31-§42, §53-§58), โครงสร้างประโยคไทย (§43-§52, §69-§72) และตัวอย่าง ส่วน `scripts/scan.py` ไล่หา tell ที่ pattern
 จับได้ (em dash, คำสาย AI, ประโยคปิดแบบ chat, การสะกดและรูปแบบวันที่ไทย, คำซ้ำติดกัน, heading เยอะในข้อความสั้น,
-จำนวนที่เขียนเป็นคำไทย, เงื่อนไขที่ค้างท้ายประโยค, กรอบ `มันเป็น…ที่จะ`) พร้อมเลขบรรทัดและเลข §:
+จำนวนที่เขียนเป็นคำไทย, ลักษณนาม `ใบ` หลังคำ tech, เงื่อนไขที่ค้างท้ายประโยค, กรอบ `มันเป็น…ที่จะ`) พร้อมเลขบรรทัดและเลข §:
 
 ```bash
 python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้า stdin
