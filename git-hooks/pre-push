@@ -1,0 +1,44 @@
+#!/bin/sh
+# In a repo under ~/Codes/Personals, refuse to push commits whose author or committer email is not this repo's
+# user.email (a cherry-pick, git am, rebase or -c/GIT_*_EMAIL override can carry another identity in).
+# Deliberate override: git push --no-verify
+personals="$(cd "$HOME" 2>/dev/null && pwd -P)/Codes/Personals/" # fallback: no HOME, the scope test below fails and the hook passes
+# the common dir, not the top level: a linked worktree of a Personals repo can live anywhere
+common=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) || exit 0 # fallback: not a repo, nothing to check
+common=$(cd "$common" && pwd -P) || exit 0 # fallback: same as above
+case "$common/" in "$personals"*) ;; *) exit 0 ;; esac
+
+expected=$(git config user.email)
+if [ -z "$expected" ]; then
+  echo "pre-push: user.email is not set for this repo, so commit emails cannot be checked (override: git push --no-verify)" >&2
+  exit 1
+fi
+expected=$(printf '%s' "$expected" | tr '[:upper:]' '[:lower:]')
+
+zero=0000000000000000000000000000000000000000
+status=0
+while read -r _ local_sha _ remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue # branch delete: no commits to check
+  # a remote tip we never fetched (forced update) cannot bound the range: check everything not on this remote
+  if [ "$remote_sha" != "$zero" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then # fallback: probe only, a miss picks the wider range
+    range="$remote_sha..$local_sha"
+  else
+    range="$local_sha --not --remotes=$1"
+  fi
+  # shellcheck disable=SC2086
+  log=$(git log --format='%h %ae %ce' $range) || { echo "pre-push: cannot list commits for $range" >&2; exit 1; }
+  bad=$(printf '%s\n' "$log" | while read -r sha ae ce; do
+    [ -n "$sha" ] || continue
+    [ "$(printf '%s' "$ae" | tr '[:upper:]' '[:lower:]')" = "$expected" ] || echo "  $sha author $ae"
+    [ "$(printf '%s' "$ce" | tr '[:upper:]' '[:lower:]')" = "$expected" ] || echo "  $sha committer $ce"
+  done)
+  if [ -n "$bad" ]; then
+    echo "pre-push: commits do not match this repo's user.email ($expected):" >&2
+    echo "$bad" >&2
+    status=1
+  fi
+done
+if [ "$status" -ne 0 ]; then
+  echo "pre-push: fix with git rebase -r <base> --exec 'git commit --amend --no-edit --reset-author', or push anyway with git push --no-verify" >&2
+fi
+exit "$status"
