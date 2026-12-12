@@ -136,11 +136,11 @@ Latest round per skill (details in `evals/README.md`):
 | skill | round (version) | with-skill mean | mean Δ | worst case Δ |
 |---|---|---|---|---|
 | `personal-voice` | blind `holdout6` pair (0.1.39) | 0.987 | +0.04 | 0.00 |
-| `humanize` | blind `holdout7` pair (0.1.41) | 1.00 | 0.00 | 0.00 |
+| `humanize` | 8 Thai cases (0.1.110) | 0.95 | +0.00 | −0.33 (grammar case; 1.00 / 1.00 on the 0.1.112 rerun) |
 | `technical-writing` | fifth round (0.1.36) | 0.956 | +0.144 | +0.11 |
 
 The fifth round also reran an older `technical-writing` case outside the round, which lost by −0.025.
-On the `holdout7` pair plain Claude also scored 1.00, so `humanize` passes but shows no gain there; its only blind
+The 8-case Thai rerun on 0.1.110 failed the rule because the grammar case kept the classifier error `VM 3 ใบ` (−0.33); after the §53 cue in 0.1.112 that case scored 1.00, the same as plain Claude (weak evidence: the cue was written from that case). On the `holdout7` pair (0.1.41) plain Claude also scored 1.00, so `humanize` shows no gain there; its only blind
 gain so far is the Thai case of the fifth round (+0.30 on 0.1.36).
 A rerun of the earlier `personal-voice` pair on 0.1.39 (0.992, +0.033) is not counted as blind: one 0.1.39 fix
 (ปล. as a P.S.) came after a reviewer pointed at a line in that pair.
