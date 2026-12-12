@@ -1,6 +1,7 @@
 ---
 name: action-items
 description: Pull the action items (task, owner, deadline, status) and decisions out of notes, a thread or a transcript into one table.
+disable-model-invocation: true
 ---
 
 # Action items

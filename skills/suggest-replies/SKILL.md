@@ -1,6 +1,7 @@
 ---
 name: suggest-replies
 description: Draft 3 replies to a message (brief, thorough, diplomatic) for the user to pick from and send.
+disable-model-invocation: true
 ---
 
 # Suggest replies

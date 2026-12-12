@@ -1,6 +1,7 @@
 ---
 name: executive-summary
 description: Rewrite content in a short, direct executive tone (bottom line up front) and report how many words it saved.
+disable-model-invocation: true
 ---
 
 # Executive summary

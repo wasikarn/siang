@@ -1,6 +1,7 @@
 ---
 name: shorten-text
 description: Cut a text's word count by about half while keeping its meaning, order and voice, and report the count and what was cut.
+disable-model-invocation: true
 ---
 
 # Shorten text

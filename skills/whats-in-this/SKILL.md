@@ -1,6 +1,7 @@
 ---
 name: whats-in-this
 description: Make an infographic image that breaks a product down into its ingredients or materials, grouped by what each one does.
+disable-model-invocation: true
 ---
 
 # What's in this?

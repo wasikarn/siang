@@ -1,6 +1,7 @@
 ---
 name: create-outline
 description: Turn content into a structured essay outline (thesis, numbered sections, supporting points, conclusion) in under 300 words.
+disable-model-invocation: true
 ---
 
 # Create an outline

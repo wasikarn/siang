@@ -1,6 +1,7 @@
 ---
 name: break-it-down
 description: Teach a concept step by step, from basics up, with examples, key insights, common misconceptions and a self-check.
+disable-model-invocation: true
 ---
 
 # Break it down

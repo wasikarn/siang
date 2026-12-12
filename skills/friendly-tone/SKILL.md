@@ -1,6 +1,7 @@
 ---
 name: friendly-tone
 description: Rewrite text with more warmth and empathy while keeping its message intact, and list what was softened.
+disable-model-invocation: true
 ---
 
 # Rewrite with a friendly tone
