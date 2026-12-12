@@ -19,7 +19,7 @@ Scan for these 40 universal tells (all languages). Thai-only tells: §31–§42 
 | 13 | Passive / subjectless | "logs are rotated, no setup required" | Name the actor; active voice |
 | 14 | Em dashes | `—`, ` -- ` or ` - ` used for asides | Period / comma (en-dash ranges `40–60%` are fine) |
 | 15 | Boldface overuse | mechanical `**bold**` | Drop decorative bold |
-| 16 | Inline-header lists | `- **X:**` that restates X | Prose or plain bullets |
+| 16 | Inline-header lists | `- **X:**` that restates X (a bold lead-in ending in a period that adds something new is fine) | Prose or plain bullets |
 | 17 | Title case headings | `## How To Configure Rate Limiting` | Sentence case |
 | 18 | Emojis | 🚀 💡 ✅ on headings/bullets | Remove |
 | 19 | Curly quotes | `“ ”` | Straight quotes `" "` |
