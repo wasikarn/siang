@@ -134,7 +134,7 @@ that text is covered by their MIT notices above.
   863e70dc7cff21a2facc749e40a7ecd1a5d19833, 2026-12-14). Author Thariq Shihipar; the plugin's `plugin.json` declares
   `"license": "MIT"` and the plugin ships no LICENSE file of its own (the repository root LICENSE is Apache-2.0).
 - Used for: `skills/eli5/SKILL.md` keeps the upstream skill's one-line instruction verbatim; the delivery,
-  language and "Nothing given" rules are siang's own.
+  language and typed-only rules are siang's own.
 - No MIT text is reproduced here because upstream ships none; the license is as declared in `plugin.json`.
 
 ## ClaudeWorld guide G06: Creative Writing & Storytelling
