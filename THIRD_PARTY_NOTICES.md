@@ -135,30 +135,7 @@ that text is covered by their MIT notices above.
   `"license": "MIT"` and the plugin ships no LICENSE file of its own (the repository root LICENSE is Apache-2.0).
 - Used for: `skills/eli5/SKILL.md` keeps the upstream skill's one-line instruction verbatim; the delivery,
   language and "Nothing given" rules are siang's own.
-
-```
-MIT License
-
-Copyright (c) Thariq Shihipar
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+- No MIT text is reproduced here because upstream ships none; the license is as declared in `plugin.json`.
 
 ## ClaudeWorld guide G06: Creative Writing & Storytelling
 
