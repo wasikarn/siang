@@ -40,6 +40,7 @@ a sentence. If the task matches a skill's description, Claude picks it on its ow
 | `siang:shorten-text` | you type `/shorten-text` to cut a text to about half its words (typed-only) | cuts repeats, filler and extra examples while keeping meaning, order and voice, then reports the count and what was cut |
 | `siang:suggest-replies` | you type `/suggest-replies` to get drafts for answering a message (typed-only) | drafts 3 ready-to-send replies (brief, thorough, diplomatic) in the message's language and register |
 | `siang:explain-simply` | you type `/explain-simply` to get complex content explained so a 5-year-old could follow it (typed-only) | rewrites it ELI5 with everyday analogies, in under 200 words |
+| `siang:eli5` | you type `/eli5 <topic>` to get a topic explained to someone who knows nothing about it (typed-only) | makes one HTML page with big pictures and few words (about 120), shown in an Orca chat or saved as an `.html` file |
 | `siang:create-outline` | you type `/create-outline` to turn content or a topic into an essay outline (typed-only) | builds a thesis, numbered sections, supporting points and a conclusion, in under 300 words |
 | `siang:action-items` | you type `/action-items` to pull the tasks out of notes, a thread or a transcript (typed-only) | builds one table of task, owner, deadline and status, plus the decisions made |
 | `siang:break-it-down` | you type `/break-it-down` to learn a concept step by step (typed-only) | teaches from the basics up, with examples, key insights, common misconceptions and a self-check |
@@ -112,6 +113,7 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 | `skills/shorten-text/` | `SKILL.md` |
 | `skills/suggest-replies/` | `SKILL.md` |
 | `skills/explain-simply/` | `SKILL.md` |
+| `skills/eli5/` | `SKILL.md` |
 | `skills/create-outline/` | `SKILL.md` |
 | `skills/action-items/` | `SKILL.md` |
 | `skills/break-it-down/` | `SKILL.md` |
@@ -187,6 +189,8 @@ The knowledge comes from these sources:
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by
   WikiProject AI Cleanup: the original list of tells that both humanizer and siang started from (CC BY-SA 4.0;
   commits before `27feec4` still contain text quoted from this page, see the notices).
+- [anthropics/claude-plugins-community eli5](https://github.com/anthropics/claude-plugins-community/tree/main/eli5) (MIT, Thariq Shihipar): the
+  one-line instruction of the `eli5` skill
 - [chakrit/kien-thai](https://github.com/chakrit/kien-thai) (MIT, Copyright (c) 2026 Chakrit Wichian): Thai
   discourse frames, language-level AI tells and style rules.
 - [Boom-Vitt/claude-thai-skills](https://github.com/Boom-Vitt/claude-thai-skills) (MIT, Copyright (c) 2026

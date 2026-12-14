@@ -1,6 +1,6 @@
 # Third-party notices
 
-siang adapts rules and examples from three MIT-licensed projects (below). Where each source is
+siang adapts rules and examples from the MIT-licensed projects below. Where each source is
 used is listed in `skills/humanize/references.md`, "Sources adapted". Examples that were close
 adaptations of a source's own examples were replaced with fresh ones on 2026-11-09. No kien-thai exemplar passage (third-party writing) was copied.
 
@@ -127,6 +127,38 @@ https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing, licensed CC BY-SA 4
 commits are used, and are not covered by siang's MIT license. Commits before `6d5fb22` (siang 0.1.11,
 2026-11-09) also still carry text copied from humanizer v2.7.0 (runs of up to 49 words) and kien-thai;
 that text is covered by their MIT notices above.
+
+## anthropics/claude-plugins-community eli5
+
+- Project: https://github.com/anthropics/claude-plugins-community/tree/main/eli5 (read at commit
+  863e70dc7cff21a2facc749e40a7ecd1a5d19833, 2026-12-14). Author Thariq Shihipar; the plugin's `plugin.json` declares
+  `"license": "MIT"` and the plugin ships no LICENSE file of its own (the repository root LICENSE is Apache-2.0).
+- Used for: `skills/eli5/SKILL.md` keeps the upstream skill's one-line instruction verbatim; the delivery,
+  language and "Nothing given" rules are siang's own.
+
+```
+MIT License
+
+Copyright (c) Thariq Shihipar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## ClaudeWorld guide G06: Creative Writing & Storytelling
 

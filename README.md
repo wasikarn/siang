@@ -39,6 +39,7 @@ claude plugin install siang@siang
 | `siang:shorten-text` | พิมพ์ `/shorten-text` เพื่อตัดข้อความให้เหลือราวครึ่งเดียว (typed-only) | ตัดคำซ้ำ คำฟุ่มเฟือย และตัวอย่างที่เกิน โดยคงความหมาย ลำดับ และน้ำเสียงเดิม แล้วรายงานจำนวนคำกับสิ่งที่ตัด |
 | `siang:suggest-replies` | พิมพ์ `/suggest-replies` เพื่อให้ร่างคำตอบข้อความที่ได้รับ (typed-only) | ร่างคำตอบ 3 แบบ (สั้น ละเอียด นุ่มนวล) ตามภาษาและ register ของข้อความ ให้เลือกส่งได้ทันที |
 | `siang:explain-simply` | พิมพ์ `/explain-simply` เพื่อให้อธิบายเรื่องยากแบบที่เด็ก 5 ขวบเข้าใจ (typed-only) | อธิบายใหม่แบบ ELI5 ด้วยคำง่ายและการเปรียบเทียบใกล้ตัว ไม่เกิน 200 คำ |
+| `siang:eli5` | พิมพ์ `/eli5 <หัวข้อ>` เพื่อให้อธิบายเรื่องที่ไม่รู้เลยเป็นหน้า HTML (typed-only) | ทำหน้า HTML หน้าเดียว ภาพใหญ่ คำน้อย (ราว 120 คำ) แสดงใน Orca chat หรือบันทึกเป็น file `.html`
 | `siang:create-outline` | พิมพ์ `/create-outline` เพื่อให้ทำโครงเรียงความจากเนื้อหาหรือหัวข้อ (typed-only) | สร้างโครงที่มี thesis หัวข้อหลักแบบมีเลข ประเด็นสนับสนุน และบทสรุป ไม่เกิน 300 คำ |
 | `siang:action-items` | พิมพ์ `/action-items` เพื่อดึงงานที่ต้องทำจากโน้ต thread หรือ transcript (typed-only) | ทำตารางงาน owner deadline และสถานะ พร้อมรายการการตัดสินใจ |
 | `siang:break-it-down` | พิมพ์ `/break-it-down` เพื่อให้สอนแนวคิดหนึ่งทีละขั้น (typed-only) | สอนจากพื้นฐานขึ้นไป มีตัวอย่าง key insight ความเข้าใจผิดที่พบบ่อย และคำถามทดสอบตัวเอง |
@@ -110,6 +111,7 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 | `skills/shorten-text/` | `SKILL.md` file เดียว |
 | `skills/suggest-replies/` | `SKILL.md` file เดียว |
 | `skills/explain-simply/` | `SKILL.md` file เดียว |
+| `skills/eli5/` | `SKILL.md` file เดียว |
 | `skills/create-outline/` | `SKILL.md` file เดียว |
 | `skills/action-items/` | `SKILL.md` file เดียว |
 | `skills/break-it-down/` | `SKILL.md` file เดียว |
@@ -186,6 +188,8 @@ siang เริ่มจาก skill `tech-humanize` ใน [wasikarn/method-har
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) ดูแลโดย
   WikiProject AI Cleanup: รายการ tell ต้นทางที่ทั้ง humanizer และ siang ใช้ตั้งต้น (license CC BY-SA 4.0 และ commit
   ก่อน `27feec4` ยังมีข้อความที่ยกมาจากหน้านี้ ดูใน notices)
+- [anthropics/claude-plugins-community eli5](https://github.com/anthropics/claude-plugins-community/tree/main/eli5) (MIT, Thariq Shihipar):
+  คำสั่งบรรทัดเดียวของ skill `eli5`
 - [chakrit/kien-thai](https://github.com/chakrit/kien-thai) (MIT, Copyright (c) 2026 Chakrit Wichian): กรอบการเล่าเรื่อง
   (discourse frame) ภาษาไทย AI tell ระดับภาษา และกฎสไตล์
 - [Boom-Vitt/claude-thai-skills](https://github.com/Boom-Vitt/claude-thai-skills) (MIT, Copyright (c) 2026 Vittawat
