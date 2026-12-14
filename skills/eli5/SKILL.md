@@ -14,6 +14,7 @@ Topic: $ARGUMENTS
 
 - **One real example, told in scenes:** pick one concrete case (a real sentence, command or file) and tell it in 3-4 large, full-width scenes, where the same drawn objects carry from scene to scene and change state. No grid of small icon cards: if a scene needs its caption to make sense, redraw it.
 - **Pictures carry it:** each scene is a big drawing (inline SVG); words are short labels and one caption per scene, about 120 visible words in all.
+- **Design pass first:** when the `frontend-design` skill is installed, load it before drawing and follow its plan-then-build pass: palette, type and imagery come from the topic's own world (a red pen on a draft for a writing topic), not a stock look such as cream paper with serif headlines or identical rounded cards.
 - **Look before showing:** render the page, screenshot it, and fix what you see (clipped text, overlaps, lost colours) before you show it.
 - **Same language:** write in the topic's language. A Thai topic gives a Thai page, with technical terms kept in English as they are.
 - **Delivery:** in an Orca chat (`ORCA_CHAT_SCRATCH_DIR` is set), show the page with the `orca-native-chat:orca-chat-visuals` skill. Elsewhere, write one self-contained `.html` file (inline SVG and CSS, no external fetches) in the current directory and give its full path.
