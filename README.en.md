@@ -121,7 +121,7 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 | `skills/whats-in-this/` | `SKILL.md` |
 | `skills/deep-questions/` | `SKILL.md` |
 | `skills/creative-writing/` | `SKILL.md` |
-| `evals/` | 78 cases in `claude plugin eval` format, described in [`evals/README.md`](evals/README.md) |
+| `evals/` | 94 cases in `claude plugin eval` format, described in [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | the document-review procedure (formerly a skill) and `doc_check.py` |
 | `docs/eval-runs/` | archived eval run results ([README](docs/eval-runs/README.md)) |
 | `tests/` | free checks to run yourself before a commit or PR (no CI) |
@@ -138,9 +138,10 @@ Latest round per skill (details in `evals/README.md`):
 | skill | round (version) | with-skill mean | mean Δ | worst case Δ |
 |---|---|---|---|---|
 | `personal-voice` | blind `holdout6` pair (0.1.39) | 0.987 | +0.04 | 0.00 |
-| `humanize` | 8 Thai cases (0.1.110) | 0.95 | +0.00 | −0.33 (grammar case; 1.00 / 1.00 on the 0.1.112 rerun) |
+| `humanize` | 16 blind `holdout8` cases (0.1.121) | 0.967 | +0.00 | −0.13 (runbook case) |
 | `technical-writing` | fifth round (0.1.36) | 0.956 | +0.144 | +0.11 |
 
+The `holdout8` round (16 blind cases, 0.1.121) scored 0.967 against 0.962 for plain Claude, so the two are not separated. 0.1.122 fixes 2 faults found in that round (over-editing text that is already good, and reciting a customer's losses before the answer); the committed set has not been run as a whole.
 The fifth round also reran an older `technical-writing` case outside the round, which lost by −0.025.
 The 8-case Thai rerun on 0.1.110 failed the rule because the grammar case kept the classifier error `VM 3 ใบ` (−0.33); after the §53 cue in 0.1.112 that case scored 1.00, the same as plain Claude (weak evidence: the cue was written from that case). On the `holdout7` pair (0.1.41) plain Claude also scored 1.00, so `humanize` shows no gain there; its only blind
 gain so far is the Thai case of the fifth round (+0.30 on 0.1.36).

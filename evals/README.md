@@ -670,3 +670,46 @@ the cue was written from this case's planted line, and only this case was rerun.
 
 Cost and turns per run, with / without: $0.202 / $0.113, 7.4 / 3.3 turns (totals $4.84 / $2.72, 24 runs each). Results:
 `docs/eval-runs/2026-12-12-0.1.110-humanize-thai-rerun.json`.
+
+## `holdout8`: 16 blind `humanize` cases shaped like work text (2026-12-18, plugin 0.1.121 and 0.1.122)
+
+The 8-case Thai round left `humanize` level with plain Claude and near the ceiling, so this round adds 16 harder
+cases, written by agents that never read the skill: status report, cross-team ask, QA verdict, decision ask, incident
+timeline, team-lead doc, PR description, translated doc, runbook, customer apology, item comment, meeting recap,
+release note, a mixed good-and-bad text, a clean control and one English vendor email. All names are invented.
+Graders are regex only, 12 to 18 per case. Each case plants over-edit traps (text that looks like a tell but is right
+in context and must survive).
+
+The graders took three passes before they were frozen. Each pass rebuilt the rewritten files from the run traces
+(`--keep-temp`) and checked verdicts against the text: graders that failed a good rewrite were widened, graders that
+passed a synonym swap were tightened, and two graders that counted one change twice were merged. Scores from the
+first two passes are not comparable with later ones and are not archived.
+
+Baseline on 0.1.121, 3 runs per arm, 96 runs, $19.28, no errors, skill fired 48 of 48
+(`docs/eval-runs/2026-12-18-0.1.121-humanize-holdout8-baseline.json`). Rescored with the frozen graders on the
+rebuilt files: with 0.967, without 0.962, mean Δ +0.005. Plain Claude is not separated from the skill. The with arm
+costs $0.25 and 30 s a run against $0.15 and 15 s. Three faults of the with arm were confirmed in the text:
+
+- `th-clean-control`: the author's own closing line was folded into an earlier paragraph in 3 of 3 runs; plain Claude
+  left the note alone.
+- `th-runbook-steps`: a story about the authors' first test stayed in a step as a story (3 of 3).
+- `th-customer-apology`: the reply recited the customer's losses before the answer (3 of 3; plain Claude does too).
+
+Two edits to the skill were then measured, both uncommitted at the time and still reporting 0.1.121:
+
+- Edit 1, the 4 `climb` cases, 6 runs per arm, $10.29 (`...-holdout8-edit1-4cases.json`): closing line folded 3 of 6;
+  losses recited 6 of 6; runbook story 4 of 6, and a new miss, a step with several actions left on one line, 3 of 6.
+- Edit 2, all 16 cases, 2 runs per arm, $13.08 (`...-holdout8-edit2.json`): closing line folded 0 of 2; losses
+  recited 0 of 2 (plain Claude 2 of 2); several-actions step 0 of 2; runbook story still 2 of 2 and the case scored
+  0.808 against 1.00. All 16: with 0.955, without 0.964, mean Δ −0.009 (SE 0.018).
+
+0.1.122 keeps the parts of edit 2 that held (step 4 and §60: no cut, merge or move without a named tell, and an
+author's closing line that adds information stays; §57 and `register.md`: answer first, losses in one clause at most,
+"fixed" beside "still investigating" loses; §67: one action per line in a procedure) and drops the runbook narration
+wording in §30 and `grit.md`, which showed no gain in either round.
+
+Limits. The three target cases were used both to find the faults and to measure the fixes, so those gains are
+in-sample; the other 13 cases are the only check against regressions, at 2 runs per arm. The committed 0.1.122 text
+is a subset of edit 2 and was not run as a whole. The round does not show `humanize` beating plain Claude. Regex
+graders do not see section order, tone or invented facts. The runbook narration fault and a kept filler hedge in
+`th-translated-doc` (2 of 2 in edit 2) are open.

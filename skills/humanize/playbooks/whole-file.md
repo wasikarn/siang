@@ -9,6 +9,6 @@ For a request that names a file to humanize (a README, a doc page, a changelog, 
 4. **Scan the file.** Run `python3 "${CLAUDE_SKILL_DIR}/scripts/scan.py" <file>`; a hit inside a protected span is not a tell.
 5. **Run `SKILL.md` steps 2-6 section by section,** keeping section order and headings (cue #17 and §54 still apply to heading wording).
 6. **Write back and diff.** Write the final into the file, then diff it against the original (`git diff`, or `diff` against the step-1 copy). Re-run `scan.py` on the written file for the cue #14 count.
-   Done when: every changed line in the diff is prose, and each fact, number, name and qualifier in the original is still there or was cut on purpose.
+   Done when: every changed line in the diff is prose and answers a tell named in `SKILL.md` step 3 (a change no tell called for goes back to the source wording), and each fact, number, name and qualifier in the original is still there or was cut on purpose.
 
 **Reply:** the tells named and the step-5 bullets (from `SKILL.md` § Reply), the diff instead of the draft and final, and one line: `<N> of <M> sections reviewed`, naming any section not covered.

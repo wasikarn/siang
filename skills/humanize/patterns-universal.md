@@ -526,7 +526,7 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 
 **Thai cue:** "นี่แหละคือจุดเปลี่ยน", "จบ.", "ง่ายๆ แค่นั้น" as a paragraph of its own → suspect
 
-**Rule:** Merge the closer into the claim it repeats, or cut it. A row of fragments becomes one sentence, keeping only the fragments the text supports. A short sentence is fine when it adds a new fact.
+**Rule:** Merge the closer into the claim it repeats, or cut it. A row of fragments becomes one sentence, keeping only the fragments the text supports. A short sentence is fine when it adds a new fact. An author's own closing line that adds information (a next step, a caveat, their bottom line) is not a closer: it stays as its own line, at most minus a filler lead-in word, never cut or folded into the paragraph above.
 
 **Why AI does it:** the model copies the rhythm of marketing copy and social posts, where a lone short line makes the reader stop for effect. In technical writing the pause adds nothing the reader can use.
 
@@ -645,7 +645,7 @@ Last check before you hand the rewrite over: search it for em dashes (`—`). On
 
 ### 67. Several Ideas in One Sentence
 
-**Problem:** One sentence carries two or three claims chained with "and", "which" and "while", so the reader has to go back to find what the last clause is about. Give each idea its own sentence; split wherever a reader would have to read twice.
+**Problem:** One sentence carries two or three claims chained with "and", "which" and "while", so the reader has to go back to find what the last clause is about. Give each idea its own sentence; split wherever a reader would have to read twice. In a procedure, a step that packs several actions done in order becomes one action per line or list item; swapping "and" for "then" or a comma leaves the tell in place.
 
 **Not the tell:** a long sentence that makes one point, such as a condition, its action and its result, stays. Uneven sentence length is a sign of a person (Detection Guidance). In Thai a space ends the sentence (§45); rhythm and seams are §50.
 

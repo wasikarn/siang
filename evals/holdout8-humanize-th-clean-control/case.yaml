@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: holdout8-humanize-th-clean-control
+context:
+  scaffold_script: scaffold.sh

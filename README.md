@@ -119,7 +119,7 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 | `skills/whats-in-this/` | `SKILL.md` file เดียว |
 | `skills/deep-questions/` | `SKILL.md` file เดียว |
 | `skills/creative-writing/` | `SKILL.md` file เดียว |
-| `evals/` | 78 เคสรูปแบบ `claude plugin eval` อธิบายใน [`evals/README.md`](evals/README.md) |
+| `evals/` | 94 เคสรูปแบบ `claude plugin eval` อธิบายใน [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | ขั้นตอนตรวจเอกสาร (เดิมเป็น skill) และ `doc_check.py` |
 | `docs/persuasion/` | ขั้นตอนเขียนโน้มน้าวใจอย่างซื่อสัตย์ (plain doc ไม่ใช่ skill) |
 | `docs/eval-runs/` | ผลรัน eval ที่เก็บไว้ ([README](docs/eval-runs/README.md)) |
@@ -137,11 +137,12 @@ skill จะอยู่ใน plugin ได้ต้องผ่านเกณ
 | skill | รอบ (เวอร์ชัน) | with-skill mean | Δ เฉลี่ย | Δ เคสแย่สุด |
 |---|---|---|---|---|
 | `personal-voice` | คู่เคส blind `holdout6` (0.1.39) | 0.987 | +0.04 | 0.00 |
-| `humanize` | 8 เคสภาษาไทย (0.1.110) | 0.95 | +0.00 | −0.33 (เคส grammar; รันซ้ำบน 0.1.112 ได้ 1.00 / 1.00) |
+| `humanize` | 16 เคส blind `holdout8` (0.1.121) | 0.967 | +0.00 | −0.13 (เคส runbook) |
 | `technical-writing` | รอบที่ห้า (0.1.36) | 0.956 | +0.144 | +0.11 |
 
 รอบที่ห้ายังรันเคส `technical-writing` เก่าอีกเคสนอกรอบ และเคสนั้นแพ้ −0.025
 รอบ 8 เคสภาษาไทยบน 0.1.110 ไม่ผ่านเกณฑ์ เพราะเคส grammar ไม่แก้ลักษณนาม `VM 3 ใบ` (−0.33) หลังเพิ่ม cue §53 ใน 0.1.112 เคสนั้นได้ 1.00 เท่ากับ Claude เปล่า ๆ (หลักฐานอ่อน เพราะ cue เขียนจากเคสนี้) ส่วนคู่เคส blind `holdout7` บน 0.1.41 Claude เปล่า ๆ ก็ได้ 1.00 เหมือนกัน
+รอบ `holdout8` (16 เคส blind, 0.1.121) ได้ 0.967 เทียบ Claude เปล่า ๆ 0.962 คือยังแยกกันไม่ได้ 0.1.122 แก้ 2 จุดที่เจอในรอบนั้น (แก้ข้อความที่ดีอยู่แล้วเกิน และทวนความเสียหายของลูกค้าก่อนตอบ) ชุดที่ commit ยังไม่เคยรันทั้งชุด
 ส่วนที่ชนะแบบ blind จนถึงตอนนี้มีแค่เคสภาษาไทยของรอบที่ห้า (+0.30 บน 0.1.36)
 ผลรันซ้ำเคสคู่เดิมของ `personal-voice` บน 0.1.39 (0.992, +0.033) ไม่นับเป็น blind เพราะการแก้ข้อหนึ่งของ 0.1.39
 (จับ ปล. เป็น P.S.) เพิ่มเข้ามาหลังจาก reviewer ชี้บรรทัดในเคสคู่นั้น
