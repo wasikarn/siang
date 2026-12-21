@@ -1,6 +1,6 @@
 ---
 name: thai-pua-repair
-description: "Thai PDF text repair: text extracted from a Thai PDF shows private-use glyphs (U+F700..U+F71D), broken tone marks or vowels, so search, copy or RAG fails. Fixes the extracted text, or the PDF file itself when asked."
+description: "Thai PDF text repair. Use when text extracted from a Thai PDF shows private-use glyphs (U+F700..U+F71D), broken tone marks or vowels, so search, copy or RAG fails. Fixes the extracted text, or the PDF file itself when asked."
 ---
 
 # Thai PDF text repair

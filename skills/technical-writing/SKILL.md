@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: "Technical writing specialist: draft, restructure or review a README, how-to, tutorial, API/reference page, runbook, ADR or release note so a reader can finish a task. Not for tell-removal polish (humanize) or translation."
+description: "Technical writing specialist. Use when drafting, restructuring or reviewing a README, how-to, tutorial, API/reference page, runbook, ADR or release note so a reader can finish a task. Not for tell-removal polish (humanize) or translation."
 ---
 
 # Technical writing

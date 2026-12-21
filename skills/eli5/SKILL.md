@@ -1,6 +1,6 @@
 ---
 name: eli5
-description: Explain a topic to someone who knows nothing about it as one HTML page with big pictures and few words. Runs only when typed as /eli5 <topic>.
+description: Use when the user types /eli5 <topic> to explain it to someone who knows nothing about it as one HTML page with big pictures and few words.
 disable-model-invocation: true
 ---
 

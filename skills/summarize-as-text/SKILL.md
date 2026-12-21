@@ -1,6 +1,6 @@
 ---
 name: summarize-as-text
-description: Summarize a webpage, document or pasted text as a 2-sentence overview plus up to 5 standalone key takeaways.
+description: Use when summarizing a webpage, document or pasted text as a 2-sentence overview plus up to 5 standalone key takeaways.
 disable-model-invocation: true
 ---
 

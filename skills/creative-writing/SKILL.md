@@ -1,6 +1,6 @@
 ---
 name: creative-writing
-description: Help with fiction in Thai or English (premise, character, scene, structural fix, style exploration or chores) and return drafts for the writer to react to.
+description: Use when helping with fiction in Thai or English (premise, character, scene, structural fix, style exploration or chores) and returning drafts for the writer to react to.
 disable-model-invocation: true
 ---
 

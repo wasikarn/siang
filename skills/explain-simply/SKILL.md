@@ -1,6 +1,6 @@
 ---
 name: explain-simply
-description: Explain complex content so a 5-year-old could follow it (ELI5), with everyday analogies, in under 200 words.
+description: Use when explaining complex content so a 5-year-old could follow it (ELI5), with everyday analogies, in under 200 words.
 disable-model-invocation: true
 ---
 

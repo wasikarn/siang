@@ -1,6 +1,6 @@
 ---
 name: deep-questions
-description: Write 5 open-ended questions (assumptions, implications, experience, alternatives, gaps) that help the user think deeply about a topic or text.
+description: Use when writing 5 open-ended questions (assumptions, implications, experience, alternatives, gaps) to help the user think deeply about a topic or text.
 disable-model-invocation: true
 ---
 

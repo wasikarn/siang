@@ -1,6 +1,6 @@
 ---
 name: executive-summary
-description: Rewrite content in a short, direct executive tone (bottom line up front) and report how many words it saved.
+description: Use when rewriting content in a short, direct executive tone (bottom line up front) and reporting how many words it saved.
 disable-model-invocation: true
 ---
 
