@@ -16,3 +16,17 @@
 - Section numbers: §1-§30 and §59-§68 universal (`patterns-universal.md`), §31-§42 and §53-§58 in
   `patterns-thai.md`, §43-§52 and §69-§72 in `patterns-thai-structure.md`. The next free number is §73; take
   it in whichever file the rule belongs to, and never renumber.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues (`wasikarn/siang`, via `gh`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default vocabulary, no overrides. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
