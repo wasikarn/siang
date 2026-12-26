@@ -6,7 +6,7 @@
   "costUsd": 13.0769816,
   "partial": false,
   "suite": {
-    "root": "/Users/kobig/Codes/Personals/siang",
+    "root": "<repo>",
     "ablation": "with-without",
     "tagFilters": [
       "holdout8"
@@ -17,7 +17,7 @@
       {
         "name": "siang",
         "version": "0.1.121",
-        "path": "/Users/kobig/Codes/Personals/siang"
+        "path": "<repo>"
       }
     ]
   },
