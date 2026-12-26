@@ -42,7 +42,7 @@ Spec, every point required:
 Use the path your tools allow:
 
 - **An image-generation tool is available (Codex `imagegen`):** write one prompt holding the full spec from step 3 plus the exact category names, ingredient names and role lines from step 2, then generate. Read every word on the result against the list; regenerate when a word is misspelled or an ingredient is missing.
-- **No image generation (Claude Code):** build the infographic as one self-contained HTML page with inline SVG for the hand-drawn illustration, then render it to PNG with headless Chrome: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --screenshot=<out.png> --window-size=1080,<height> <file.html>`. Open the PNG and check it against step 3.
+- **No image generation (Claude Code):** build the infographic as one self-contained HTML page with inline SVG for the hand-drawn illustration, then render it to PNG with headless Chrome: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --screenshot=<out.png> --window-size=1080,<height> <file.html>`. When a command sandbox blocks Chrome, use the Orca browser calls in `references/runbook.md`. Open the PNG and check it against step 3.
 
 Save the image (and the HTML, on the Claude path) where the user named, or in the current directory.
 

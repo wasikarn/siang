@@ -81,4 +81,11 @@ for k, v in checks.items():
 sys.exit(0 if all(checks.values()) else 1)
 PY
 
+bad_in=$(mktemp); printf '\377\376' > "$bad_in"
+for f in "$bad_in" "$bad_in.missing"; do
+  rc=0; out=$(python3 "$fix" --check "$f" 2>&1) || rc=$?
+  if [ "$rc" -eq 3 ] && [[ "$out" == "pua_fix: cannot read "* ]]; then echo "PASS unreadable input exits 3"; else echo "FAIL unreadable input: exit $rc $out"; fail=1; fi
+done
+rm -f "$bad_in"
+
 [ "$fail" -eq 0 ] || exit 1

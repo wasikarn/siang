@@ -290,6 +290,9 @@ for f in files:
 PY
 )
 if [[ -z "$out" ]]; then echo "PASS new cues quiet on examples, playbooks, SKILL and README files"; else echo "FAIL new cues fired:"; echo "$out"; fail=1; fi
+# An unreadable file is a one-line error with its own exit code, not a traceback.
+rc=0; out=$(python3 "$scan" "$root/no-such-file.md" 2>&1) || rc=$?
+if [[ $rc -eq 2 && "$out" == "scan: cannot read "* && "$out" != *Traceback* ]]; then echo "PASS missing file exits 2"; else echo "FAIL missing file: exit $rc $out"; fail=1; fi
 # The repo's own READMEs must scan clean: they are Thai prose this tool is meant to check.
 for f in README.md README.en.md; do
   out=$(python3 "$scan" "$root/$f")

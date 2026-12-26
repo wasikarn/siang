@@ -15,7 +15,7 @@
   - Item 2 exits 0 on a PDF that looks broken: check `wc -c < <out.txt>` first. An image-only PDF gives no text, and no text also passes.
   - `unmapped: U+F71B x1`, exit 2: those stay; the mapped ones are still fixed in item 3, which also exits 2.
   - `Incorrect password` from `pdftotext`: ask for an unlocked copy.
-  - `FileNotFoundError` in a traceback: a wrong path. Its exit code is 1 too, so read the message before you call it "fault found".
+  - `pua_fix: cannot read the input: ...`, exit 3: a wrong path, or the file is not UTF-8. Nothing was checked.
   - `can't open file '/scripts/...'`: `${CLAUDE_SKILL_DIR}` was empty, because the skill was read by path or the shell does not set it. Write `<skill>` out in full.
 - **Tested:** 2026-12-26, a text with 3 mapped glyphs, one with an unmapped glyph, a clean one, an image-only PDF and a locked PDF.
 

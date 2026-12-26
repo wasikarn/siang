@@ -7,7 +7,8 @@ private-use codepoints, so a PDF looks right but its extracted text is wrong.
 Usage: pua_fix.py [--check] [FILE ...]   (stdin when no FILE)
   fixed text goes to stdout, a one-line report to stderr.
   --check   report only; exit 1 when mapped PUA characters are present.
-Exit codes: 0 clean or fixed, 1 --check found PUA, 2 unmapped private-use characters remain.
+Exit codes: 0 clean or fixed, 1 --check found PUA, 2 unmapped private-use characters remain,
+3 the input cannot be read.
 
 Table: HarfBuzz hb-ot-shaper-thai.cc thai_pua_shape and OpenJDK ThaiShaping.cpp agree on every
 row; 15 rows were also read from the words of two real PDFs. U+F71B..U+F71D (inside the UPC range)
@@ -38,7 +39,11 @@ def leftover(text):
 def main(argv):
     check = "--check" in argv
     files = [a for a in argv if a != "--check"]
-    text = "".join(open(f, encoding="utf-8").read() for f in files) if files else sys.stdin.read()
+    try:
+        text = "".join(open(f, encoding="utf-8").read() for f in files) if files else sys.stdin.read()
+    except (OSError, UnicodeDecodeError) as e:
+        print("pua_fix: cannot read the input: %s" % e, file=sys.stderr)
+        return 3
     mapped = sum(1 for c in text if ord(c) in MAP)
     out = fix(text)
     left = leftover(out)

@@ -166,7 +166,11 @@ def scan(text):
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else "-"
-    text = sys.stdin.buffer.read().decode("utf-8") if src == "-" else open(src, encoding="utf-8").read()  # UTF-8 whatever the locale
+    try:
+        text = sys.stdin.buffer.read().decode("utf-8") if src == "-" else open(src, encoding="utf-8").read()  # UTF-8 whatever the locale
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"scan: cannot read {src}: {e}", file=sys.stderr)
+        sys.exit(2)
     hits = scan(text)
     for no, sec, label, found in hits:
         print(f"L{no}: {sec} {label}: {found}")

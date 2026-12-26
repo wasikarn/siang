@@ -10,7 +10,7 @@
 - **Check:** look at what it cannot see: `cue-sheet.md`, and for Thai the two `patterns-thai` files.
 - **If it fails:**
   - Zero hits on a file you know is bad: code blocks, blockquotes and frontmatter are skipped. Text pasted inside a fence is not scanned, so take the fence off first.
-  - `FileNotFoundError` or `UnicodeDecodeError`, exit 1: a wrong path, or the file is not UTF-8.
+  - `scan: cannot read <file>: ...`, exit 2: a wrong path, or the file is not UTF-8.
   - `can't open file '/scripts/...'`: `${CLAUDE_SKILL_DIR}` was empty, because the skill was read by path or the shell does not set it. Write `<skill>` out in full.
 - **Tested:** 2026-12-26, English and Thai lines with planted tells, a clean line, a file whose quote and fence each held a dash (neither counted), a missing and a non-UTF-8 file.
 
