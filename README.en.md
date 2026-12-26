@@ -121,6 +121,7 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 | `skills/whats-in-this/` | `SKILL.md` |
 | `skills/deep-questions/` | `SKILL.md` |
 | `skills/creative-writing/` | `SKILL.md` |
+| `skills/*/references/` | in every skill: `playbook.md` (when to use it, what to pair it with) and `runbook.md` (the calls, checks and fallbacks) |
 | `evals/` | 94 cases in `claude plugin eval` format, described in [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | the document-review procedure (formerly a skill) and `doc_check.py` |
 | `docs/eval-runs/` | archived eval run results ([README](docs/eval-runs/README.md)) |

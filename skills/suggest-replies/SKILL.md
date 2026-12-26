@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Draft 3 replies to the given message, each ready to send as is. The leading word is **register**: every reply matches the message's register (formal, casual, urgent or sensitive) and its language.
 
+Which skill fits and what to pair it with: `references/playbook.md`. The calls, checks and fallbacks: `references/runbook.md`. Open the section you need.
+
 ## 1. Read the message
 
 Pin these down:

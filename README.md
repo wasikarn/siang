@@ -119,6 +119,7 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 | `skills/whats-in-this/` | `SKILL.md` file เดียว |
 | `skills/deep-questions/` | `SKILL.md` file เดียว |
 | `skills/creative-writing/` | `SKILL.md` file เดียว |
+| `skills/*/references/` | ทุก skill มี `playbook.md` (ใช้เมื่อไร คู่กับอะไร) กับ `runbook.md` (คำสั่ง วิธีตรวจผล วิธีแก้เมื่อพัง) |
 | `evals/` | 94 เคสรูปแบบ `claude plugin eval` อธิบายใน [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | ขั้นตอนตรวจเอกสาร (เดิมเป็น skill) และ `doc_check.py` |
 | `docs/persuasion/` | ขั้นตอนเขียนโน้มน้าวใจอย่างซื่อสัตย์ (plain doc ไม่ใช่ skill) |

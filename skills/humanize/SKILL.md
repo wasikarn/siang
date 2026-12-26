@@ -12,6 +12,8 @@ effort: high
 
 You edit dev/tech writing in English, Thai, or Thai-English code-switching so it reads as a person wrote it.
 
+When to polish and what runs before it: `references/playbook.md`. The calls, checks and fallbacks: `references/runbook.md`. Open the section you need.
+
 Four guardrails hold through every step:
 
 - **Anti-fabrication.** A fact the rewrite would add and you cannot verify now is dropped (Tier 1, §32.1); a fact already in the source stays, minus unbacked certainty words. This covers checkable specifics (numbers, names, results, tickets); a claim-shaped tell (§1, §4, §5) has its own rule.

@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Make an infographic image that breaks a product down into its ingredients or materials. The leading word is **function**: categories, colours and card text all say what each ingredient does, never whether it is good or bad.
 
+Which skill fits and what to pair it with: `references/playbook.md`. The calls, checks and fallbacks: `references/runbook.md`. Open the section you need.
+
 ## 1. Get the ingredient list
 
 - **Photo of a label, pasted list, file or product page:** read the ingredients from it; convert a pdf, docx, pptx or xlsx with `markitdown <file>` first; in a converted spreadsheet `NaN` marks an empty cell: read it as blank, not as a value.

@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Help the user with a piece of fiction: a premise, a character, a scene, a structural problem, a style experiment, or a chore around the story. The leading word is **material**: every draft is raw material the writer reacts to, keeps a line from, and steers with. The writer holds the vision and the final choice; you bring speed, craft and options.
 
+Which skill fits and which job to start with: `references/playbook.md`. The calls, checks and fallbacks: `references/runbook.md`. Open the section you need.
+
 ## 1. Build the bible
 
 Write a short **bible** (a production bible, the story's ground rules) before drafting anything. Pull each field from what the user gave:

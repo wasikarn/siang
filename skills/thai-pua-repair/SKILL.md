@@ -7,6 +7,8 @@ description: "Thai PDF text repair. Use when text extracted from a Thai PDF show
 
 Old Windows UPC fonts (DilleniaUPC, AngsanaUPC, BrowalliaUPC, CordiaUPC) draw a raised tone mark or a tail-less ญ/ฐ with a private-use glyph, so the page looks right while the extracted text is wrong. `scripts/pua_fix.py` maps each glyph back to its standard Thai character. The table comes from HarfBuzz and OpenJDK shaping code, which agree on all 27 rows U+F700..U+F71A, and 15 rows were also read from real PDFs.
 
+Which skill fits and what to pair it with: `references/playbook.md`. The calls, checks and fallbacks: `references/runbook.md`. Open the section you need.
+
 ## Steps
 
 1. **Detect.** Extract the text: `pdftotext -enc UTF-8 <pdf> <out.txt>`, then run `python3 "${CLAUDE_SKILL_DIR}/scripts/pua_fix.py" --check <out.txt>`.

@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Teach the given concept or content so the learner understands it, not just reads it. The leading word is **scaffolding**: each idea rests on one the learner already has, and the support comes away once the idea stands.
 
+Which skill fits and what to pair it with: `references/playbook.md`. The calls, checks and fallbacks: `references/runbook.md`. Open the section you need.
+
 The learner is an adult who keeps the real terms: name each technical term and define it in plain words where it first appears. (For a child-level version in under 200 words, `/explain-simply` is the tool.)
 
 **Nothing given** (the request came with no text, file or URL; when it came with one, skip this paragraph and add no line about what you used): use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when a page open in Orca's browser in the current workspace fits, read it through the `orca-cli` skill (`orca tab list` without `--worktree all`) and say in one line which page you used; when there is no Orca, no open page there, or the page does not fit, skip this step without mentioning Orca, the browser or the skipped steps. Else the whole reply is one line that asks for the concept or content, and nothing else.

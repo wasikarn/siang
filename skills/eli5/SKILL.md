@@ -10,6 +10,8 @@ Explain like I'm someone who knows nothing about this topic, using a HTML artifa
 
 Topic: $ARGUMENTS
 
+Which skill fits and what to pair it with: `references/playbook.md`. The calls, checks and fallbacks: `references/runbook.md`. Open the section you need.
+
 - **Same language:** write in the topic's language. A Thai topic gives a Thai page, with technical terms kept in English as they are.
 - **Delivery:** in an Orca chat (`ORCA_CHAT_SCRATCH_DIR` is set), show the page with the `orca-native-chat:orca-chat-visuals` skill. Elsewhere, write one self-contained `.html` file (inline SVG and CSS, no external fetches) in the current directory and give its full path.
 

@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Summarize the given source as a short overview and up to 5 key takeaways. The leading word is **standalone**: a reader who never opens the source gets each takeaway in full from that one bullet.
 
+Which skill fits and what to pair it with: `references/playbook.md`. The calls, checks and fallbacks: `references/runbook.md`. Open the section you need.
+
 ## 1. Get the source
 
 - **Pasted text (a chat thread, notes, a transcript, code):** use it as given.
