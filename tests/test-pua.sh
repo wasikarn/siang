@@ -86,6 +86,8 @@ for f in "$bad_in" "$bad_in.missing"; do
   rc=0; out=$(python3 "$fix" --check "$f" 2>&1) || rc=$?
   if [ "$rc" -eq 3 ] && [[ "$out" == "pua_fix: cannot read "* ]]; then echo "PASS unreadable input exits 3"; else echo "FAIL unreadable input: exit $rc $out"; fail=1; fi
 done
+printf 'a\r\n\357\234\212\r\n' > "$bad_in"
+if [ "$(python3 "$fix" "$bad_in" 2>/dev/null | xxd -p)" = "$(printf 'a\r\n\340\271\210\r\n' | xxd -p)" ]; then echo "PASS CRLF line ends stay"; else echo "FAIL CRLF line ends changed"; fail=1; fi
 rm -f "$bad_in"
 
 [ "$fail" -eq 0 ] || exit 1

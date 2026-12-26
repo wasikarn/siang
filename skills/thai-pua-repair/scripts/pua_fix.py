@@ -40,7 +40,7 @@ def main(argv):
     check = "--check" in argv
     files = [a for a in argv if a != "--check"]
     try:
-        text = "".join(open(f, encoding="utf-8").read() for f in files) if files else sys.stdin.read()
+        text = "".join(open(f, encoding="utf-8", newline="").read() for f in files) if files else sys.stdin.read()
     except (OSError, UnicodeDecodeError) as e:
         print("pua_fix: cannot read the input: %s" % e, file=sys.stderr)
         return 3
