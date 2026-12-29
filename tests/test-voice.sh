@@ -28,6 +28,12 @@ check "a.txt has 3 sentences (. and ! end one, a newline ends one)" 'j["samples"
 python3 "$vs" "$work/a.txt" "$work/b.txt" > "$work/out.json"
 check "two samples are provisional"            'j["provisional"] is True'
 
+if [ -x /usr/bin/python3 ]; then  # Python 3.9 on macOS
+  /usr/bin/python3 "$vs" "$work/a.txt" "$work/b.txt" > "$work/system.json" || true
+  if python3 -c 'import json,sys; a,b=(json.load(open(p)) for p in sys.argv[1:]); sys.exit(a != b)' "$work/out.json" "$work/system.json" 2>/dev/null; then
+    echo "PASS same result on /usr/bin/python3"; else echo "FAIL no result or another result on /usr/bin/python3"; fail=1; fi
+fi
+
 printf 'ปรับ config แล้วนะครับ\nรัน test ผ่านเลย\n' > "$work/th.txt"
 python3 "$vs" "$work/th.txt" > "$work/out.json"
 check "Thai particle counted"                  'j["samples"][next(iter(j["samples"]))]["particles"]["นะ"] == 1'

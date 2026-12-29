@@ -50,7 +50,7 @@ LEAD, MARK = "\u0e40-\u0e44", "\u0e30-\u0e3a\u0e45-\u0e4e"
 PART_ALT = "|".join(sorted(PARTICLES, key=len, reverse=True))
 PART_RUN = re.compile(rf"(?<![{LEAD}])(?:{PART_ALT})+(?![{MARK}])")
 BEFORE_THAI = {"ครับ", "ค่ะ", "ฮะ", "จ้า", "จ้ะ", "เนอะ", "หรอก", "นะ"}
-HEDGE_RX = {h: re.compile(rf"(?<![{LEAD}]){re.escape(h).replace(chr(92) + ' ', r'\s*')}(?![{MARK}])"  # มากๆ = มาก ๆ
+HEDGE_RX = {h: re.compile(rf"(?<![{LEAD}])" + re.escape(h).replace("\\ ", r"\s*") + rf"(?![{MARK}])"  # มากๆ = มาก ๆ
                          if THAI.search(h) else rf"\b{re.escape(h)}\b")
             for h in HEDGES_EN + HEDGES_TH}
 
