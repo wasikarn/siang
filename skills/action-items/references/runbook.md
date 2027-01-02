@@ -1,6 +1,6 @@
 # action-items Runbook
 
-`<tmp>` is a new folder from `mktemp -d`; delete it at the end. `orca` means `"${ORCA_CLI_COMMAND:-orca}"`.
+`<tmp>` is a new folder from `mktemp -d`; delete it at the end. `orca` means `"${ORCA_CLI_COMMAND:-orca}"`. `<skill>` is the folder that holds `SKILL.md`, written out in full.
 
 ## R1. Get the source
 
@@ -11,10 +11,11 @@
 - **Expect:** exit 0 and readable text. `No browser tabs open in the selected worktree` also exits 0 and means there is no page to use.
 - **Check:** the first and last commitments you can see in the file are in the text.
 - **If it fails:**
-  - Word comments are missing from the output: `markitdown` drops them; the command is in `../SKILL.md`, in the Document paragraph.
+  - Word comments are missing from the output: `markitdown` drops them; run `python3 <skill>/scripts/docx_comments.py <file.docx>`. `no comments` and exit 0 means the file has none; exit 2 means it cannot be read.
+  - `can't open file '/scripts/...'`: `${CLAUDE_SKILL_DIR}` was empty, because the skill was read by path or the shell does not set it. Write `<skill>` out in full.
   - The text reads as if tracked changes were accepted: deletions are gone, insertions are in. Say so when a task or date depends on one.
   - An old `.doc`, an image-only PDF, a wrong path or garbled Thai: the table in R1 of `../../summarize-as-text/references/runbook.md`.
-- **Tested:** 2026-12-26, `markitdown` on a docx with a comment and tracked changes, on an xlsx and on a pptx with notes; the `unzip` line; both `orca browser` calls. **Not run:** the skill itself.
+- **Tested:** 2026-12-26, `markitdown` on a docx with a comment and tracked changes, on an xlsx and on a pptx with notes; `docx_comments.py` on 2027-01-02, on 23 files saved by Word or LibreOffice with replies and resolved threads; the skill on a Word file with replies and a resolved thread; both `orca browser` calls.
 
 ## R2. Turn relative dates into dates
 

@@ -115,7 +115,7 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 | `skills/explain-simply/` | `SKILL.md` |
 | `skills/eli5/` | `SKILL.md` |
 | `skills/create-outline/` | `SKILL.md` |
-| `skills/action-items/` | `SKILL.md` |
+| `skills/action-items/` | `SKILL.md`, `scripts/docx_comments.py` |
 | `skills/break-it-down/` | `SKILL.md` |
 | `skills/summarize-as-text/` | `SKILL.md` |
 | `skills/whats-in-this/` | `SKILL.md` |
@@ -165,6 +165,7 @@ bash tests/test-scan.sh
 bash tests/test-voice.sh
 bash tests/test-doc-check.sh
 bash tests/test-summary-check.sh
+bash tests/test-docx-comments.sh
 bash tests/test-leakage.sh
 bash tests/test-pua.sh
 bash tests/test-pua-pdf.sh        # skips without pikepdf and pdftotext
