@@ -26,8 +26,9 @@ Pin these down:
 - **Scope:** what it covers, and its limits.
 - **Prerequisites:** what the learner must already know.
 - **Stumbling blocks:** where learners usually get stuck or go wrong.
+- **Facts to look up:** what a status, flag or error means, and any advice that changes a live system. Read the primary source (the spec, the vendor's docs, `--help`) for each before you write.
 
-Done when the prerequisites and stumbling blocks are each a concrete list.
+Done when the prerequisites and stumbling blocks are each a concrete list, and each fact to look up was read in a source this session or is marked as from memory; the reply says which in one line at the end, before the follow-up question.
 
 ## 2. Plan the order
 

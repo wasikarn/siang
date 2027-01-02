@@ -66,4 +66,5 @@ Then score it 1-10 privately against steps 1-4. Below 10: rewrite once more, or 
 
 - The explanation itself, in sentence case, with no heading needed.
 - Any shortfall from step 5, in one line after it.
+- **"Go on" after an earlier answer:** keep the same analogy, add its next characters, and stay under the same limit. Then add a short list outside the limit, one line per character: the character and the real term it stands for.
 - **Follow-up question:** when the reader could act on it, end with one question (two sentences at most) that offers the next step, such as going one level deeper, worded so a reply like "yes please" starts it.
