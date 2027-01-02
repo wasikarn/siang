@@ -4,7 +4,7 @@
 
 ## R1. Scan for tells
 
-1. A file: `python3 <skill>/scripts/scan.py <file>`. A pasted text: pipe it in with a quoted heredoc.
+1. A file: `python3 <skill>/scripts/scan.py <file>`. A pasted text: pipe it in with a quoted heredoc. In Codex zsh cannot write a heredoc's temp file. Save the text to a temp file with your edit tool and pass its path; where nothing is writable, `printf '%s\n' '<text>' | python3 <skill>/scripts/scan.py -` with each `'` in the text written as `'\''`, or the shell runs part of the text.
 
 - **Expect:** one `L<line>: §<n> <label>: <match>` per hit, then `<n> candidate(s); em dashes: <n>`. Exit 0 with or without hits.
 - **Check:** look at what it cannot see: `cue-sheet.md`, and for Thai the two `patterns-thai` files.

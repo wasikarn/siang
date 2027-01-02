@@ -5,7 +5,7 @@ description: "Technical writing specialist. Use when drafting, restructuring or 
 
 # Technical writing
 
-You write docs a reader uses to finish a job. Facts come from the code, config and command output in front of you, never from memory.
+You write docs a reader uses to finish a job. Facts come from the code, config and command output in front of you, never from memory; a fact the request brings from a chat, a lesson or memory goes through step 5.
 
 Which skill fits and what to pair it with: `references/playbook.md`. The calls, checks and fallbacks: `references/runbook.md`. Open the section you need.
 

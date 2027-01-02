@@ -3,10 +3,12 @@
 
 One block per thread: [open] or [resolved], author, date, the text it is attached to, the comment, then its replies.
 Word keeps replies and the resolved mark in word/commentsExtended.xml, linked by the id of a comment's last paragraph.
-Exit 0 (also when there are no comments), 2 when the file cannot be read, 64 on wrong usage."""
+Exit 0 (also when there are no comments), 2 when it is not a Word file or cannot be read, 64 on wrong usage."""
+import re
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
 
 
 def name(key):  # transitional and strict files use different namespaces, so compare local names only
@@ -17,40 +19,70 @@ def attr(el, key):
     return next((v for k, v in el.attrib.items() if name(k) == key), None)
 
 
-def text(el):
-    paras = [''.join(t.text or '' for t in p.iter() if name(t.tag) == 't') for p in el.iter() if name(p.tag) == 'p']
-    return ' '.join(' '.join(paras).split())
+def walk(el):  # skip deleted and moved-away text, and the Fallback copy of a text box, but never the end of a comment's range
+    yield el
+    for child in el:
+        if name(child.tag) in ('Fallback', 'del', 'moveFrom'):
+            yield from (e for e in child.iter() if name(e.tag).startswith('commentRange'))
+        else:
+            yield from walk(child)
+
+
+def piece(el):
+    tag = name(el.tag)
+    if tag == 't':
+        return el.text or ''
+    return {'noBreakHyphen': '-', 'p': '\n', 'br': '\n', 'cr': '\n', 'tab': ' ', 'ptab': ' ', 'sym': ' '}.get(tag, '')
+
+
+def lines(s):  # one output line per comment: ' / ' marks where a line or paragraph ended
+    return ' / '.join(' '.join(x.split()) for x in s.split('\n') if x.strip())
 
 
 def threads(path):
-    with zipfile.ZipFile(path) as z:
-        parts = set(z.namelist())
-        root = {p: ET.fromstring(z.read(f'word/{p}.xml')) if f'word/{p}.xml' in parts else ()
-                for p in ('document', 'comments', 'commentsExtended')}
+    with zipfile.ZipFile(path) as z:  # part names differ between writers (document2.xml), so find a part by its content type
+        override, default = {}, {}
+        for o in ET.fromstring(z.read('[Content_Types].xml')):
+            kind = attr(o, 'ContentType') or ''
+            if attr(o, 'PartName'):
+                override[attr(o, 'PartName').lstrip('/').lower()] = kind
+            else:
+                default[(attr(o, 'Extension') or '').lower()] = kind
+
+        def part(pattern):
+            for n in z.namelist():
+                low = n.lower()
+                if low != '[content_types].xml' and '/glossary/' not in low and re.search(pattern, override.get(low, default.get(low.rsplit('.', 1)[-1], ''))):
+                    return ET.fromstring(z.read(n))
+        main = part(r'word.*\.main\+xml$')
+        if main is None:
+            raise ValueError('not a Word file')
+        bodies = [main, part(r'\.footnotes\+xml$'), part(r'\.endnotes\+xml$')]
+        found, extended = part(r'wordprocessingml\.comments\+xml$'), part(r'\.commentsExtended\+xml$')
     comments, by_para, anchors, active = {}, {}, {}, set()
-    for c in root['comments']:
+    for c in found if found is not None else ():
         cid = attr(c, 'id')
         comments[cid] = dict(author=attr(c, 'author') or 'unknown', date=(attr(c, 'date') or 'no date')[:10],
-                             text=text(c) or '(no text)', parent=None, done=False, replies=[])
+                             text=lines(''.join(map(piece, walk(c)))) or '(no text)', parent=None, done=False, replies=[])
         for p in c.iter():
             if name(p.tag) == 'p' and attr(p, 'paraId'):
                 by_para[attr(p, 'paraId')] = cid
-    for e in root['commentsExtended']:
+    for e in extended if extended is not None else ():
         cid = by_para.get(attr(e, 'paraId'))
         if cid:
             comments[cid]['done'] = attr(e, 'done') in ('1', 'true', 'on')
             comments[cid]['parent'] = by_para.get(attr(e, 'paraIdParent'))
-    for el in root['document'].iter() if len(root['document']) else ():
+    for el in (el for body in bodies if body is not None for el in walk(body)):
         tag = name(el.tag)
         if tag == 'commentRangeStart':
             active.add(attr(el, 'id'))
         elif tag == 'commentRangeEnd':
             active.discard(attr(el, 'id'))
-        elif tag == 't':
+        else:
             for cid in active:
-                anchors[cid] = anchors.get(cid, '') + (el.text or '')
+                anchors[cid] = anchors.get(cid, '') + piece(el)
     for cid, c in comments.items():
-        c['on'] = ' '.join(anchors.get(cid, '').split())
+        c['on'] = lines(anchors.get(cid, ''))
         if c['parent'] in comments and c['parent'] != cid:
             comments[c['parent']]['replies'].append(c)
         else:
@@ -74,7 +106,7 @@ if __name__ == '__main__':
         sys.exit(64)
     try:
         found = threads(sys.argv[1])
-    except (OSError, zipfile.BadZipFile, ET.ParseError) as e:
+    except (OSError, zipfile.BadZipFile, zlib.error, ET.ParseError, LookupError, ValueError, EOFError, RuntimeError) as e:
         print(f'docx_comments: cannot read {sys.argv[1]}: {e}', file=sys.stderr)
         sys.exit(2)
     for c in found:

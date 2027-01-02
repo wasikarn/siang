@@ -22,5 +22,6 @@
   | `preamble`, `code-fence` | you piped the reply around the summary too: send the summary alone |
   | `too-long` | cut key points before decisions, actions or open questions |
 
-  - `can't open file '/scripts/...'`: `${CLAUDE_SKILL_DIR}` was empty, because the skill was read by path or the shell does not set it. Write `<skill>` out in full.
+  - `can't create temp file for here document`, or `Command denied by sandbox` on a heredoc: zsh in the Codex sandbox cannot write its temp file. Save the text to a temp file with your edit tool and pass its path; where nothing is writable, `printf '%s\n' '<text>' | python3 <skill>/scripts/summary_check.py -` with each `'` in the text written as `'\''`, or the shell runs part of the text. The same for `scan.py`.
+  - `can't open file '/scripts/...'` or `'/../action-items/...'` (exit 2 too, so read the message): `${CLAUDE_SKILL_DIR}` was empty, because the skill was read by path or the shell does not set it. Write `<skill>` out in full.
 - **Tested:** 2026-12-26, a clean summary (exit 0), one with 3 planted faults (exit 1, all 3 named), a heredoc and a missing file (exit 2). The rows not planted come from the script. **Not run:** the skill itself.

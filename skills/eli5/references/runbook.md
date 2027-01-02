@@ -15,4 +15,4 @@
   - No topic after `/eli5`: ask for one in a single line.
   - Chrome from the command line fails with `Failed to create a ProcessSingleton`: a command sandbox blocks it; use item 3.
   - No Orca, or the shell does not start: say the page was not looked at.
-- **Tested:** 2026-12-26, items 1 to 3 on a small local page with Thai text. 2027-01-02, the skill in a headless Claude Code run outside Orca ("DNS คืออะไร"): one Thai page, no outside fetch. That run skipped item 3; done afterwards by hand, it showed an arrowhead almost on a label and a half-empty box. **Not run:** the skill in Codex.
+- **Tested:** 2026-12-26, items 1 to 3 on a small local page with Thai text. 2027-01-02, the skill in a headless Claude Code run outside Orca ("DNS คืออะไร"): one Thai page, no outside fetch. That run skipped item 3; done afterwards by hand, it showed an arrowhead almost on a label and a half-empty box. **Not run:** item 4 in an Orca chat, and the skill in Codex.

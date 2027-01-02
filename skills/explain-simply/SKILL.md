@@ -58,7 +58,7 @@ Check the draft against these limits:
 - 3-5 short paragraphs.
 - Under 200 words. Thai has no spaces between words, so for Thai count with `wc -m` and stay under about 700 characters.
 - At least one concrete analogy.
-- Every word is one a 5-year-old knows, except a term the user asked about, named once.
+- Every word is one a 5-year-old knows, except a term the user asked about, named once, and the real terms in the list of a "go on" answer (step 6).
 
 Then score it 1-10 privately against steps 1-4. Below 10: rewrite once more, or name the shortfall in a line after the explanation (the source is too thin, the source could not be read, the idea cannot shrink to this size without losing its core). The score stays private.
 
