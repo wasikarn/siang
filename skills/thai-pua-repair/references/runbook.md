@@ -34,4 +34,4 @@
   - `invalid password`: a locked PDF; ask for an unlocked copy.
   - Exit 64 with the usage text: it takes exactly 2 file names.
   - `Fontconfig error: No writable cache directories` from `pdftoppm`: a sandbox warning; the pages are still written.
-- **Tested:** 2026-12-26, all 4 calls on a one-page PDF built with a private-use text map: same text, same picture. Each failure above was seen in a run. **Not run:** a real UPC-font PDF, and the skill itself.
+- **Tested:** 2026-12-26, all 4 calls on a one-page PDF built with a private-use text map: same text, same picture. Each failure above was seen in a run. 2027-01-02, the skill with Sonnet on an image-only PDF: right, 2 of 2. **Not run:** a real UPC-font PDF.

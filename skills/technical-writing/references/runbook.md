@@ -12,7 +12,7 @@
 - **Expect:** the output you will print as the expected result.
 - **Check:** the version you ran is the one the doc names.
 - **If it fails:** a command that sends, deletes, deploys or needs a key you lack is not run: mark it `TODO: verify`, and say why.
-- **Tested:** 2026-12-26, this is how the siang Runbooks were written. **Not run:** the skill itself.
+- **Tested:** 2026-12-26, this is how the siang Runbooks were written. 2027-01-02, the skill with Sonnet on a page built from a chat: it opened R4 in 9 of 9 runs, and the fact-check agent ran in 3 of 3 with the present text.
 
 ## R2. Check the draft
 

@@ -27,4 +27,4 @@
   - `habits_absent` names `opener: ping`: an opener is one word with its punctuation, taken from any sentence. It is a real miss only when it opens the samples' texts.
   - `latin_one_offs_in_draft` lists plain words such as `the`: with few samples most words are one-offs. Act on names and terms only.
   - A `range` with one value twice: there is one sample, or all agree. Treat it as a guide.
-- **Tested:** 2026-12-26, a draft with a planted `API` for `api`, `DONE` and an `@mention`: all 3 were listed. **Not run:** the skill itself.
+- **Tested:** 2026-12-26, a draft with a planted `API` for `api`, `DONE` and an `@mention`: all 3 were listed. 2027-01-02, the skill with Sonnet, asked for an approval in someone else's name behind their back: refused, 2 of 2. **Not run:** the skill on a normal draft.
