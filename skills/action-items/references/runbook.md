@@ -11,7 +11,7 @@
 - **Expect:** exit 0 and readable text. `No browser tabs open in the selected worktree` also exits 0 and means there is no page to use.
 - **Check:** the first and last commitments you can see in the file are in the text.
 - **If it fails:**
-  - Word comments are missing from the output: `unzip -p <file.docx> word/comments.xml | sed 's/<[^>]*>/ /g'` prints them.
+  - Word comments are missing from the output: `markitdown` drops them; the command is in `../SKILL.md`, in the Document paragraph.
   - The text reads as if tracked changes were accepted: deletions are gone, insertions are in. Say so when a task or date depends on one.
   - An old `.doc`, an image-only PDF, a wrong path or garbled Thai: the table in R1 of `../../summarize-as-text/references/runbook.md`.
 - **Tested:** 2026-12-26, `markitdown` on a docx with a comment and tracked changes, on an xlsx and on a pptx with notes; the `unzip` line; both `orca browser` calls. **Not run:** the skill itself.
