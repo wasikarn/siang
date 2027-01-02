@@ -35,7 +35,7 @@ a sentence. If the task matches a skill's description, Claude picks it on its ow
 | `siang:personal-voice` | you want writing that sounds like you | builds a voice profile from your own samples, then drafts in it |
 | `siang:technical-writing` | you need a README, how-to, tutorial, reference page, runbook, ADR or release note | writes so the reader can finish the task; facts come from code and real command output |
 | `siang:thai-summary` | you ask for a meeting, document or work session summarised in Thai | writes the same five sections in the same order every time, then checks them with `summary_check.py` |
-| `siang:executive-summary` | you type `/executive-summary` to cut content down to a short, direct executive tone (typed-only) | rewrites it bottom line up front and reports how many words it saved |
+| `siang:executive-summary` | you type `/executive-summary` to cut content down to a short, direct executive tone (typed-only) | rewrites it bottom line up front and reports how many words it saved, and lists what the open comments of a Word file leave unsettled |
 | `siang:friendly-tone` | you type `/friendly-tone` to make text warmer and more empathetic (typed-only) | rewrites it in a friendlier tone with the same message and actions, then lists what was softened |
 | `siang:shorten-text` | you type `/shorten-text` to cut a text to about half its words (typed-only) | cuts repeats, filler and extra examples while keeping meaning, order and voice, then reports the count and what was cut |
 | `siang:suggest-replies` | you type `/suggest-replies` to get drafts for answering a message (typed-only) | drafts 3 ready-to-send replies (brief, thorough, diplomatic) in the message's language and register |

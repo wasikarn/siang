@@ -4,7 +4,7 @@
 
 ## R1. Get the source
 
-1. File: `markitdown <file> > <tmp>/source.md`.
+1. File: `markitdown <file> > <tmp>/source.md`. A `.docx`: also `python3 <skill>/../action-items/scripts/docx_comments.py <file.docx>` for its comments.
 2. Open page in Orca, only when nothing was given: `orca browser tab list`, then `orca browser get --what text --selector body`.
 3. Pasted text: save it to `<tmp>/source.md` when R2 has to count or search it.
 
@@ -13,12 +13,14 @@
 - **If it fails:**
   - `NaN` and `Unnamed: 1` in a sheet are placeholders for empty cells. The count in R2 already leaves them out.
   - A workbook with several sheets, hidden ones included, comes out as one `## <sheet>` part each: say which sheet you used.
+  - The comment script prints `no comments`, exit 0: the file has none; leave the comments part out.
+  - The comment script exits 2: not a Word file, or it cannot be read; say in the comments part that they were not read.
   - An old `.doc`, an image-only PDF, a wrong path or garbled Thai: the table in R1 of `../../summarize-as-text/references/runbook.md`.
-- **Tested:** 2026-12-26, `markitdown` on a docx and on xlsx files with blank cells and with a hidden sheet; both `orca browser` calls. **Not run:** the skill itself.
+- **Tested:** 2026-12-26, `markitdown` on a docx and on xlsx files with blank cells and with a hidden sheet; both `orca browser` calls. 2027-01-02, the skill with Haiku on a Word file with 6 comment threads (English and Thai), on the same file without comments, and on one whose comments cannot be read. **Not run:** the skill on a spreadsheet.
 
 ## R2. Count both texts
 
-1. Save the rewrite to `<tmp>/new.md`.
+1. Save the rewrite to `<tmp>/new.md`, without the comments part.
 2. Run the count command of `../SKILL.md` § 4 on `source.md` and on `new.md`. Use the `wc -m` form when the text is Thai.
 3. Work out Z as `(X - Y) / X * 100`.
 

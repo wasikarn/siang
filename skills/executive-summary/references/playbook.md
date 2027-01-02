@@ -21,6 +21,7 @@ The user typed this skill, so run it. When another row fits better, say so in th
 | A report or memo with one conclusion | short paragraphs, conclusion first |
 | Options or parallel points | bullets, with the recommended option first |
 | A spreadsheet | write what the numbers mean; keep blank fields as `../SKILL.md` says (R1) |
+| A Word file under review | the rewrite from the document, then what its open comments leave unsettled in their own part (R1) |
 | No conclusion in the source | open on what is known and what is undecided; do not invent a recommendation, and say so in the note |
 | Hedges that carry real doubt ("2 of 3 tests passed") | keep the fact, cut only the empty hedge |
 

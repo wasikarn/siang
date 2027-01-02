@@ -12,7 +12,7 @@ Which skill fits and what to pair it with: `references/playbook.md`. The calls, 
 
 **Nothing given** (the request came with no text, file or URL; when it came with one, skip this paragraph and add no line about what you used): use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when a page open in Orca's browser in the current workspace fits, read it through the `orca-cli` skill (`orca tab list` without `--worktree all`) and say in one line which page you used; when there is no Orca, no open page there, or the page does not fit, skip this step without mentioning Orca, the browser or the skipped steps. Else the whole reply is one line that asks for the content, and nothing else.
 
-**Document (pdf, docx, pptx, xlsx):** convert it with `markitdown <file>` first; in a converted spreadsheet `NaN` marks an empty cell: read it as blank, not as a value. When a field you keep for other rows is blank in one row, say so in a few words ("stock not listed") instead of dropping it, and never write it as 0.
+**Document (pdf, docx, pptx, xlsx):** convert it with `markitdown <file>` first; in a converted spreadsheet `NaN` marks an empty cell: read it as blank, not as a value. When a field you keep for other rows is blank in one row, say so in a few words ("stock not listed") instead of dropping it, and never write it as 0. `markitdown` drops the comments of a `.docx`, so read them too: `python3 "${CLAUDE_SKILL_DIR}/../action-items/scripts/docx_comments.py" <file.docx>` prints each thread: its state, the text it is attached to, the comment and its replies, with ` / ` where a line ended; a later reply can change the owner or the date.
 
 ## 1. Find the point
 
@@ -53,11 +53,15 @@ I've shortened the content and focused on key concepts. Z% fewer words (X vs. Y)
 
 <rewritten text>
 
+**Still open in the comments**
+- **<short label>:** <what is not settled, owner, date>
+
 <follow-up question>
 ```
 
 - **Not shorter:** when the rewrite has as many words as the source or more, the first line reads "This is already short; the rewrite is not shorter (X vs. Y words)." instead.
 - **Note line:** include it when the source is long enough for the count to mean something. Add any shortfall from step 3 to it.
+- **Still open in the comments:** this part only for a Word file with `[open]` threads, in 3 bullets at most: first the ones that could change the decision or a number in the rewrite (a figure not confirmed, a legal check not done), then work with a date. End with one line that counts the open threads you left out, if any. Leave out `[resolved]` threads. When the script exits non-zero, the comments were not read: say so here. Keep this part out of the word count, and keep the rewritten text about the document itself.
 - **Sentence case:** titles, labels and bullet labels capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.
 - **Follow-up question:** when the reader could act on the content, end with one question (two sentences at most) that offers the next step, worded so a reply like "yes please" starts it.
