@@ -41,6 +41,8 @@ Read the draft as its recipient. It should sound genuine: plain warmth, no gushi
 
 ## 4. Reply
 
+Give the result in the reply only: leave the source file as it is, unless the user asks you to change or save the file.
+
 Reply in this shape:
 
 ```

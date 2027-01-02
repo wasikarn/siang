@@ -45,6 +45,8 @@ Score the result 1-10 privately against steps 2-3. Below 10: cut or restore once
 
 ## 5. Reply
 
+Give the result in the reply only: leave the source file as it is, unless the user asks you to change or save the file.
+
 Reply in this shape:
 
 ```

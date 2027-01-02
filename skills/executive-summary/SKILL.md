@@ -44,6 +44,8 @@ Score the draft 1-10 against step 2, privately. Below 10: rewrite once more, or 
 
 Count words on the source and on the rewrite with `sed -e '/^ *|[-:| ]*$/d' -e 's/|/ /g' -e 's/NaN//g' -e 's/Unnamed: [0-9]*//g' <file> | wc -w`, which leaves out Markdown table pipes, separator rows and `NaN`. Thai has no spaces between words, so count Thai with `sed -e '/^ *|[-:| ]*$/d' -e 's/ *| *//g' -e 's/NaN//g' -e 's/Unnamed: [0-9]*//g' <file> | wc -m` and say "characters" instead of "words".
 
+Give the result in the reply only: leave the source file as it is, unless the user asks you to change or save the file.
+
 Reply in this shape:
 
 ```
