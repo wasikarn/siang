@@ -30,6 +30,7 @@ Target 50% fewer words. Work through these in order:
 - **Qualifiers:** cut qualifiers the claim stands without.
 - **Examples:** drop an example when the point is already clear; when several make the same point, keep the strongest one.
 - **Explanations:** compress a long explanation into a short summary of it.
+- **Same ask:** a question stays a question and a request still asks for the same thing: "let me know if the room is free" becomes "Is the room free?", not "Book the room".
 
 Done when every item of the core message is still there and the next cut would remove one of them.
 

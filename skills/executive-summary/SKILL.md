@@ -32,6 +32,7 @@ Done when you can state the core point and the ask in one sentence each.
 - **Plain claims:** state claims directly, without hedges (might, perhaps, arguably, it seems, somewhat).
 - **Tight wording:** shorten wordy phrases ("in order to" → "to") and cut words that carry no meaning. Target up to 60% fewer words than the source, with the core point, ask and scope intact.
 - **Bullets when they scan better:** use short bullets only when the source suits them (lists, options, parallel points). Start each bullet with a short bold label, then the explanation.
+- **Same ask:** a question stays a question and a request still asks for the same thing: "let me know if the room is free" becomes "Is the room free?", not "Book the room".
 - **Same language:** write in the source's language.
 
 Done when every rule above holds and nothing the core point, ask or scope needs was cut.
