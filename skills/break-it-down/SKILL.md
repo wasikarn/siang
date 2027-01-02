@@ -73,6 +73,7 @@ Score the lesson 1-10 privately against steps 1-3. Below 10: revise once more, o
 <self-check criteria>
 ```
 
+- **Label language:** write every fixed line, heading and label of the shape above, and the follow-up question, in the language the user asks for, else the one they write the request in, else (a bare command) the source's. The content keeps the source's language unless the user asks for another. In Thai: "พื้นฐาน", "ต่อยอดทีละขั้น", "หัวใจของเรื่อง", "เรื่องที่มักเข้าใจผิด", "ทำไมเรื่องนี้สำคัญ", "เช็คความเข้าใจ"; the fixed openings of step 3: "หัวใจของเรื่องคือ...", "หลายคนเข้าใจผิดว่า...", "คุณเข้าใจเรื่องนี้แล้วเมื่อ...".
 - **Sentence case:** headings and labels capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words around the technical terms.
 - **Follow-up question:** end with one question (two sentences at most) that offers the next step, such as a practice exercise or the next concept up, worded so a reply like "yes please" starts it.

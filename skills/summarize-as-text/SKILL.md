@@ -66,6 +66,7 @@ Then score the summary 1-10 privately against steps 2-3. Below 10: revise once m
 - **Comments:** this part only for a Word file with comments, in 3 sentences at most, with the threads that change what a reader does first. A `[resolved]` thread is closed: count it, do not list it as work. When the script exits non-zero, the comments were not read: say so here. The takeaways stay about the document itself.
 
 - **Note:** one line after the takeaways when the source was partial, behind a login, or a shortfall from step 4 applies.
+- **Label language:** write every fixed line, heading and label of the shape above, and the follow-up question, in the language the user asks for, else the one they write the request in, else (a bare command) the source's. The content keeps the source's language unless the user asks for another. In Thai: "ภาพรวม", "ประเด็นสำคัญ", "Comment ในเอกสาร".
 - **Sentence case:** headings and labels capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.
 - **Follow-up question:** when the reader could act on the summary, end with one question (two sentences at most) that offers the next step, worded so a reply like "yes please" starts it.

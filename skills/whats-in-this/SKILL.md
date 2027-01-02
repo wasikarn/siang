@@ -53,4 +53,5 @@ Done when the image shows every ingredient from step 2 with correct spelling and
 - The image, or its full path.
 - **Source:** where the ingredient list came from (a link, "label photo" or "pasted list").
 - **Note:** one line for anything incomplete (an unreadable label, an ingredient whose role you could not find).
+- **Label language:** write the labels in the language the user asks for, else the one they write the request in. In Thai: "ที่มา", "หมายเหตุ".
 - **Follow-up question:** when useful, end with one question (two sentences at most) that offers the next step, such as a version in another language or a side-by-side with a similar product, worded so a reply like "yes please" starts it.

@@ -50,7 +50,7 @@ Score the set 1-10 privately against steps 1-2. Below 10: revise once more, or n
 
 ## 4. Reply
 
-Reply in this shape, in the user's language:
+Reply in this shape:
 
 ```
 **Assumed:** <one line: the bible fields you filled in yourself>
@@ -67,5 +67,6 @@ Reply in this shape, in the user's language:
 - **Assumed:** drop the line when the user gave every field.
 - **Most alive:** pick one. The next turn builds on what the writer keeps, so point at the strongest seed.
 - **Ideas file:** a short list the writer can paste into a running file of unused ideas; drop it when nothing is left over.
+- **Label language:** write every fixed line, heading and label of the shape above, and the follow-up question, in the language the user asks for, else the one they write the request in, else (a bare command) the source's. The story itself stays in the language the user wants it in. In Thai: "สิ่งที่สมมติไว้", "จุดที่น่าต่อยอดที่สุด", "คลังไอเดีย".
 - **Sentence case:** headings and labels capitalise only the first word and proper nouns.
 - **Follow-up question:** end with one question (two sentences at most) that offers the next step, such as expanding the most alive seed, worded so a reply like "yes please" starts it.

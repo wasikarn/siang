@@ -74,6 +74,7 @@ Reply in this shape:
 ```
 
 - **Note:** one line after the outline for a topic-only outline or any shortfall from step 5.
+- **Label language:** write every fixed line, heading and label of the shape above, and the follow-up question, in the language the user asks for, else the one they write the request in, else (a bare command) the source's. The content keeps the source's language unless the user asks for another. In Thai: "ประโยค thesis", "บทสรุป".
 - **Sentence case:** headings and points capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.
 - **Follow-up question:** when the reader could act on it, end with one question (two sentences at most) that offers the next step, such as drafting one section, worded so a reply like "yes please" starts it.

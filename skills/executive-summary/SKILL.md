@@ -44,7 +44,7 @@ Score the draft 1-10 against step 2, privately. Below 10: rewrite once more, or 
 
 Count words on the source and on the rewrite with `sed -e '/^ *|[-:| ]*$/d' -e 's/|/ /g' -e 's/NaN//g' -e 's/Unnamed: [0-9]*//g' <file> | wc -w`, which leaves out Markdown table pipes, separator rows and `NaN`. Thai has no spaces between words, so count Thai with `sed -e '/^ *|[-:| ]*$/d' -e 's/ *| *//g' -e 's/NaN//g' -e 's/Unnamed: [0-9]*//g' <file> | wc -m` and say "characters" instead of "words".
 
-Reply in this shape, in the source's language:
+Reply in this shape:
 
 ```
 I've shortened the content and focused on key concepts. Z% fewer words (X vs. Y).
@@ -62,6 +62,7 @@ I've shortened the content and focused on key concepts. Z% fewer words (X vs. Y)
 - **Not shorter:** when the rewrite has as many words as the source or more, the first line reads "This is already short; the rewrite is not shorter (X vs. Y words)." instead.
 - **Note line:** include it when the source is long enough for the count to mean something. Add any shortfall from step 3 to it.
 - **Still open in the comments:** this part only for a Word file with `[open]` threads, in 3 bullets at most: first the ones that could change the decision or a number in the rewrite (a figure not confirmed, a legal check not done), then work with a date. End with one line that counts the open threads you left out, if any. Leave out `[resolved]` threads. When the script exits non-zero, the comments were not read: say so here. Keep this part out of the word count, and keep the rewritten text about the document itself.
+- **Label language:** write every fixed line, heading and label of the shape above, and the follow-up question, in the language the user asks for, else the one they write the request in, else (a bare command) the source's. The content keeps the source's language unless the user asks for another. In Thai: first line "ย่อเนื้อหาและเน้นประเด็นหลักให้แล้ว ลดลง Z% (Y เทียบกับเดิม X คำ)" (not shorter: "เนื้อหาสั้นอยู่แล้ว ฉบับเขียนใหม่ไม่ได้สั้นลง (Y เทียบกับเดิม X คำ)"; "ตัวอักษร" instead of "คำ" when you counted characters), "ฉบับเขียนใหม่", "เรื่องที่ยังค้างใน comment".
 - **Sentence case:** titles, labels and bullet labels capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.
 - **Follow-up question:** when the reader could act on the content, end with one question (two sentences at most) that offers the next step, worded so a reply like "yes please" starts it.

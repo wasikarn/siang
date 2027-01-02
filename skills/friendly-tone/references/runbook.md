@@ -12,7 +12,7 @@
 - **Check:** you can name the hard edges: deadlines, decisions, requirements.
 - **If it fails:**
   - An old `.doc`, an image-only PDF, a wrong path or garbled Thai: the table in R1 of `../../summarize-as-text/references/runbook.md`.
-- **Tested:** 2026-12-26, `markitdown` on a docx and an xlsx, `orca browser tab list` with and without a tab, and `orca browser get` on a local page. **Not run:** the skill itself.
+- **Tested:** 2026-12-26, `markitdown` on a docx and an xlsx, `orca browser tab list` with and without a tab, and `orca browser get` on a local page. 2027-01-02, the skill once with Haiku, asked in Thai: Thai labels.
 
 ## R2. Check facts and stock warmth
 
@@ -26,4 +26,4 @@
   - A `<` line is a fact you dropped, a `>` line one you added: put the source's fact back.
   - §20 (`Feel free to`, `happy to help`), §40 (`หวังว่า...เป็นประโยชน์`) or §57 (`ไม่ต้องกังวล`): stock warmth. Replace it with something true of this reader, or cut it.
   - `can't open file '/scripts/...'`: `${CLAUDE_SKILL_DIR}` was empty, because the skill was read by path or the shell does not set it. Write `<skill>` out in full.
-- **Tested:** 2026-12-26, item 1 on a pair with a changed date and a dropped id (both shown), item 2 on a line with those phrases (4 hits). **Not run:** the skill itself.
+- **Tested:** 2026-12-26, item 1 on a pair with a changed date and a dropped id (both shown), item 2 on a line with those phrases (4 hits).

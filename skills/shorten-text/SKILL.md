@@ -45,7 +45,7 @@ Score the result 1-10 privately against steps 2-3. Below 10: cut or restore once
 
 ## 5. Reply
 
-Reply in this shape, in the source's language:
+Reply in this shape:
 
 ```
 **New word count:** Y (Z% reduction)
@@ -58,6 +58,7 @@ Reply in this shape, in the source's language:
 
 - **Not shorter:** when the shortened text has as many words as the source or more, the first line reads "**New word count:** Y (not shorter than the X-word original)" instead.
 - **What was cut:** one bullet per category from step 2 that you used (repeats, filler, qualifiers, examples, explanations). Add any shortfall from step 4 as a last bullet.
+- **Label language:** write every fixed line, heading and label of the shape above, and the follow-up question, in the language the user asks for, else the one they write the request in, else (a bare command) the source's. The content keeps the source's language unless the user asks for another. In Thai: "จำนวนคำใหม่: Y (ลดลง Z%)" (not shorter: "จำนวนคำใหม่: Y (ไม่สั้นกว่าต้นฉบับ X คำ)"), "ฉบับย่อ", "ต้นฉบับ: X คำ" ("ตัวอักษร" instead of "คำ" when you counted characters), "สิ่งที่ตัดออก"; the categories: "ส่วนที่ซ้ำ", "คำฟุ่มเฟือย", "คำขยาย", "ตัวอย่าง", "คำอธิบาย".
 - **Sentence case:** titles, labels and bullet text capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.
 - **Follow-up question:** when the reader could act on the result, end with one question (two sentences at most) that offers the next step, worded so a reply like "yes please" starts it.

@@ -58,6 +58,7 @@ Reply in this shape:
 ```
 
 - **Note:** after the options, one line for any ambiguity, placeholder or shortfall from steps 2-3.
+- **Label language:** write every fixed line, heading and label of the shape above, and the follow-up question, in the language the user asks for, else the one they write the request in, else (a bare command) the source's. The 3 replies stay in the message's language. In Thai: "สรุปสั้นๆ", "แบบที่ 1: สั้น", "แบบที่ 2: ละเอียด", "แบบที่ 3: นุ่มนวล".
 - **Sentence case:** titles and labels capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.
 - **Follow-up question:** end with one question (two sentences at most) that offers the next step, such as tailoring one option or sending it, worded so a reply like "yes please" starts it.

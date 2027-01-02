@@ -62,6 +62,7 @@ Score the set 1-10 privately against steps 1-2. Below 10: revise once more, or n
 5. **Identify gaps:** <question>
 ```
 
+- **Label language:** write every fixed line, heading and label of the shape above, and the follow-up question, in the language the user asks for, else the one they write the request in, else (a bare command) the source's. The content keeps the source's language unless the user asks for another. In Thai: "คำถามชวนคิด", "ท้าทายสมมติฐาน", "มองผลที่ตามมา", "เชื่อมกับประสบการณ์", "ลองมองทางเลือกอื่น", "หาช่องว่าง".
 - **Sentence case:** headings and labels capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.
 - **Follow-up question:** when useful, end with one question (two sentences at most) that offers the next step, such as talking one question through together, worded so a reply like "yes please" starts it.

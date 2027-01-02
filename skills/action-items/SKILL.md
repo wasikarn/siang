@@ -55,7 +55,7 @@ Score the result 1-10 privately against steps 1-4. Below 10: read the content on
 
 ## 6. Reply
 
-Write in the content's language. When there are action items:
+When there are action items:
 
 ```
 | Action item | Owner | Deadline | Status |
@@ -76,6 +76,7 @@ When the content records decisions:
 - **No action items:** say so in one line, then the decisions if any.
 - **Note:** one line after the table for the date anchor from step 3 or any shortfall from step 5.
 - **Long bullet lists:** start each bullet with a short bold label, then the explanation.
+- **Label language:** write every fixed line, heading and label of the shape above, and the follow-up question, in the language the user asks for, else the one they write the request in, else (a bare command) the source's. The content keeps the source's language unless the user asks for another. In Thai: "งานที่ต้องทำ", "ผู้รับผิดชอบ", "กำหนดส่ง", "สถานะ"; "ไม่ระบุ"; "เปิดอยู่", "ติดปัญหา", "รออยู่"; "เรื่องที่ตัดสินใจแล้ว", "ตกลง", "ไม่เอา", "เลื่อนไปก่อน".
 - **Sentence case:** headings, labels and table headers capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.
 - **Follow-up question:** when the reader could act on the list, end with one question (two sentences at most) that offers the next step, such as drafting the follow-up message to the owners, worded so a reply like "yes please" starts it.

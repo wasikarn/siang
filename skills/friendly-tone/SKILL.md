@@ -41,7 +41,7 @@ Read the draft as its recipient. It should sound genuine: plain warmth, no gushi
 
 ## 4. Reply
 
-Reply in this shape, in the source's language:
+Reply in this shape:
 
 ```
 **Rewritten:** <rewritten text>
@@ -54,6 +54,7 @@ Reply in this shape, in the source's language:
 ```
 
 - **Changes:** one bullet per kind of change, each naming what changed and why. Add any shortfall from step 3 as a last bullet.
+- **Label language:** write every fixed line, heading and label of the shape above, and the follow-up question, in the language the user asks for, else the one they write the request in, else (a bare command) the source's. The content keeps the source's language unless the user asks for another. In Thai: "ฉบับเขียนใหม่", "สิ่งที่ปรับ".
 - **Sentence case:** titles, labels and bullet text capitalise only the first word and proper nouns.
 - **Plain words:** simple sentences and common words.
 - **Follow-up question:** when the reader could act on the result, end with one question (two sentences at most) that offers the next step, worded so a reply like "yes please" starts it.
