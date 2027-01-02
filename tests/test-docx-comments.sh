@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # skills/action-items/scripts/docx_comments.py keeps what Word stores outside comments.xml: which comment answers
 # which, and which thread is resolved. Also: breaks, tabs and hyphens inside a comment, attached text over two
-# paragraphs or in a text box, tracked deletions, a comment on a footnote, renamed or default-typed parts, a listed part
+# paragraphs or in a text box, an emoji, tracked deletions, a comment on a footnote, renamed or default-typed parts, a listed part
 # that is missing, a file without comments, and files it must refuse.
 # Run from anywhere: bash tests/test-docx-comments.sh
 set -euo pipefail
@@ -40,6 +40,13 @@ hi = c(0, 'Dao', 'Hi')
 docx('breaks.docx', c(0, 'Dao', 'Nok: 2027</w:t><w:noBreakHyphen/><w:t>01</w:t><w:br/><w:t>Ploy:</w:t><w:tab/><w:t>9 Jan'))
 docx('twopara.docx', hi, body=f'<w:p>{START}{T % 100}</w:p><w:p>{T % 250}{END}</w:p>')
 docx('textbox.docx', hi, body=f'<w:p>{START}<x:AlternateContent xmlns:x="x"><x:Choice>{T % "Box"}</x:Choice><x:Fallback>{T % "Box"}</x:Fallback></x:AlternateContent>{END}</w:p>')
+EMOJI = '<x:AlternateContent xmlns:x="x"><x:Choice><x:symEx x:char="1F44D"/></x:Choice><x:Fallback><w:t>👍</w:t></x:Fallback></x:AlternateContent>'
+docx('emoji.docx', c(0, 'Dao', f'</w:t>{EMOJI}<w:t>'), body=f'<w:p>{START}{T % "plan "}<w:r>{EMOJI}</w:r>{END}</w:p>')  # how Word stores an emoji
+deep = '<w:t>deep</w:t>'
+for _ in range(40):
+    deep = f'<x:AlternateContent xmlns:x="x"><x:Choice><w:t> </w:t></x:Choice><x:Fallback>{deep}</x:Fallback></x:AlternateContent>'
+TAB = '<x:AlternateContent xmlns:x="x"><x:Choice><w:tab/></x:Choice><x:Fallback><w:tab/></x:Fallback></x:AlternateContent>'
+docx('copies.docx', hi, body=f'<w:p>{START}{T % "a"}<w:r>{TAB}</w:r>{T % "b "}<w:r>{deep}</w:r>{END}</w:p>')  # no text in either copy; 40 levels must not take 2**40 steps
 docx('footnote.docx', hi, body='<w:p/>', notes=f'<w:footnote><w:p>{START}{T % "a note"}{END}</w:p></w:footnote>')
 docx('renamed.docx', hi, n='2')
 docx('default1.docx', hi, default='document'); docx('default2.docx', hi, default='comments')  # .NET writes the first part this way
@@ -59,6 +66,8 @@ want = {
  'breaks.docx': (0, '[open] Dao, 2026-12-22, on "the budget": Nok: 2027-01 / Ploy: 9 Jan\n'),
  'twopara.docx': (0, '[open] Dao, 2026-12-22, on "100 / 250": Hi\n'),
  'textbox.docx': (0, '[open] Dao, 2026-12-22, on "Box": Hi\n'),
+ 'emoji.docx': (0, '[open] Dao, 2026-12-22, on "plan 👍": 👍\n'),
+ 'copies.docx': (0, '[open] Dao, 2026-12-22, on "a b deep": Hi\n'),
  'footnote.docx': (0, '[open] Dao, 2026-12-22, on "a note": Hi\n'),
  'renamed.docx': (0, '[open] Dao, 2026-12-22, on "the budget": Hi\n'),
  'default1.docx': (0, '[open] Dao, 2026-12-22, on "the budget": Hi\n'),

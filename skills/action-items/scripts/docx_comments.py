@@ -19,10 +19,13 @@ def attr(el, key):
     return next((v for k, v in el.attrib.items() if name(k) == key), None)
 
 
-def walk(el):  # skip deleted and moved-away text, and the Fallback copy of a text box, but never the end of a comment's range
+def walk(el):  # skip deleted and moved-away text, but never the end of a comment's range
     yield el
+    use = None
+    if name(el.tag) == 'AlternateContent':  # one content stored twice: a text box has its text in both copies, an emoji only in Fallback
+        use = next((c for c in el if any(name(e.tag) == 't' and (e.text or '').strip() for e in c.iter())), next(iter(el), None))
     for child in el:
-        if name(child.tag) in ('Fallback', 'del', 'moveFrom'):
+        if name(child.tag) in ('del', 'moveFrom') or name(el.tag) == 'AlternateContent' and child is not use:
             yield from (e for e in child.iter() if name(e.tag).startswith('commentRange'))
         else:
             yield from walk(child)
