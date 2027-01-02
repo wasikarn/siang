@@ -43,7 +43,7 @@ claude plugin install siang@siang
 | `siang:create-outline` | พิมพ์ `/create-outline` เพื่อให้ทำโครงเรียงความจากเนื้อหาหรือหัวข้อ (typed-only) | สร้างโครงที่มี thesis หัวข้อหลักแบบมีเลข ประเด็นสนับสนุน และบทสรุป ไม่เกิน 300 คำ |
 | `siang:action-items` | พิมพ์ `/action-items` เพื่อดึงงานที่ต้องทำจากโน้ต thread หรือ transcript (typed-only) | ทำตารางงาน owner deadline และสถานะ พร้อมรายการการตัดสินใจ |
 | `siang:break-it-down` | พิมพ์ `/break-it-down` เพื่อให้สอนแนวคิดหนึ่งทีละขั้น (typed-only) | สอนจากพื้นฐานขึ้นไป มีตัวอย่าง key insight ความเข้าใจผิดที่พบบ่อย และคำถามทดสอบตัวเอง |
-| `siang:summarize-as-text` | พิมพ์ `/summarize-as-text` เพื่อสรุปหน้าเว็บ เอกสาร หรือข้อความที่วาง (typed-only) | เขียน overview 2 ประโยค และ key takeaway ไม่เกิน 5 ข้อที่อ่านเข้าใจได้โดยไม่ต้องเปิดต้นฉบับ |
+| `siang:summarize-as-text` | พิมพ์ `/summarize-as-text` เพื่อสรุปหน้าเว็บ เอกสาร หรือข้อความที่วาง (typed-only) | เขียน overview 2 ประโยค และ key takeaway ไม่เกิน 5 ข้อที่อ่านเข้าใจได้โดยไม่ต้องเปิดต้นฉบับ และสรุป comment ของ file Word แยกเป็นอีกส่วน |
 | `siang:whats-in-this` | พิมพ์ `/whats-in-this` เพื่อทำ infographic แยกส่วนผสมหรือวัสดุของสินค้า (typed-only) | จัดกลุ่มส่วนผสมตามหน้าที่ แล้วทำเป็นภาพ (imagegen ใน Codex หรือ HTML แล้ว render ด้วย headless Chrome ใน Claude Code) |
 | `siang:deep-questions` | พิมพ์ `/deep-questions` เพื่อให้ตั้งคำถามชวนคิดลึกเกี่ยวกับหัวข้อหรือข้อความ (typed-only) | เขียนคำถามปลายเปิด 5 ข้อ: assumption, ผลที่ตามมา, ประสบการณ์, ทางเลือกอื่น, ช่องว่าง |
 | `siang:creative-writing` | พิมพ์ `/creative-writing` เพื่อให้ช่วยเขียนนิยายหรือเรื่องสั้น ภาษาไทยหรืออังกฤษ (typed-only) | สร้าง bible ของเรื่อง แล้วร่าง premise ตัวละคร ฉาก ทางแก้โครงเรื่อง หรือลองหลาย style ให้เลือก 2-3 แบบ พร้อมชี้จุดที่น่าต่อยอด |

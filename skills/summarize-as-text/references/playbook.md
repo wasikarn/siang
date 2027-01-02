@@ -22,6 +22,7 @@ The user typed this skill, so run it. When another row fits better, say so in th
 | Article, page or report | overview plus takeaways |
 | Long document | read all of it before picking; the takeaways come from the whole, not from the first pages |
 | Several sources | one overview for the set, and name the source inside each takeaway |
+| A Word file under review | the overview and takeaways from the document, then its comments in their own part (R1) |
 | Code or a log | what it does or what happened, then the facts a reader acts on |
 | Behind a login or cut off | summarise what you hold and say so in the note (R1) |
 

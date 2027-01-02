@@ -13,7 +13,7 @@ Which skill fits and what to pair it with: `references/playbook.md`. The calls, 
 ## 1. Get the source
 
 - **Pasted text (a chat thread, notes, a transcript, code):** use it as given.
-- **Document (pdf, docx, pptx, xlsx):** convert it with `markitdown <file>`; in a converted spreadsheet `NaN` marks an empty cell: read it as blank, not as a value.
+- **Document (pdf, docx, pptx, xlsx):** convert it with `markitdown <file>`; in a converted spreadsheet `NaN` marks an empty cell: read it as blank, not as a value. `markitdown` drops the comments of a `.docx`, so read them too: `python3 "${CLAUDE_SKILL_DIR}/../action-items/scripts/docx_comments.py" <file.docx>` prints each thread: its state, the text it is attached to, the comment and its replies, with ` / ` where a line ended; a later reply can change the owner or the date.
 - **URL:** fetch the page with the web fetch tool available to you.
 - **Page open in Orca's browser:** read it through the `orca-cli` skill.
 - **Nothing given** (the request came with no text, file or URL; when it came with one, skip this paragraph and add no line about what you used): use content already in this conversation that fits (the last message, a pasted thread, a file or URL named earlier) and say in one line what you used. Else, when a page open in Orca's browser in the current workspace fits, read it through the `orca-cli` skill (`orca tab list` without `--worktree all`) and say in one line which page you used; when there is no Orca, no open page there, or the page does not fit, skip this step without mentioning Orca, the browser or the skipped steps. Else the whole reply is one line that asks for a link, a file or the text, and nothing else.
@@ -58,7 +58,12 @@ Then score the summary 1-10 privately against steps 2-3. Below 10: revise once m
 
 **Key takeaways**
 - **<short label>:** <standalone point>
+
+**Comments**
+<how many threads, how many are open; then what the open ones ask for, with owner and date>
 ```
+
+- **Comments:** this part only for a Word file with comments, in 3 sentences at most, with the threads that change what a reader does first. A `[resolved]` thread is closed: count it, do not list it as work. When the script exits non-zero, the comments were not read: say so here. The takeaways stay about the document itself.
 
 - **Note:** one line after the takeaways when the source was partial, behind a login, or a shortfall from step 4 applies.
 - **Sentence case:** headings and labels capitalise only the first word and proper nouns.

@@ -4,7 +4,7 @@
 
 ## R1. Get the source
 
-1. File: `markitdown <file> > <tmp>/source.md`.
+1. File: `markitdown <file> > <tmp>/source.md`. A `.docx`: also `python3 <skill>/../action-items/scripts/docx_comments.py <file.docx>` for its comments.
 2. URL: the session's web fetch tool.
 3. Open page in Orca: `orca browser tab list`, then `orca browser get --what text --selector body`.
 
@@ -16,6 +16,8 @@
   |---|---|---|
   | exit 0 but only a byte or two of text | an image-only PDF | `pdftoppm -r 100 -png <file> <tmp>/page`, then read the page images |
   | `UnsupportedFormatException` on a `.doc` | the old Word format | macOS: `textutil -convert txt -stdout <file.doc>`; elsewhere ask for a `.docx` |
+  | the comment script prints `no comments`, exit 0 | the file has none | leave the Comments part out |
+  | the comment script exits 2 | not a Word file, or it cannot be read | say in the Comments part that they were not read |
   | `FileNotFoundError` after a long traceback | wrong path | check the path; the last line names it |
   | an `.rtf` comes out as `{\rtf1...` | RTF is passed through as it is | the same `textutil` line |
   | Thai with missing or odd tone marks | private-use glyphs in the PDF | R1 of the **thai-pua-repair** skill's Runbook |
@@ -24,7 +26,7 @@
   | a sheet the user never mentioned | hidden sheets are converted too | name the sheet you used |
   | `No browser tab open in this worktree`, exit 1 | the tab was closed | list the tabs again |
 
-- **Tested:** 2026-12-26, each row except the deck notes in a takeaway, on throwaway files. **Not run:** a page behind a login, and the skill itself.
+- **Tested:** 2026-12-26, each row except the deck notes in a takeaway, on throwaway files. 2027-01-02, the skill with Haiku on a Word file with 6 comment threads (twice, English and Thai) and on the same file without comments. **Not run:** a page behind a login, and a Word file whose comments cannot be read.
 
 ## R2. Check the length
 
