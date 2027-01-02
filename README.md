@@ -11,7 +11,7 @@ plugin ของ Claude Code สำหรับงานเขียนภาษ
 ประกาศภาษาไทยที่ลงท้ายครับทุกประโยค คนอ่านรู้ตั้งแต่บรรทัดแรก แล้วก็เลิกเชื่อส่วนที่เหลือ
 อีกปัญหาคือ PDF ไทยที่ copy ออกมาแล้วได้อักขระประหลาด ค้นหาไม่ได้ ใช้กับ RAG ไม่ได้
 
-siang มี skill 17 ตัว 2 ตัวแรกในตารางด้านล่างใช้กับปัญหาเหล่านี้ อีก 3 ตัวถัดมา Claude เรียกใช้เองเมื่องานตรง 12 ตัวท้ายเป็น typed-only
+siang มี skill 18 ตัว 2 ตัวแรกในตารางด้านล่างใช้กับปัญหาเหล่านี้ อีก 3 ตัวถัดมา Claude เรียกใช้เองเมื่องานตรง 13 ตัวท้ายเป็น typed-only
 
 ชื่อ "เสียง" แปลว่า voice
 
@@ -39,7 +39,7 @@ claude plugin install siang@siang
 | `siang:shorten-text` | พิมพ์ `/shorten-text` เพื่อตัดข้อความให้เหลือราวครึ่งเดียว (typed-only) | ตัดคำซ้ำ คำฟุ่มเฟือย และตัวอย่างที่เกิน โดยคงความหมาย ลำดับ และน้ำเสียงเดิม แล้วรายงานจำนวนคำกับสิ่งที่ตัด |
 | `siang:suggest-replies` | พิมพ์ `/suggest-replies` เพื่อให้ร่างคำตอบข้อความที่ได้รับ (typed-only) | ร่างคำตอบ 3 แบบ (สั้น ละเอียด นุ่มนวล) ตามภาษาและ register ของข้อความ ให้เลือกส่งได้ทันที |
 | `siang:explain-simply` | พิมพ์ `/explain-simply` เพื่อให้อธิบายเรื่องยากแบบที่เด็ก 5 ขวบเข้าใจ (typed-only) | อธิบายใหม่แบบ ELI5 ด้วยคำง่ายและการเปรียบเทียบใกล้ตัว ไม่เกิน 200 คำ |
-| `siang:eli5` | พิมพ์ `/eli5 <หัวข้อ>` เพื่อให้อธิบายเรื่องที่ไม่รู้เลยเป็นหน้า HTML (typed-only) | ทำหน้า HTML หน้าเดียว ภาพใหญ่ คำน้อย แสดงใน Orca chat หรือบันทึกเป็น file `.html`
+| `siang:eli5` | พิมพ์ `/eli5 <หัวข้อ>` เพื่อให้อธิบายเรื่องที่ไม่รู้เลยเป็นหน้า HTML (typed-only) | ทำหน้า HTML หน้าเดียว ภาพใหญ่ คำน้อย แสดงใน Orca chat หรือบันทึกเป็น file `.html` |
 | `siang:create-outline` | พิมพ์ `/create-outline` เพื่อให้ทำโครงเรียงความจากเนื้อหาหรือหัวข้อ (typed-only) | สร้างโครงที่มี thesis หัวข้อหลักแบบมีเลข ประเด็นสนับสนุน และบทสรุป ไม่เกิน 300 คำ |
 | `siang:action-items` | พิมพ์ `/action-items` เพื่อดึงงานที่ต้องทำจากโน้ต thread หรือ transcript (typed-only) | ทำตารางงาน owner deadline และสถานะ พร้อมรายการการตัดสินใจ |
 | `siang:break-it-down` | พิมพ์ `/break-it-down` เพื่อให้สอนแนวคิดหนึ่งทีละขั้น (typed-only) | สอนจากพื้นฐานขึ้นไป มีตัวอย่าง key insight ความเข้าใจผิดที่พบบ่อย และคำถามทดสอบตัวเอง |
@@ -104,21 +104,21 @@ python3 skills/humanize/scripts/scan.py draft.md   # หรือ pipe เข้
 | `skills/humanize/` | `SKILL.md` (ลำดับขั้น), `playbooks/` (แชตหรือ reply, ทั้ง file, ตรวจ rewrite, โครงสร้างประโยคไทย), โน้ต register กับ grit, cue sheet, pattern สากลและไทย, ตัวอย่าง, แหล่งอ้างอิง, `scripts/scan.py` |
 | `skills/thai-pua-repair/` | `SKILL.md`, `scripts/pua_fix.py`, `scripts/pua_pdf.py` |
 | `skills/personal-voice/` | `SKILL.md`, `scripts/voice_stats.py` |
-| `skills/technical-writing/` | `SKILL.md` file เดียว |
+| `skills/technical-writing/` | `SKILL.md` |
 | `skills/thai-summary/` | `SKILL.md` (template สรุป 5 หัวข้อ), `scripts/summary_check.py` |
-| `skills/executive-summary/` | `SKILL.md` file เดียว |
-| `skills/friendly-tone/` | `SKILL.md` file เดียว |
-| `skills/shorten-text/` | `SKILL.md` file เดียว |
-| `skills/suggest-replies/` | `SKILL.md` file เดียว |
-| `skills/explain-simply/` | `SKILL.md` file เดียว |
-| `skills/eli5/` | `SKILL.md` file เดียว |
-| `skills/create-outline/` | `SKILL.md` file เดียว |
-| `skills/action-items/` | `SKILL.md` file เดียว |
-| `skills/break-it-down/` | `SKILL.md` file เดียว |
-| `skills/summarize-as-text/` | `SKILL.md` file เดียว |
-| `skills/whats-in-this/` | `SKILL.md` file เดียว |
-| `skills/deep-questions/` | `SKILL.md` file เดียว |
-| `skills/creative-writing/` | `SKILL.md` file เดียว |
+| `skills/executive-summary/` | `SKILL.md` |
+| `skills/friendly-tone/` | `SKILL.md` |
+| `skills/shorten-text/` | `SKILL.md` |
+| `skills/suggest-replies/` | `SKILL.md` |
+| `skills/explain-simply/` | `SKILL.md` |
+| `skills/eli5/` | `SKILL.md` |
+| `skills/create-outline/` | `SKILL.md` |
+| `skills/action-items/` | `SKILL.md` |
+| `skills/break-it-down/` | `SKILL.md` |
+| `skills/summarize-as-text/` | `SKILL.md` |
+| `skills/whats-in-this/` | `SKILL.md` |
+| `skills/deep-questions/` | `SKILL.md` |
+| `skills/creative-writing/` | `SKILL.md`, `playbooks/` (premise, ตัวละคร, ฉาก, แก้โครงเรื่อง, ลอง style, warm-up, งานจุกจิก) |
 | `skills/*/references/` | ทุก skill มี `playbook.md` (ใช้เมื่อไร คู่กับอะไร) กับ `runbook.md` (คำสั่ง วิธีตรวจผล วิธีแก้เมื่อพัง) |
 | `evals/` | 94 เคสรูปแบบ `claude plugin eval` อธิบายใน [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | ขั้นตอนตรวจเอกสาร (เดิมเป็น skill) และ `doc_check.py` |

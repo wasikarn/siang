@@ -12,7 +12,7 @@ bullets of exactly equal length, a Thai notice that ends every sentence in ค�
 then stop trusting the rest. The other problem is a Thai PDF that copies out as garbage characters, so search
 and RAG fail.
 
-siang bundles 17 skills: the first 2 in the table below handle these problems, Claude also picks the next 3 on its own when a task fits, and the last 12 are typed-only.
+siang bundles 18 skills: the first 2 in the table below handle these problems, Claude also picks the next 3 on its own when a task fits, and the last 13 are typed-only.
 
 เสียง means "voice".
 
@@ -120,10 +120,11 @@ The output is a list of candidates, not verdicts. Read every hit before editing.
 | `skills/summarize-as-text/` | `SKILL.md` |
 | `skills/whats-in-this/` | `SKILL.md` |
 | `skills/deep-questions/` | `SKILL.md` |
-| `skills/creative-writing/` | `SKILL.md` |
+| `skills/creative-writing/` | `SKILL.md`, `playbooks/` (premise, character, scene, structural problem, style exploration, warm-up, chores) |
 | `skills/*/references/` | in every skill: `playbook.md` (when to use it, what to pair it with) and `runbook.md` (the calls, checks and fallbacks) |
 | `evals/` | 94 cases in `claude plugin eval` format, described in [`evals/README.md`](evals/README.md) |
 | `docs/document-review/` | the document-review procedure (formerly a skill) and `doc_check.py` |
+| `docs/persuasion/` | the honest-persuasion drafting procedure (a plain doc, not a skill) |
 | `docs/eval-runs/` | archived eval run results ([README](docs/eval-runs/README.md)) |
 | `tests/` | free checks to run yourself before a commit or PR (no CI) |
 | `GLOSSARY.md` | project terms |
