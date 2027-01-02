@@ -12,7 +12,7 @@
 - **Check:** you can name the sender, the ask and the reply they expect.
 - **If it fails:**
   - An old `.doc`, an image-only PDF, a wrong path or garbled Thai: the table in R1 of `../../summarize-as-text/references/runbook.md`.
-- **Tested:** 2026-12-26, `markitdown` on a docx and an xlsx, `orca browser tab list` with and without a tab, and `orca browser get` on a local page. 2027-01-02, the skill once with Haiku, asked in Thai: Thai labels.
+- **Tested:** 2026-12-26, `markitdown` on a docx and an xlsx, `orca browser tab list` with and without a tab, and `orca browser get` on a local page. 2027-01-02, the skill once each with Haiku and in Codex, asked in Thai: Thai labels.
 
 ## R2. Check the options
 

@@ -15,4 +15,4 @@
   - A hit inside dialogue: a character may speak that way. Keep it.
   - The Thai files are missing: the skill was installed without its sibling. Say the Thai rules were not applied.
   - `can't open file '/scripts/...'`: `${CLAUDE_SKILL_DIR}` was empty, because the skill was read by path or the shell does not set it. Write `<skill>` out in full.
-- **Tested:** 2026-12-26, item 3 on Thai lines with planted §31 and §44 faults, both found; the files of items 1 and 2 exist. **Not run:** the skill itself.
+- **Tested:** 2026-12-26, item 3 on Thai lines with planted §31 and §44 faults, both found; the files of items 1 and 2 exist. 2027-01-02, the skill asked in Thai: Haiku gave Thai labels, 1 of 1; Codex wrote in Thai but left out the labels Assumed, Most alive and Ideas file, 1 of 1.

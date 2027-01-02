@@ -32,4 +32,4 @@
   - The Orca PNG is twice the size: it captures at the screen's pixel ratio. It is 15 px narrower when the viewport is shorter than the page, because of the scrollbar.
   - `missing:` names an item with `&` that is on the page: the HTML holds `&amp;`. Check that one by eye.
   - The bottom is cut off: raise the height and render again.
-- **Tested:** 2026-12-26, item 1, and the whole Orca path on a local page (2160 px wide). Chrome failed in the sandbox with both messages. **Not run:** Chrome outside a sandbox, Codex `imagegen`, and the skill itself.
+- **Tested:** 2026-12-26, item 1, and the whole Orca path on a local page (2160 px wide). Chrome failed in the sandbox with both messages. 2027-01-02, the skill once in Codex with `imagegen`, from a pasted list: a 1024 × 1536 PNG, 7 of 7 ingredient names right. **Not run:** Chrome outside a sandbox.

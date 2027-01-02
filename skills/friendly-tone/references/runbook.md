@@ -5,6 +5,7 @@
 ## R1. Get the text
 
 1. File: `markitdown <file> > <tmp>/source.md`.
+   Before you start, `cp <file> <tmp>/before`; at the end `cmp <file> <tmp>/before` prints nothing, unless the user asked to change the file.
 2. Open page in Orca, only when nothing was given: `orca browser tab list`, then `orca browser get --what text --selector body`.
 3. Pasted text: save it to `<tmp>/source.md` when R2 has to count or search it.
 
@@ -12,7 +13,7 @@
 - **Check:** you can name the hard edges: deadlines, decisions, requirements.
 - **If it fails:**
   - An old `.doc`, an image-only PDF, a wrong path or garbled Thai: the table in R1 of `../../summarize-as-text/references/runbook.md`.
-- **Tested:** 2026-12-26, `markitdown` on a docx and an xlsx, `orca browser tab list` with and without a tab, and `orca browser get` on a local page. 2027-01-02, the skill once with Haiku, asked in Thai: Thai labels.
+- **Tested:** 2026-12-26, `markitdown` on a docx and an xlsx, `orca browser tab list` with and without a tab, and `orca browser get` on a local page. 2027-01-02, the skill once each with Haiku and in Codex, asked in Thai: Thai labels. Before the "leave the source file" line, Codex wrote its rewrite over the file; with it the file stayed the same, 2 of 2 in Codex and 1 of 1 with Haiku.
 
 ## R2. Check facts and stock warmth
 

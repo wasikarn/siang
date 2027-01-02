@@ -20,6 +20,8 @@ The user typed this skill, so run it. When another row fits better, say so in th
 | Wordy prose | cut toward half |
 | Text that is already lean | cut what does no work, stop early and report the real percentage |
 | The user names a limit (a character cap, "one screen") | that limit replaces the 50% target; count in its unit (R2) |
+| The source is a file | the result goes in the reply and the file stays as it is; the user asks to change or save it: write it there |
+| The text asks for something ("tell me whether you can...") | the shorter line asks for the same thing; a question does not become an order |
 | Steps, commands, legal or policy text | cut the prose around them; each step, condition and number stays |
 
 ## 3. Combine with other tools

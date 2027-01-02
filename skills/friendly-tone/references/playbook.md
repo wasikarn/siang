@@ -23,7 +23,7 @@ The user typed this skill, so run it. When another row fits better, say so in th
 | A reply to an upset customer | what happens next, before the sympathy |
 | A review comment | the change you want stays plain; soften the frame, not the request |
 | Thai | particles and `รบกวน`; one per request is enough |
-| A file | only the part the user means (R1) |
+| A file | rewrite only the part the user means (R1), in the reply; the file stays as it is unless the user asks to change or save it |
 | Text that is already warm | return it with one line saying so |
 
 ## 3. Combine with other tools

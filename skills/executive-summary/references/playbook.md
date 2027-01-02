@@ -22,6 +22,7 @@ The user typed this skill, so run it. When another row fits better, say so in th
 | Options or parallel points | bullets, with the recommended option first |
 | A spreadsheet | write what the numbers mean; keep blank fields as `../SKILL.md` says (R1) |
 | A Word file under review | the rewrite from the document, then what its open comments leave unsettled in their own part (R1) |
+| The source is a file | the result goes in the reply and the file stays as it is; the user asks to change or save it: write it there |
 | No conclusion in the source | open on what is known and what is undecided; do not invent a recommendation, and say so in the note |
 | Hedges that carry real doubt ("2 of 3 tests passed") | keep the fact, cut only the empty hedge |
 

@@ -13,7 +13,7 @@
 - **If it fails:**
   - Only a topic was given: there is no file to read. Look up each fact that can be out of date (versions, limits, prices), what a status, flag or error means, and any advice on changing a live system. Not looked up: say the lesson is from memory.
   - An old `.doc`, an image-only PDF, a wrong path or garbled Thai: the table in R1 of `../../summarize-as-text/references/runbook.md`.
-- **Tested:** 2026-12-26, `markitdown` on a docx and an xlsx, `orca browser tab list` with and without a tab, and `orca browser get` on a local page. 2027-01-02, the skill on a bare topic (DNS), from memory: a later check against the RFCs found a status code explained wrongly and a lookup order that was too simple.
+- **Tested:** 2026-12-26, `markitdown` on a docx and an xlsx, `orca browser tab list` with and without a tab, and `orca browser get` on a local page. 2027-01-02, the skill on a bare topic (DNS), from memory: a later check against the RFCs found a status code explained wrongly and a lookup order that was too simple. Same day, once in Codex, asked in Thai: Thai labels.
 
 ## R2. Check the order of terms
 

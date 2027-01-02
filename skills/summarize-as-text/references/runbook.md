@@ -26,7 +26,7 @@
   | a sheet the user never mentioned | hidden sheets are converted too | name the sheet you used |
   | `No browser tab open in this worktree`, exit 1 | the tab was closed | list the tabs again |
 
-- **Tested:** 2026-12-26, each row except the deck notes in a takeaway, on throwaway files. 2027-01-02, the skill with Haiku on a Word file with 6 comment threads (twice, English and Thai) and on the same file without comments. **Not run:** a page behind a login, and a Word file whose comments cannot be read.
+- **Tested:** 2026-12-26, each row except the deck notes in a takeaway, on throwaway files. 2027-01-02, the skill with Haiku on a Word file with 6 comment threads (twice, English and Thai) and on the same file without comments; once in Codex, asked in Thai: Thai labels. **Not run:** a page behind a login, and a Word file whose comments cannot be read.
 
 ## R2. Check the length
 
