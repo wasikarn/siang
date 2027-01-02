@@ -22,6 +22,7 @@ The user typed this skill, so run it. When another row fits better, say so in th
 | A document | one idea only, its core point; the rest is left out |
 | Several ideas of equal weight | pick the one the others rest on, and offer the next in the follow-up question |
 | A process | one analogy that runs from start to end; a new analogy per step confuses |
+| "Go on", after the first answer | the same analogy with the next characters, under the same limit; the real terms go in a short list at the end, one per character |
 | Medical, legal or money advice | keep the one warning that changes what the reader does |
 
 ## 3. Combine with other tools

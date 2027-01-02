@@ -31,8 +31,9 @@ The user typed this skill, so run it. When another row fits better, say so in th
 |---|---|---|
 | Facts about a library or tool | its own docs or `--help`, read before writing | memory |
 | Practice after the lesson | `/deep-questions` for thinking, or an exercise in the follow-up question | a longer self-check |
-| The lesson becomes a page in a repo | the **technical-writing** skill, starting from the lesson as material | pasting the lesson |
-| Polish | the **humanize** skill, only when others will read it; the six labels stay | skip it in chat |
+| Practice on a live system | one read-only command the user runs; explain the output they paste, line by line, and let them guess first | made-up output, unless it is labelled as an example |
+| The lesson becomes a page that is kept | the **technical-writing** skill, starting from the lesson as material, then the fact check in its Runbook ("Check the facts with a fresh agent") | pasting the lesson: a simplification that helps in a lesson can be false on a reference page |
+| Polish | the **humanize** skill, only when others will read it; the six labels stay, in the language of the lesson | skip it in chat |
 | The source is a file | `markitdown` (R1); a Thai PDF with broken marks goes through the **thai-pua-repair** skill first | |
 
 ## 4. Stop

@@ -13,7 +13,7 @@
 - **If it fails:**
   - Only a topic was given: there is no file to read. A fact you are not sure of gets looked up or left out.
   - An old `.doc`, an image-only PDF, a wrong path or garbled Thai: the table in R1 of `../../summarize-as-text/references/runbook.md`.
-- **Tested:** 2026-12-26, `markitdown` on a docx and an xlsx, `orca browser tab list` with and without a tab, and `orca browser get` on a local page. **Not run:** the skill itself.
+- **Tested:** 2026-12-26, `markitdown` on a docx and an xlsx, `orca browser tab list` with and without a tab, and `orca browser get` on a local page. 2027-01-02, the skill on a bare topic in Thai.
 
 ## R2. Check the limits
 
@@ -23,5 +23,7 @@
 
 - **Expect:** a number under the limit; no hit in item 3, except the one term the user asked about, once.
 - **Check:** read it aloud once as the child.
-- **If it fails:** `wc -m` is about 3 times too high for Thai: the C locale counts bytes. Put `LC_ALL=en_US.UTF-8` in front of `wc`.
-- **Tested:** 2026-12-26, all three commands on short samples.
+- **If it fails:**
+  - `wc -m` is about 3 times too high for Thai: the C locale counts bytes. Put `LC_ALL=en_US.UTF-8` in front of `wc`.
+  - A "go on" answer runs over: the list of real terms is what tips it. Count again with the list in, and cut the story.
+- **Tested:** 2026-12-26, all three commands on short samples. 2027-01-02, two real Thai answers, counted after they were sent: 569 characters, and 712 for the "go on" answer with its list.

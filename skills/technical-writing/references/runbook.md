@@ -7,6 +7,7 @@
 1. Each command the doc prints: run `<command> --help`, then the command itself in a scratch folder.
 2. Each path: `ls <path>`. Each config key or flag: `git grep -n '<name>'` in the repo.
 3. A stale doc: list what it claims first, then test each line.
+4. A README that counts or lists parts of the repo: compare each number and row with `ls`, and each language version with the others.
 
 - **Expect:** the output you will print as the expected result.
 - **Check:** the version you ran is the one the doc names.
@@ -36,3 +37,18 @@
   - "Cannot tell" or a wrong answer: fix the doc at that place, then ask that question again with a new subagent.
   - No subagent available: walk the doc yourself, and list the reader test as not run.
 - **Tested:** not run on 2026-12-26: this session was told to start no subagents. **Not run:** all of R3.
+
+## R4. Check the facts with a fresh agent
+
+1. Start one fresh subagent that did not write the doc, read-only. Give it the doc's path, the real command output the doc uses, and the primary sources to open (the RFC or the vendor's own guide, by section).
+2. Ask for each wrong, misleading or missing point with the quoted text, the smallest replacement, and the source with a short quote. Say that zero findings is a valid result.
+3. Name the riskiest part: numbered steps on a live system. Ask if a reader who follows them word for word ends in a safe state, with the order, each wait and when it starts, and the step that turns a protection back on.
+4. Check each finding against its source, fix the doc, then run items 1 to 3 again with a new subagent on the changed lines.
+
+- **Expect:** fewer and narrower findings each round.
+- **Check:** the doc says which parts have no source.
+- **If it fails:**
+  - New findings sit in the lines you just fixed: normal after the first round, and the reason for item 4.
+  - Findings stop shrinking, or only ask for more coverage: stop, and list what is open.
+  - No subagent available: open the sources yourself, and say that no second reader checked it.
+- **Tested:** 2027-01-02, a one-page DNS reference in Thai: 12, then 5, then 2 findings. All 5 of round 2 were in lines changed after round 1; the worst was a provider move with its steps in the wrong order.

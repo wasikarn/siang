@@ -10,9 +10,9 @@
 4. Show it: the visual line of `orca-native-chat:orca-chat-visuals` in an Orca chat, else the full path.
 
 - **Expect:** item 2 prints nothing and exits 1. Item 3 prints `Screenshot saved to <png>`.
-- **Check:** in the PNG, no label is cut or covers another, and Thai marks sit above and below their letters.
+- **Check:** in the PNG, no label is cut or covers another, Thai marks sit above and below their letters, no arrowhead touches a label, and no picture leaves half its box empty.
 - **If it fails:**
   - No topic after `/eli5`: ask for one in a single line.
   - Chrome from the command line fails with `Failed to create a ProcessSingleton`: a command sandbox blocks it; use item 3.
-  - No Orca: say the page was not looked at.
-- **Tested:** 2026-12-26, items 1 to 3 on a small local page with Thai text. **Not run:** item 4 and the skill itself.
+  - No Orca, or the shell does not start: say the page was not looked at.
+- **Tested:** 2026-12-26, items 1 to 3 on a small local page with Thai text. 2027-01-02, the skill in a headless Claude Code run outside Orca ("DNS คืออะไร"): one Thai page, no outside fetch. That run skipped item 3; done afterwards by hand, it showed an arrowhead almost on a label and a half-empty box. **Not run:** the skill in Codex.

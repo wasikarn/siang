@@ -27,6 +27,7 @@ Decides which doc to write, what to read first, and which tools take the parts t
 | Job | Path |
 |---|---|
 | A stale doc | run its commands first (R1); fix what is false before the style |
+| A page built from a chat or a lesson | R1 on its facts, then R4: no source was read when it was said |
 | A README | what it is, install, first use, then links; the rest goes to its own page |
 | A review, no edit asked | R2, then the findings; change nothing |
 | A release note | the commits since the last tag; what the user must do comes first |
@@ -46,4 +47,4 @@ This skill goes first: facts and structure here, polish after.
 
 ## 4. Stop
 
-Done when each printed command was run or is marked `TODO: verify`, and the reader test (R3) passes or its misses are listed. One quadrant per doc: a second need becomes a link, not a section that grows.
+Done when each printed command was run or is marked `TODO: verify`, and the reader test (R3) passes or its misses are listed. Facts that did not come from a run or a source you read also go through R4. One quadrant per doc: a second need becomes a link, not a section that grows.

@@ -8,6 +8,7 @@ Decides when a picture page is right. It is a skill of its own, not a second nam
 |---|---|
 | A topic for someone who knows nothing about it, as an HTML page with big pictures | this skill |
 | An explanation a 5-year-old could follow, as text under 200 words | `/explain-simply` |
+| An idea that one everyday comparison explains, with nothing that moves or connects | `/explain-simply`: a picture adds little there |
 | One written lesson for an adult who keeps the real terms | `/break-it-down` |
 | Learning over several sessions, with lesson files and records kept | `/mattpocock-skills:teach`, where installed |
 | A diagram of a system, a flow or a comparison | the **svg-infographic** skill, where installed |
@@ -23,6 +24,7 @@ The user typed this skill, so run it. When another row fits better, say so in th
 | A process | the same object changing over a few pictures, left to right or top to bottom |
 | A comparison | two pictures side by side, drawn the same way |
 | An abstract idea | one everyday object that stands for it, used on the whole page |
+| The words after `/eli5` are an instruction ("in easy Thai"), not a topic | the conversation so far is the topic |
 
 A label names what is in the picture. When a picture needs a paragraph, draw a simpler picture.
 
